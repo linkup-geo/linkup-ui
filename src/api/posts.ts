@@ -1,4 +1,5 @@
 import type { PagedResult } from "@/hooks/usePostList";
+import { extractApiErrorMessage } from "@/utils/extractErrorMessage";
 import { apiClient } from "./clients";
 
 export async function createPost(data: FormData): Promise<string> {
@@ -111,7 +112,7 @@ export const getDefaultLocation = async (): Promise<ApiResponse<LocationCoordina
   } catch (error: any) {
     return {
       success: false,
-      message: error?.response?.data,
+      message: extractApiErrorMessage(error),
     };
   }
 };

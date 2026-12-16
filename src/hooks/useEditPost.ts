@@ -96,10 +96,16 @@ export default function useEditPost({ postId, initialPost }: UseEditPostProps) {
 
     const formData = new FormData();
     if (data.content != initialPost.content) formData.append("Content", data.content);
-    if (data.latitude && String(data.latitude) != initialPost.latitude)
-      formData.append("Latitude", String(data.latitude));
-    if (data.longitude && String(data.longitude) != initialPost.longitude)
-      formData.append("Longitude", String(data.longitude));
+    // The API moves a post only when it gets both coordinates.
+    const { latitude, longitude } = data;
+    if (
+      latitude != null &&
+      longitude != null &&
+      (latitude !== Number(initialPost.latitude) || longitude !== Number(initialPost.longitude))
+    ) {
+      formData.append("Latitude", String(latitude));
+      formData.append("Longitude", String(longitude));
+    }
     if (data.address && data.address != initialPost.address) formData.append("Address", data.address);
     selectedImages.forEach((file) => {
       formData.append("PhotosToAdd", file);
