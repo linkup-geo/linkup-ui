@@ -26,8 +26,8 @@ export default function useToggleFollow(user: UserProfile | undefined) {
       if (prevUser) {
         queryClient.setQueryData(["users", followData.followeeId], {
           ...prevUser,
-          isFollowing: !followData.isFollowed,
-          followersCount: (prevUser.followersCount ?? 0) + (followData.isFollowed ? -1 : 1),
+          isFollowing: followData.isFollowed,
+          followersCount: (prevUser.followersCount ?? 0) + (followData.isFollowed ? 1 : -1),
         });
       }
 
@@ -59,7 +59,7 @@ export default function useToggleFollow(user: UserProfile | undefined) {
     if (!user) return;
     mutate({
       followeeId: user.id,
-      isFollowed: user.isFollowing,
+      isFollowed: !user.isFollowing,
     });
   };
 

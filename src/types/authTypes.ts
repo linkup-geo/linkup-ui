@@ -10,7 +10,6 @@ type User = {
 type UserProfile = {
   id: string;
   displayName: string;
-  email: string;
   isVerified: boolean;
   followersCount: number;
   followingCount: number;

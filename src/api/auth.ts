@@ -1,8 +1,19 @@
+import { extractApiErrorMessage } from "@/utils/extractErrorMessage";
 import { apiClient } from "./clients";
 
-export const refreshToken = async (): Promise<ApiResponse<string>> => {
+const REFRESH_RETRY_DELAY_MS = 300;
+
+let refreshing: Promise<ApiResponse<string>> | null = null;
+
+const requestAccessToken = async (): Promise<ApiResponse<string>> => {
+  const request = () => apiClient.post("/auth/refresh-token");
   try {
-    const response = await apiClient.post("/auth/refresh-token");
+    const response = await request().catch(async (error) => {
+      if (error?.response?.status !== 401) throw error;
+      // Another tab may have just rotated the refresh cookie, so try once more with the new one.
+      await new Promise((resolve) => setTimeout(resolve, REFRESH_RETRY_DELAY_MS));
+      return request();
+    });
     return {
       success: true,
       data: response.data,
@@ -10,9 +21,17 @@ export const refreshToken = async (): Promise<ApiResponse<string>> => {
   } catch (error: any) {
     return {
       success: false,
-      message: error?.response?.data,
+      message: extractApiErrorMessage(error),
     };
   }
+};
+
+// The refresh token rotates on every use, so all callers share one request.
+export const refreshToken = (): Promise<ApiResponse<string>> => {
+  refreshing ??= requestAccessToken().finally(() => {
+    refreshing = null;
+  });
+  return refreshing;
 };
 
 export const resendVerification = async (): Promise<void> => {
@@ -43,7 +62,7 @@ export const verificationCooldown = async (): Promise<ApiResponse<number>> => {
   } catch (error: any) {
     return {
       success: false,
-      message: error?.response?.data,
+      message: extractApiErrorMessage(error),
     };
   }
 };
