@@ -1,6 +1,13 @@
 import GoogleAuthButton from "@/components/auth/GoogleAuthButton";
 import { useAuth } from "@/contexts/AuthProvider";
-import { Box, Card, CardContent, Typography, Alert, Divider } from "@mui/material";
+import {
+  Box,
+  Card,
+  CardContent,
+  Typography,
+  Alert,
+  Divider,
+} from "@mui/material";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import ErrorOutlineIcon from "@mui/icons-material/ErrorOutline";
 import LoginForm from "@/components/auth/LoginForm";
@@ -41,9 +48,22 @@ function LoginPage() {
   }, [token, navigate]);
 
   return (
-    <Box sx={{ minHeight: "100vh", display: "flex", flexDirection: "column", gap: 1 }}>
+    <Box
+      sx={{
+        minHeight: "100vh",
+        display: "flex",
+        flexDirection: "column",
+        gap: 1,
+      }}
+    >
       <Header />
-      <Box display="flex" justifyContent="center" alignItems="center" px={2} flexGrow={1}>
+      <Box
+        display="flex"
+        justifyContent="center"
+        alignItems="center"
+        px={2}
+        flexGrow={1}
+      >
         <Card sx={{ maxWidth: 400, width: "100%", p: 2 }}>
           <CardContent>
             <Typography variant="h2" align="center" gutterBottom>
@@ -51,7 +71,10 @@ function LoginPage() {
             </Typography>
 
             {isError && (
-              <Alert icon={<ErrorOutlineIcon fontSize="inherit" />} severity="error">
+              <Alert
+                icon={<ErrorOutlineIcon fontSize="inherit" />}
+                severity="error"
+              >
                 {extractApiErrorMessage(error, "Failed to login")}
               </Alert>
             )}
@@ -62,7 +85,11 @@ function LoginPage() {
 
             <LoginForm onSubmit={handleLogin} isPending={isPending} />
 
-            <AuthPrompt text="Don't have an account?" linkText="Register" to="/register" />
+            <AuthPrompt
+              text="Don't have an account?"
+              linkText="Register"
+              to="/register"
+            />
             <AuthPrompt linkText="Forgot Password?" to="/forgot-password" />
           </CardContent>
         </Card>

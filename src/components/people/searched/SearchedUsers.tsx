@@ -12,7 +12,14 @@ type SearchedUsersType = {
 export default function SearchedUsers({ query }: SearchedUsersType) {
   const debouncedQuery = useDebounce<string>(query, 400);
 
-  const { data, fetchNextPage, isLoading, isError, isFetchingNextPage, hasNextPage } = useInfiniteQuery({
+  const {
+    data,
+    fetchNextPage,
+    isLoading,
+    isError,
+    isFetchingNextPage,
+    hasNextPage,
+  } = useInfiniteQuery({
     queryKey: ["users", "search", debouncedQuery],
     queryFn: ({ pageParam }) =>
       searchUsersByDisplayName({
@@ -43,10 +50,21 @@ export default function SearchedUsers({ query }: SearchedUsersType) {
 
   return (
     <>
-      <SearchedUserList users={users} isLoading={showLoading} isError={isError} />
+      <SearchedUserList
+        users={users}
+        isLoading={showLoading}
+        isError={isError}
+      />
       <div ref={loadMoreRef} style={{ height: 1 }} />
       {isFetchingNextPage && (
-        <Box sx={{ width: "100%", display: "flex", justifyContent: "center", mt: 2 }}>
+        <Box
+          sx={{
+            width: "100%",
+            display: "flex",
+            justifyContent: "center",
+            mt: 2,
+          }}
+        >
           <CircularProgress />
         </Box>
       )}

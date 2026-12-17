@@ -2,7 +2,13 @@ import { Box, TextField, Button } from "@mui/material";
 import UserAvatar from "@/components/auth/UserAvatar";
 import { Link } from "@tanstack/react-router";
 
-export default function CommentInput({ user, newComment, setNewComment, onSend, disabled }: any) {
+export default function CommentInput({
+  user,
+  newComment,
+  setNewComment,
+  onSend,
+  disabled,
+}: any) {
   return (
     <Box
       sx={{

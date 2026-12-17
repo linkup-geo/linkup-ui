@@ -74,9 +74,17 @@ export default function Header({ currentPage }: HeaderProps) {
   );
 
   return (
-    <AppBar position="sticky" color="default" elevation={0} sx={{ borderBottom: 1, borderColor: "divider" }}>
+    <AppBar
+      position="sticky"
+      color="default"
+      elevation={0}
+      sx={{ borderBottom: 1, borderColor: "divider" }}
+    >
       <Container maxWidth="lg">
-        <Toolbar disableGutters sx={{ display: "flex", justifyContent: "space-between" }}>
+        <Toolbar
+          disableGutters
+          sx={{ display: "flex", justifyContent: "space-between" }}
+        >
           <Box sx={{ display: "flex", alignItems: "center" }}>
             <Link
               to={"/"}
@@ -90,7 +98,11 @@ export default function Header({ currentPage }: HeaderProps) {
               }}
             >
               <Box component="img" src={internet} height="40px" mr={1} />
-              <Typography variant="h6" component="div" sx={{ fontWeight: 700, display: "flex", alignItems: "center" }}>
+              <Typography
+                variant="h6"
+                component="div"
+                sx={{ fontWeight: 700, display: "flex", alignItems: "center" }}
+              >
                 LinkUp
               </Typography>
             </Link>
@@ -107,7 +119,10 @@ export default function Header({ currentPage }: HeaderProps) {
                 sx={{
                   fontWeight: 500,
                   fontSize: 14,
-                  borderBottom: currentPage?.toLowerCase() === item.label.toLowerCase() ? 2 : 0,
+                  borderBottom:
+                    currentPage?.toLowerCase() === item.label.toLowerCase()
+                      ? 2
+                      : 0,
                   borderColor: "primary.main",
                   borderRadius: 0,
                   pb: 0.5,

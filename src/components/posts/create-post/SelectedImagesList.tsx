@@ -16,15 +16,20 @@ export default function SelectedImagesList({
   handleRemoveSelectedImage,
   handleRemoveExistingImage = () => {},
 }: SelectedImagesProps) {
-  const [localExistingImages, setLocalExistingImages] = useState<PostPhoto[] | undefined>(existingImages);
-  const totalImages = selectedImages.length + (localExistingImages?.length ?? 0);
+  const [localExistingImages, setLocalExistingImages] = useState<
+    PostPhoto[] | undefined
+  >(existingImages);
+  const totalImages =
+    selectedImages.length + (localExistingImages?.length ?? 0);
 
   useEffect(() => {
     setLocalExistingImages(existingImages);
   }, [existingImages]);
 
   const onRemoveExistingImage = (publicId: string) => {
-    setLocalExistingImages((prev) => prev?.filter((image) => image.publicId != publicId));
+    setLocalExistingImages((prev) =>
+      prev?.filter((image) => image.publicId != publicId),
+    );
     handleRemoveExistingImage(publicId);
   };
 

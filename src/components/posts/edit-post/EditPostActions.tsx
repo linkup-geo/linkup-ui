@@ -33,9 +33,18 @@ export default function EditPostActions({
         gap: 2,
       }}
     >
-      <SelectImagesInput selectedImagesCount={totalImagesCount} handleImageSelect={handleImageSelect} />
+      <SelectImagesInput
+        selectedImagesCount={totalImagesCount}
+        handleImageSelect={handleImageSelect}
+      />
 
-      <Box sx={{ display: "flex", justifyContent: "space-between", gap: { xs: 0.5, sm: 1 } }}>
+      <Box
+        sx={{
+          display: "flex",
+          justifyContent: "space-between",
+          gap: { xs: 0.5, sm: 1 },
+        }}
+      >
         <Button
           variant="outlined"
           color="error"
@@ -52,7 +61,12 @@ export default function EditPostActions({
         >
           Cancel
         </Button>
-        <Button type="submit" variant="contained" disabled={isEditPending || isDeletePending} startIcon={<Save />}>
+        <Button
+          type="submit"
+          variant="contained"
+          disabled={isEditPending || isDeletePending}
+          startIcon={<Save />}
+        >
           {isEditPending ? "Updating..." : "Update"}
         </Button>
       </Box>

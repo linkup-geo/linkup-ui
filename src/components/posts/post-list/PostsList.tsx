@@ -13,7 +13,12 @@ interface PostsListProps {
   showRecommendedUsers?: boolean;
 }
 
-export default function PostsList({ posts, isLoading, isError, handleLike }: PostsListProps) {
+export default function PostsList({
+  posts,
+  isLoading,
+  isError,
+  handleLike,
+}: PostsListProps) {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
 

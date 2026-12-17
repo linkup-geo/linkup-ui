@@ -11,7 +11,9 @@ const requestAccessToken = async (): Promise<ApiResponse<string>> => {
     const response = await request().catch(async (error) => {
       if (error?.response?.status !== 401) throw error;
       // Another tab may have just rotated the refresh cookie, so try once more with the new one.
-      await new Promise((resolve) => setTimeout(resolve, REFRESH_RETRY_DELAY_MS));
+      await new Promise((resolve) =>
+        setTimeout(resolve, REFRESH_RETRY_DELAY_MS),
+      );
       return request();
     });
     return {
@@ -38,7 +40,9 @@ export const resendVerification = async (): Promise<void> => {
   return await apiClient.post("/auth/resend-verification");
 };
 
-export const confirmEmail = async (verificationToken: string): Promise<void> => {
+export const confirmEmail = async (
+  verificationToken: string,
+): Promise<void> => {
   return await apiClient.post("/auth/confirm-email", { verificationToken });
 };
 
@@ -49,7 +53,10 @@ export const resetPassword = async ({
   verificationToken: string;
   newPassword: string;
 }): Promise<void> => {
-  return await apiClient.post("/auth/reset-password", { verificationToken, newPassword });
+  return await apiClient.post("/auth/reset-password", {
+    verificationToken,
+    newPassword,
+  });
 };
 
 export const verificationCooldown = async (): Promise<ApiResponse<number>> => {

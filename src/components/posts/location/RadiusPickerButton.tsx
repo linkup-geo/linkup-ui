@@ -5,7 +5,10 @@ type RadiusPickerButtonProps = {
   handleChangeRadius: VoidFunction;
 };
 
-export default function RadiusPickerButton({ radius, handleChangeRadius }: RadiusPickerButtonProps) {
+export default function RadiusPickerButton({
+  radius,
+  handleChangeRadius,
+}: RadiusPickerButtonProps) {
   return (
     <Button
       variant="contained"

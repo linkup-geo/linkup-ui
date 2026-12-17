@@ -1,6 +1,10 @@
 import { confirmEmail, refreshToken } from "@/api/auth";
 import { Box, Card, CardContent, Typography, Alert } from "@mui/material";
-import { createFileRoute, useNavigate, useSearch } from "@tanstack/react-router";
+import {
+  createFileRoute,
+  useNavigate,
+  useSearch,
+} from "@tanstack/react-router";
 import CheckIcon from "@mui/icons-material/Check";
 import ErrorOutlineIcon from "@mui/icons-material/ErrorOutline";
 import { useEffect } from "react";
@@ -10,7 +14,9 @@ import { extractApiErrorMessage } from "@/utils/extractErrorMessage";
 import { useAuth } from "@/contexts/AuthProvider";
 
 export const Route = createFileRoute("/confirm-email")({
-  validateSearch: (search: Record<string, unknown>): { verificationToken?: string } => {
+  validateSearch: (
+    search: Record<string, unknown>,
+  ): { verificationToken?: string } => {
     return {
       verificationToken: search.verificationToken as string | undefined,
     };
@@ -55,18 +61,37 @@ function ConfirmEmailPage() {
   }, [verificationToken]);
 
   return (
-    <Box sx={{ minHeight: "100vh", display: "flex", flexDirection: "column", gap: 1 }}>
+    <Box
+      sx={{
+        minHeight: "100vh",
+        display: "flex",
+        flexDirection: "column",
+        gap: 1,
+      }}
+    >
       <Header />
-      <Box display="flex" justifyContent="center" alignItems="center" flexGrow={1} px={2}>
+      <Box
+        display="flex"
+        justifyContent="center"
+        alignItems="center"
+        flexGrow={1}
+        px={2}
+      >
         <Card sx={{ maxWidth: 400, width: "100%", p: 2 }}>
-          <CardContent sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
+          <CardContent
+            sx={{ display: "flex", flexDirection: "column", gap: 2 }}
+          >
             <Typography variant="h4" align="center" gutterBottom>
               Email Confirmation
             </Typography>
 
             {!verificationToken && !isError && !isSuccess && !isPending && (
-              <Alert icon={<ErrorOutlineIcon fontSize="inherit" />} severity="error">
-                Verification token is missing. Please check your email for the correct link.
+              <Alert
+                icon={<ErrorOutlineIcon fontSize="inherit" />}
+                severity="error"
+              >
+                Verification token is missing. Please check your email for the
+                correct link.
               </Alert>
             )}
 
@@ -79,8 +104,14 @@ function ConfirmEmailPage() {
             )}
 
             {isError && (
-              <Alert icon={<ErrorOutlineIcon fontSize="inherit" />} severity="error">
-                {extractApiErrorMessage(error, "Failed to confirm your email. Try later")}
+              <Alert
+                icon={<ErrorOutlineIcon fontSize="inherit" />}
+                severity="error"
+              >
+                {extractApiErrorMessage(
+                  error,
+                  "Failed to confirm your email. Try later",
+                )}
               </Alert>
             )}
 

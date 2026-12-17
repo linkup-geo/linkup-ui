@@ -1,5 +1,12 @@
 import { getBorderRadius } from "@/utils/post-card/getBorderRadius";
-import { Box, Card, CardContent, Skeleton, useMediaQuery, useTheme } from "@mui/material";
+import {
+  Box,
+  Card,
+  CardContent,
+  Skeleton,
+  useMediaQuery,
+  useTheme,
+} from "@mui/material";
 
 type PostsLoadingProps = {
   cardNumber?: number;
@@ -31,7 +38,11 @@ export default function PostsLoading({ cardNumber = 3 }: PostsLoadingProps) {
             </Box>
             <Skeleton variant="text" width="80%" sx={{ mb: 1 }} />
             <Skeleton variant="text" width="60%" sx={{ mb: 2 }} />
-            <Skeleton variant="rectangular" height={200} sx={{ borderRadius: 1 }} />
+            <Skeleton
+              variant="rectangular"
+              height={200}
+              sx={{ borderRadius: 1 }}
+            />
           </CardContent>
         </Card>
       ))}

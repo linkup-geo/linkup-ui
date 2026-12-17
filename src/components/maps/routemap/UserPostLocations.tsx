@@ -1,4 +1,10 @@
-import { MapContainer, TileLayer, Polyline, Marker, Popup } from "react-leaflet";
+import {
+  MapContainer,
+  TileLayer,
+  Polyline,
+  Marker,
+  Popup,
+} from "react-leaflet";
 import { type LatLngExpression } from "leaflet";
 import { Box, CircularProgress, Typography } from "@mui/material";
 import { useQuery } from "@tanstack/react-query";
@@ -50,7 +56,10 @@ export default function UserPostLocations({ userId }: UserPostLocationsProps) {
 
   if (!timestampedPositions.length)
     return (
-      <Typography sx={{ width: "100%", mt: 4, color: "text.secondary" }} textAlign="center">
+      <Typography
+        sx={{ width: "100%", mt: 4, color: "text.secondary" }}
+        textAlign="center"
+      >
         User doesn't have posts with locations yet
       </Typography>
     );
@@ -58,19 +67,32 @@ export default function UserPostLocations({ userId }: UserPostLocationsProps) {
   const center: LatLngExpression = timestampedPositions[0].position;
 
   return (
-    <MapContainer center={center} zoom={DEFAULT_ZOOM} style={{ height: "100%", width: "100%" }} worldCopyJump={true}>
+    <MapContainer
+      center={center}
+      zoom={DEFAULT_ZOOM}
+      style={{ height: "100%", width: "100%" }}
+      worldCopyJump={true}
+    >
       <TileLayer
         attribution='&copy; <a href="https://www.openstreetmap.org/">OpenStreetMap</a>'
         url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
       />
 
-      <Polyline positions={positions} pathOptions={{ color: "green", weight: 3, dashArray: "5, 8" }} />
+      <Polyline
+        positions={positions}
+        pathOptions={{ color: "green", weight: 3, dashArray: "5, 8" }}
+      />
 
       {timestampedPositions.map((item, i) => (
-        <Marker key={i} position={item.position as LatLngExpression} icon={defaultMarkerIcon}>
+        <Marker
+          key={i}
+          position={item.position as LatLngExpression}
+          icon={defaultMarkerIcon}
+        >
           <Popup>
             <div style={{ minWidth: 150 }}>
-              <b>Created at:</b> {format(new Date(item.createdAt), "dd MMM yyyy, HH:mm")}
+              <b>Created at:</b>{" "}
+              {format(new Date(item.createdAt), "dd MMM yyyy, HH:mm")}
               <br />
               <button
                 onClick={() => navigate({ to: `/posts/${item.postId}` })}

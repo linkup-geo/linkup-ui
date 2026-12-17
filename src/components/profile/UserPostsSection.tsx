@@ -6,7 +6,14 @@ import { usePostListToggleLike } from "@/hooks/usePostListToggleLike";
 import PostsList from "../posts/post-list/PostsList";
 
 export default function UserPostsSection({ userId }: { userId: string }) {
-  const { data, fetchNextPage, hasNextPage, isFetchingNextPage, isLoading, isError } = usePostList({
+  const {
+    data,
+    fetchNextPage,
+    hasNextPage,
+    isFetchingNextPage,
+    isLoading,
+    isError,
+  } = usePostList({
     sort: "recent",
     authorId: userId,
     enabled: !!userId,
@@ -17,7 +24,10 @@ export default function UserPostsSection({ userId }: { userId: string }) {
     authorId: userId,
   });
 
-  const posts = useMemo(() => data?.pages.flatMap((page) => page.items) ?? [], [data]);
+  const posts = useMemo(
+    () => data?.pages.flatMap((page) => page.items) ?? [],
+    [data],
+  );
 
   const { ref: loadMoreRef } = useInView({
     threshold: 0,
@@ -29,11 +39,23 @@ export default function UserPostsSection({ userId }: { userId: string }) {
 
   return (
     <Box sx={{ width: "100%", maxWidth: 650, pb: 4, pt: 4, mx: "auto" }}>
-      <PostsList posts={posts} isLoading={isLoading} isError={isError} handleLike={handleLike} />
+      <PostsList
+        posts={posts}
+        isLoading={isLoading}
+        isError={isError}
+        handleLike={handleLike}
+      />
 
       {hasNextPage && <div ref={loadMoreRef} style={{ height: 1 }} />}
       {isFetchingNextPage && (
-        <Box sx={{ width: "100%", display: "flex", justifyContent: "center", mt: 2 }}>
+        <Box
+          sx={{
+            width: "100%",
+            display: "flex",
+            justifyContent: "center",
+            mt: 2,
+          }}
+        >
           <CircularProgress />
         </Box>
       )}

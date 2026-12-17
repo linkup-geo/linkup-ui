@@ -1,4 +1,8 @@
-import { useMutation, useQueryClient, type InfiniteData } from "@tanstack/react-query";
+import {
+  useMutation,
+  useQueryClient,
+  type InfiniteData,
+} from "@tanstack/react-query";
 import { togglePostLike } from "../api/posts";
 import type { PagedResult } from "./usePostList";
 import { useCallback } from "react";
@@ -29,13 +33,16 @@ export function usePostListToggleLike({
   const theme = useTheme();
 
   const toggleLikeMutation = useMutation({
-    mutationFn: ({ postId, isLiked }: { postId: string; isLiked: boolean }) => togglePostLike(postId, isLiked),
+    mutationFn: ({ postId, isLiked }: { postId: string; isLiked: boolean }) =>
+      togglePostLike(postId, isLiked),
 
     onMutate: async ({ postId, isLiked }) => {
       // stops any current refetches ["posts"] to avoid conflicts
       await queryClient.cancelQueries({ queryKey: ["posts"] });
 
-      const prevData = queryClient.getQueryData<InfiniteData<PagedResult<Post>>>(["posts"]);
+      const prevData = queryClient.getQueryData<
+        InfiniteData<PagedResult<Post>>
+      >(["posts"]);
 
       queryClient.setQueryData<InfiniteData<PagedResult<Post>>>(
         [
@@ -61,15 +68,16 @@ export function usePostListToggleLike({
                   ? {
                       ...p,
                       isLikedByCurrentUser: isLiked,
-                      reactionCount: (p.reactionCount ?? 0) + (isLiked ? 1 : -1),
+                      reactionCount:
+                        (p.reactionCount ?? 0) + (isLiked ? 1 : -1),
                     }
-                  : p
+                  : p,
               ),
             })),
           };
 
           return newData;
-        }
+        },
       );
 
       return { prevData };
@@ -104,7 +112,7 @@ export function usePostListToggleLike({
         isLiked: !isLikedByCurrentUser,
       });
     },
-    [user, theme, toggleLikeMutation]
+    [user, theme, toggleLikeMutation],
   );
 
   return { handleLike };

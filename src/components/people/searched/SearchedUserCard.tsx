@@ -7,7 +7,10 @@ export default function SearchedUserCard({ user }: { user: SearchedUser }) {
   const { toggleFollowMutation } = useFollowUser();
 
   const handleClick = () => {
-    toggleFollowMutation.mutate({ followeeId: user.id, isFollowed: !user.isFollowed });
+    toggleFollowMutation.mutate({
+      followeeId: user.id,
+      isFollowed: !user.isFollowed,
+    });
   };
   return (
     <Box
@@ -27,7 +30,11 @@ export default function SearchedUserCard({ user }: { user: SearchedUser }) {
 
       <Box sx={{ flexGrow: 1 }}>
         <Link to="/users/$userId" params={{ userId: user.id }}>
-          <Typography variant="subtitle1" fontWeight={600} sx={{ lineHeight: 1 }}>
+          <Typography
+            variant="subtitle1"
+            fontWeight={600}
+            sx={{ lineHeight: 1 }}
+          >
             {user.displayName}
           </Typography>
         </Link>

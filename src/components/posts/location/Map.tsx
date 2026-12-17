@@ -21,7 +21,11 @@ export default function Map({
 }: MapProps) {
   return (
     <Box sx={{ height: 400, mb: 2, ...boxStyles }}>
-      <MapContainer center={mapCenter ?? LOCATION_DEFAULT_COORDINATES} zoom={zoom} style={mapStyles}>
+      <MapContainer
+        center={mapCenter ?? LOCATION_DEFAULT_COORDINATES}
+        zoom={zoom}
+        style={mapStyles}
+      >
         <TileLayer
           attribution='&copy; <a href="https://www.openstreetmap.org/">OpenStreetMap</a>'
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"

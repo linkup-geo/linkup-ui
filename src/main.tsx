@@ -62,7 +62,7 @@ if (rootElement && !rootElement.innerHTML) {
           <Toaster position="bottom-center" />
         </AuthProvider>
       </ThemeProvider>
-    </TanStackQueryProvider.Provider>
+    </TanStackQueryProvider.Provider>,
   );
 }
 

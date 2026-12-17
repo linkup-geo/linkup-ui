@@ -51,7 +51,13 @@ export default function LoginForm({ onSubmit, isPending }: LoginFormProps) {
         setShowPassword={setShowPassword}
       />
 
-      <Button type="submit" fullWidth variant="contained" disabled={isPending} sx={{ mt: 2, py: 1.2 }}>
+      <Button
+        type="submit"
+        fullWidth
+        variant="contained"
+        disabled={isPending}
+        sx={{ mt: 2, py: 1.2 }}
+      >
         Login
       </Button>
     </Box>

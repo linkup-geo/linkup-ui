@@ -22,7 +22,10 @@ export default function useEditPost({ postId, initialPost }: UseEditPostProps) {
   const [location, setLocation] = useState<PostLocation | null>(null);
 
   const availableImagesCount =
-    MAX_IMAGES_COUNT - (initialPost?.photos.length ?? 0) - selectedImages.length + deletedImages.length;
+    MAX_IMAGES_COUNT -
+    (initialPost?.photos.length ?? 0) -
+    selectedImages.length +
+    deletedImages.length;
 
   const {
     control,
@@ -95,18 +98,21 @@ export default function useEditPost({ postId, initialPost }: UseEditPostProps) {
     if (initialPost == null) return;
 
     const formData = new FormData();
-    if (data.content != initialPost.content) formData.append("Content", data.content);
+    if (data.content != initialPost.content)
+      formData.append("Content", data.content);
     // The API moves a post only when it gets both coordinates.
     const { latitude, longitude } = data;
     if (
       latitude != null &&
       longitude != null &&
-      (latitude !== Number(initialPost.latitude) || longitude !== Number(initialPost.longitude))
+      (latitude !== Number(initialPost.latitude) ||
+        longitude !== Number(initialPost.longitude))
     ) {
       formData.append("Latitude", String(latitude));
       formData.append("Longitude", String(longitude));
     }
-    if (data.address && data.address != initialPost.address) formData.append("Address", data.address);
+    if (data.address && data.address != initialPost.address)
+      formData.append("Address", data.address);
     selectedImages.forEach((file) => {
       formData.append("PhotosToAdd", file);
     });

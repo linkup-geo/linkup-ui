@@ -4,7 +4,11 @@ import { Link } from "@tanstack/react-router";
 import { useFollowUser } from "@/hooks/useFollowUser";
 import { useState } from "react";
 
-export default function RecommendedUserCard({ userInfo }: { userInfo: RecommendedUser }) {
+export default function RecommendedUserCard({
+  userInfo,
+}: {
+  userInfo: RecommendedUser;
+}) {
   const { toggleFollowMutation } = useFollowUser();
   const [followed, setFollowed] = useState(false);
 
@@ -15,7 +19,7 @@ export default function RecommendedUserCard({ userInfo }: { userInfo: Recommende
         onSuccess: () => {
           setFollowed(!followed);
         },
-      }
+      },
     );
   };
 
@@ -32,12 +36,20 @@ export default function RecommendedUserCard({ userInfo }: { userInfo: Recommende
       }}
     >
       <Link to="/users/$userId" params={{ userId: userInfo.user.id }}>
-        <UserAvatar id={userInfo.user.id} size={42} displayName={userInfo.user.displayName} />
+        <UserAvatar
+          id={userInfo.user.id}
+          size={42}
+          displayName={userInfo.user.displayName}
+        />
       </Link>
 
       <Box sx={{ flexGrow: 1 }}>
         <Link to="/users/$userId" params={{ userId: userInfo.user.id }}>
-          <Typography variant="subtitle1" fontWeight={600} sx={{ lineHeight: 1 }}>
+          <Typography
+            variant="subtitle1"
+            fontWeight={600}
+            sx={{ lineHeight: 1 }}
+          >
             {userInfo.user.displayName}
           </Typography>
         </Link>

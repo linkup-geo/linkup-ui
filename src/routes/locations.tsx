@@ -27,21 +27,45 @@ export const Route = createFileRoute("/locations")({
 });
 
 function LocationsPage() {
-  const { sort, latitude, longitude, radius, radiusValue, setFilter, handleSelectLocation, handleChangeRadius } =
-    usePostLocation();
+  const {
+    sort,
+    latitude,
+    longitude,
+    radius,
+    radiusValue,
+    setFilter,
+    handleSelectLocation,
+    handleChangeRadius,
+  } = usePostLocation();
 
-  const mapCenter: [number, number] | undefined = latitude && longitude ? [latitude, longitude] : undefined;
+  const mapCenter: [number, number] | undefined =
+    latitude && longitude ? [latitude, longitude] : undefined;
 
-  const { data, fetchNextPage, hasNextPage, isFetchingNextPage, isLoading, isError } = usePostList({
+  const {
+    data,
+    fetchNextPage,
+    hasNextPage,
+    isFetchingNextPage,
+    isLoading,
+    isError,
+  } = usePostList({
     sort,
     latitude,
     longitude,
     radius,
     enabled: !!mapCenter,
   });
-  const { handleLike } = usePostListToggleLike({ sort, latitude, longitude, radius });
+  const { handleLike } = usePostListToggleLike({
+    sort,
+    latitude,
+    longitude,
+    radius,
+  });
 
-  const posts = useMemo(() => data?.pages.flatMap((page) => page.items) ?? [], [data]);
+  const posts = useMemo(
+    () => data?.pages.flatMap((page) => page.items) ?? [],
+    [data],
+  );
 
   const { ref: loadMoreRef } = useInView({
     threshold: 0,
@@ -65,13 +89,20 @@ function LocationsPage() {
           zoom={DEFAULT_ZOOM}
           boxStyles={{ height: 300 }}
         />
-        <RadiusPickerButton radius={radiusValue} handleChangeRadius={handleChangeRadius} />
+        <RadiusPickerButton
+          radius={radiusValue}
+          handleChangeRadius={handleChangeRadius}
+        />
       </Box>
 
       <FilteringTabs
         sort={sort}
         setFilter={(newValue) =>
-          setFilter(newValue, latitude && longitude ? { latitude, longitude } : undefined, radius)
+          setFilter(
+            newValue,
+            latitude && longitude ? { latitude, longitude } : undefined,
+            radius,
+          )
         }
       />
 
@@ -79,13 +110,25 @@ function LocationsPage() {
         {!latitude || !longitude ? (
           <SelectLocationPrompt />
         ) : (
-          <PostsList posts={posts} isLoading={isLoading} isError={isError} handleLike={handleLike} />
+          <PostsList
+            posts={posts}
+            isLoading={isLoading}
+            isError={isError}
+            handleLike={handleLike}
+          />
         )}
 
         {hasNextPage && <div ref={loadMoreRef} style={{ height: 1 }} />}
 
         {isFetchingNextPage && (
-          <Box sx={{ width: "100%", display: "flex", justifyContent: "center", mt: 2 }}>
+          <Box
+            sx={{
+              width: "100%",
+              display: "flex",
+              justifyContent: "center",
+              mt: 2,
+            }}
+          >
             <CircularProgress />
           </Box>
         )}

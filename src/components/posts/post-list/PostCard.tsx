@@ -23,7 +23,11 @@ type PostCardProps = {
   sx?: SxProps<Theme>;
 };
 
-const PostCard = memo(function PostCard({ post, handleLike, sx }: PostCardProps) {
+const PostCard = memo(function PostCard({
+  post,
+  handleLike,
+  sx,
+}: PostCardProps) {
   const { user } = useAuth();
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("md"));
@@ -42,12 +46,25 @@ const PostCard = memo(function PostCard({ post, handleLike, sx }: PostCardProps)
 
   return (
     <Card sx={{ cursor: "pointer", ...sx }} onClick={handleCardClick}>
-      <CardContent sx={{ display: "flex", alignItems: "flex-start", gap: 1, pt: 2, pb: 0, px: isMobile ? 1.5 : 3 }}>
+      <CardContent
+        sx={{
+          display: "flex",
+          alignItems: "flex-start",
+          gap: 1,
+          pt: 2,
+          pb: 0,
+          px: isMobile ? 1.5 : 3,
+        }}
+      >
         <Box sx={{ display: "flex", alignItems: "center", mt: 0.3 }}>
           <Link
             className="no-nav"
             to={user?.id === post.author.id ? "/profile" : "/users/$userId"}
-            params={user?.id === post.author.id ? undefined : { userId: post.author.id }}
+            params={
+              user?.id === post.author.id
+                ? undefined
+                : { userId: post.author.id }
+            }
             onClick={(e) => e.stopPropagation()}
           >
             <UserAvatar
@@ -64,14 +81,26 @@ const PostCard = memo(function PostCard({ post, handleLike, sx }: PostCardProps)
               <Link
                 className="no-nav"
                 to={user?.id === post.author.id ? "/profile" : "/users/$userId"}
-                params={user?.id === post.author.id ? undefined : { userId: post.author.id }}
+                params={
+                  user?.id === post.author.id
+                    ? undefined
+                    : { userId: post.author.id }
+                }
                 onClick={(e) => e.stopPropagation()}
               >
                 {post.author?.displayName || "Unknown User"}
               </Link>
 
-              <Typography component="span" variant="caption" color={theme.palette.text.secondary} sx={{ ml: 0.5 }}>
-                • {formatDistanceToNow(new Date(post.createdAt), { addSuffix: true })}
+              <Typography
+                component="span"
+                variant="caption"
+                color={theme.palette.text.secondary}
+                sx={{ ml: 0.5 }}
+              >
+                •{" "}
+                {formatDistanceToNow(new Date(post.createdAt), {
+                  addSuffix: true,
+                })}
               </Typography>
             </Typography>
 
@@ -133,14 +162,22 @@ const PostCard = memo(function PostCard({ post, handleLike, sx }: PostCardProps)
             color={post.isLikedByCurrentUser ? "error" : "default"}
             size="small"
           >
-            {post.isLikedByCurrentUser ? <Favorite fontSize="small" /> : <FavoriteBorder fontSize="small" />}
+            {post.isLikedByCurrentUser ? (
+              <Favorite fontSize="small" />
+            ) : (
+              <FavoriteBorder fontSize="small" />
+            )}
           </IconButton>
 
           <Typography variant="caption" color={theme.palette.text.secondary}>
             {post.reactionCount || 0}
           </Typography>
 
-          <Link onClick={(e) => e.stopPropagation()} to="/posts/$postId" params={{ postId: post.id }}>
+          <Link
+            onClick={(e) => e.stopPropagation()}
+            to="/posts/$postId"
+            params={{ postId: post.id }}
+          >
             <IconButton color="default" size="small">
               <Comment fontSize="small" />
             </IconButton>

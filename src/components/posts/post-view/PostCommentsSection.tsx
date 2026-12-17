@@ -9,8 +9,14 @@ import PostCommentCard from "./PostCommentCard";
 export default function PostCommentsSection() {
   const { user } = useAuth();
   const { postId } = useParams({ from: "/posts/$postId" });
-  const { newComment, setNewComment, comments, commentsLoading, commentCreationPending, handleCreatePostComment } =
-    usePostComments(postId);
+  const {
+    newComment,
+    setNewComment,
+    comments,
+    commentsLoading,
+    commentCreationPending,
+    handleCreatePostComment,
+  } = usePostComments(postId);
 
   const { handleToggleCommentLike } = useCommentListToggleLike();
 
@@ -39,12 +45,20 @@ export default function PostCommentsSection() {
           <CircularProgress size={24} />
         </Box>
       ) : !comments?.length ? (
-        <Typography mt={2} variant="body1" color="text.secondary" textAlign="center">
+        <Typography
+          mt={2}
+          variant="body1"
+          color="text.secondary"
+          textAlign="center"
+        >
           Be first to comment the post!
         </Typography>
       ) : (
         comments.map((comment) => (
-          <PostCommentCard comment={comment} handleToggleCommentLike={handleToggleCommentLike} />
+          <PostCommentCard
+            comment={comment}
+            handleToggleCommentLike={handleToggleCommentLike}
+          />
         ))
       )}
     </Box>

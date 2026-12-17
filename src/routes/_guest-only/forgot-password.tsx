@@ -2,9 +2,20 @@ import { forgotPassword } from "@/api/auth";
 import Header from "@/components/auth/Header";
 import CheckIcon from "@mui/icons-material/Check";
 import ErrorOutlineIcon from "@mui/icons-material/ErrorOutline";
-import { forgotPasswordSchema, type ForgotPasswordSchemaType } from "@/schemas/authSchemas";
+import {
+  forgotPasswordSchema,
+  type ForgotPasswordSchemaType,
+} from "@/schemas/authSchemas";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Alert, Box, Button, Card, CardContent, TextField, Typography } from "@mui/material";
+import {
+  Alert,
+  Box,
+  Button,
+  Card,
+  CardContent,
+  TextField,
+  Typography,
+} from "@mui/material";
 import { useMutation } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
 import { Controller, useForm } from "react-hook-form";
@@ -38,11 +49,26 @@ function ForgotPassword() {
     },
   });
   return (
-    <Box sx={{ minHeight: "100vh", display: "flex", flexDirection: "column", gap: 1 }}>
+    <Box
+      sx={{
+        minHeight: "100vh",
+        display: "flex",
+        flexDirection: "column",
+        gap: 1,
+      }}
+    >
       <Header />
-      <Box display="flex" justifyContent="center" alignItems="center" flexGrow={1} px={2}>
+      <Box
+        display="flex"
+        justifyContent="center"
+        alignItems="center"
+        flexGrow={1}
+        px={2}
+      >
         <Card sx={{ maxWidth: 400, width: "100%", p: 2 }}>
-          <CardContent sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
+          <CardContent
+            sx={{ display: "flex", flexDirection: "column", gap: 2 }}
+          >
             <Typography variant="h2" align="center" gutterBottom>
               Forgot Password
             </Typography>
@@ -62,10 +88,17 @@ function ForgotPassword() {
                 sx={{ display: "flex", justifyContent: "center" }}
                 severity="error"
               >
-                {extractApiErrorMessage(error, "Failed to send email. Please, try again later")}
+                {extractApiErrorMessage(
+                  error,
+                  "Failed to send email. Please, try again later",
+                )}
               </Alert>
             )}
-            <Box component="form" onSubmit={handleSubmit(handleForgotPassword)} noValidate>
+            <Box
+              component="form"
+              onSubmit={handleSubmit(handleForgotPassword)}
+              noValidate
+            >
               <Controller
                 name="email"
                 control={control}
@@ -81,11 +114,21 @@ function ForgotPassword() {
                 )}
               />
 
-              <Button type="submit" fullWidth variant="contained" disabled={isPending} sx={{ mt: 2, py: 1.2 }}>
+              <Button
+                type="submit"
+                fullWidth
+                variant="contained"
+                disabled={isPending}
+                sx={{ mt: 2, py: 1.2 }}
+              >
                 Send email
               </Button>
             </Box>
-            <AuthPrompt text="Don't have an account?" linkText="Register" to="/register" />
+            <AuthPrompt
+              text="Don't have an account?"
+              linkText="Register"
+              to="/register"
+            />
           </CardContent>
         </Card>
       </Box>

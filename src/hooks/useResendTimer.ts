@@ -14,9 +14,14 @@ export function useResendTimer() {
 
   useEffect(() => {
     const initializeCooldown = async () => {
-      const { success, data: cooldownSecondsLeft } = await verificationCooldown();
+      const { success, data: cooldownSecondsLeft } =
+        await verificationCooldown();
 
-      if (success && cooldownSecondsLeft !== undefined && cooldownSecondsLeft > 0) {
+      if (
+        success &&
+        cooldownSecondsLeft !== undefined &&
+        cooldownSecondsLeft > 0
+      ) {
         setResendDisabled(true);
         setResendTimer(cooldownSecondsLeft);
       } else {

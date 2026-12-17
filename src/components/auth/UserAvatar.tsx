@@ -20,7 +20,11 @@ function stringToInitials(name: string): string {
   return (parts[0][0] + parts[1][0]).toUpperCase();
 }
 
-export default function UserAvatar({ id, displayName, size = 56 }: UserAvatarProps) {
+export default function UserAvatar({
+  id,
+  displayName,
+  size = 56,
+}: UserAvatarProps) {
   const hue = stringToHue(id);
   const color1 = `hsl(${hue}, 70%, 60%)`;
   const color2 = `hsl(${(hue + 40) % 360}, 70%, 70%)`;
@@ -41,7 +45,8 @@ export default function UserAvatar({ id, displayName, size = 56 }: UserAvatarPro
           position: "absolute",
           inset: 0,
           borderRadius: "50%",
-          background: "radial-gradient(circle at 30% 30%, rgba(255,255,255,0.25), transparent 50%)",
+          background:
+            "radial-gradient(circle at 30% 30%, rgba(255,255,255,0.25), transparent 50%)",
         },
       }}
     >

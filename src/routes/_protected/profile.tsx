@@ -14,7 +14,8 @@ export const Route = createFileRoute("/_protected/profile")({
 });
 
 function ProfilePage() {
-  const { user, handleVerifyEmail, handleLogout, isPending, isError, error } = useProfilePage();
+  const { user, handleVerifyEmail, handleLogout, isPending, isError, error } =
+    useProfilePage();
   const { activeTab, setActiveTab, mapRef } = useUserTabs();
 
   if (!user) return <UserLoadingState />;

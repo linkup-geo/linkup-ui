@@ -8,7 +8,11 @@ type UserListProps = {
   isError: boolean;
 };
 
-export default function RecommendedUserList({ users, isLoading, isError }: UserListProps) {
+export default function RecommendedUserList({
+  users,
+  isLoading,
+  isError,
+}: UserListProps) {
   if (isLoading) return <UsersLoading />;
   if (isError) return <Typography>Failed to load users.</Typography>;
   if (!users || !users.length) return <Typography>No users found.</Typography>;

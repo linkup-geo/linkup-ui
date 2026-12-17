@@ -32,10 +32,20 @@ export default function PostsListPage() {
     });
   };
 
-  const { data, fetchNextPage, hasNextPage, isFetchingNextPage, isLoading, isError } = usePostList({ sort });
+  const {
+    data,
+    fetchNextPage,
+    hasNextPage,
+    isFetchingNextPage,
+    isLoading,
+    isError,
+  } = usePostList({ sort });
   const { handleLike } = usePostListToggleLike({ sort });
 
-  const posts = useMemo(() => data?.pages.flatMap((page) => page.items) ?? [], [data]);
+  const posts = useMemo(
+    () => data?.pages.flatMap((page) => page.items) ?? [],
+    [data],
+  );
 
   const { ref: loadMoreRef } = useInView({
     threshold: 0,
@@ -53,12 +63,24 @@ export default function PostsListPage() {
       <FilteringTabs sort={sort} setFilter={setFilter} />
 
       <Box sx={{ width: "100%", maxWidth: 650, pb: 4, pt: 4, mx: "auto" }}>
-        <PostsList posts={posts} isLoading={isLoading} isError={isError} handleLike={handleLike} />
+        <PostsList
+          posts={posts}
+          isLoading={isLoading}
+          isError={isError}
+          handleLike={handleLike}
+        />
 
         {hasNextPage && <div ref={loadMoreRef} style={{ height: 1 }} />}
 
         {isFetchingNextPage && (
-          <Box sx={{ width: "100%", display: "flex", justifyContent: "center", mt: 2 }}>
+          <Box
+            sx={{
+              width: "100%",
+              display: "flex",
+              justifyContent: "center",
+              mt: 2,
+            }}
+          >
             <CircularProgress />
           </Box>
         )}

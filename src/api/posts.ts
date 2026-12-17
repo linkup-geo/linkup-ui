@@ -7,7 +7,13 @@ export async function createPost(data: FormData): Promise<string> {
   return response.data;
 }
 
-export async function updatePost({ postId, data }: { postId: string; data: FormData }): Promise<string> {
+export async function updatePost({
+  postId,
+  data,
+}: {
+  postId: string;
+  data: FormData;
+}): Promise<string> {
   const response = await apiClient.patch(`/posts/${postId}`, data);
   return response.data;
 }
@@ -55,19 +61,33 @@ export const reverseGeocode = async ({
   }
 };
 
-export async function togglePostLike(postId: string, isLiked: boolean): Promise<void> {
+export async function togglePostLike(
+  postId: string,
+  isLiked: boolean,
+): Promise<void> {
   await apiClient.post(`/posts/${postId}/toggle-reaction`, {
     isLiked,
   });
 }
 
-export async function togglePostCommentLike(postId: string, commentId: string, isLiked: boolean): Promise<void> {
-  await apiClient.post(`/posts/${postId}/comments/${commentId}/toggle-reaction`, {
-    isLiked,
-  });
+export async function togglePostCommentLike(
+  postId: string,
+  commentId: string,
+  isLiked: boolean,
+): Promise<void> {
+  await apiClient.post(
+    `/posts/${postId}/comments/${commentId}/toggle-reaction`,
+    {
+      isLiked,
+    },
+  );
 }
 
-export const getPostById = async ({ postId }: { postId: string }): Promise<Post> => {
+export const getPostById = async ({
+  postId,
+}: {
+  postId: string;
+}): Promise<Post> => {
   const response = await apiClient.get(`/posts/${postId}`);
   return response.data;
 };
@@ -77,7 +97,13 @@ export const deletePostById = async (postId: string): Promise<void> => {
   return response.data;
 };
 
-export const getHeatmapPoints = async ({ minLat, maxLat, minLon, maxLon, zoom }: HeatmapParams) => {
+export const getHeatmapPoints = async ({
+  minLat,
+  maxLat,
+  minLon,
+  maxLon,
+  zoom,
+}: HeatmapParams) => {
   const response = await apiClient.get(`/posts/heatmap-points`, {
     params: {
       minLat,
@@ -95,14 +121,18 @@ export const getPostClusters = async (): Promise<ClusterType[]> => {
   return response.data;
 };
 
-export const getUserPostLocations = async (userId: string): Promise<TimestampedPostLocation[]> => {
+export const getUserPostLocations = async (
+  userId: string,
+): Promise<TimestampedPostLocation[]> => {
   const response = await apiClient.get("/posts/post-locations", {
     params: { userId },
   });
   return response.data;
 };
 
-export const getDefaultLocation = async (): Promise<ApiResponse<LocationCoordinates>> => {
+export const getDefaultLocation = async (): Promise<
+  ApiResponse<LocationCoordinates>
+> => {
   try {
     const response = await apiClient.get("/geo/default");
     return {

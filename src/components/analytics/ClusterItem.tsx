@@ -1,4 +1,11 @@
-import { Paper, Box, Typography, IconButton, Menu, MenuItem } from "@mui/material";
+import {
+  Paper,
+  Box,
+  Typography,
+  IconButton,
+  Menu,
+  MenuItem,
+} from "@mui/material";
 import MoreVertIcon from "@mui/icons-material/MoreVert";
 import { useState } from "react";
 import PlaceIcon from "@mui/icons-material/Place";
@@ -11,7 +18,12 @@ type ClusterItemProps = {
   onOpenLocations: (cluster: ClusterType) => void;
 };
 
-export default function ClusterItem({ cluster, onSelect, isSelected, onOpenLocations }: ClusterItemProps) {
+export default function ClusterItem({
+  cluster,
+  onSelect,
+  isSelected,
+  onOpenLocations,
+}: ClusterItemProps) {
   const [menuAnchor, setMenuAnchor] = useState<null | HTMLElement>(null);
 
   const openMenu = (event: React.MouseEvent<HTMLButtonElement>) => {

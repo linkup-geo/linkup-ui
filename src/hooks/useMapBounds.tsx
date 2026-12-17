@@ -1,7 +1,10 @@
 import { useEffect } from "react";
 import { useMapEvents } from "react-leaflet";
 
-export function useMapBounds(onBoundsChange: (b: BoundsType) => void, onZoomChange: (z: number) => void) {
+export function useMapBounds(
+  onBoundsChange: (b: BoundsType) => void,
+  onZoomChange: (z: number) => void,
+) {
   const map = useMapEvents({
     moveend: () => {
       const b = map.getBounds();

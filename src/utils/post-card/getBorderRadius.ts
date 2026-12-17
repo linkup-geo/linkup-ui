@@ -1,4 +1,8 @@
-export const getBorderRadius = (index: number, length: number, isMobile: boolean) => {
+export const getBorderRadius = (
+  index: number,
+  length: number,
+  isMobile: boolean,
+) => {
   if (isMobile) return 0;
 
   if (length === 1) return "16px";

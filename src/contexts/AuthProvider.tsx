@@ -1,4 +1,11 @@
-import { createContext, useContext, useEffect, useLayoutEffect, useState, type ReactNode } from "react";
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useLayoutEffect,
+  useState,
+  type ReactNode,
+} from "react";
 import type { InternalAxiosRequestConfig } from "axios";
 import { apiClient } from "@/api/clients";
 import { getCurrentUser, refreshToken } from "@/api/auth";
@@ -46,10 +53,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   useLayoutEffect(() => {
     const authInterceptor = apiClient.interceptors.request.use(
       (config: CustomAxiosRequestConfig): InternalAxiosRequestConfig => {
-        if (!config._retry && token) config.headers.Authorization = `Bearer ${token}`;
+        if (!config._retry && token)
+          config.headers.Authorization = `Bearer ${token}`;
 
         return config;
-      }
+      },
     );
     return () => apiClient.interceptors.request.eject(authInterceptor);
   }, [token]);
@@ -78,7 +86,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         }
 
         return Promise.reject(error);
-      }
+      },
     );
 
     return () => apiClient.interceptors.response.eject(refreshInterceptor);
@@ -86,14 +94,23 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   if (!checkedAuth) {
     return (
-      <Box sx={{ display: "flex", justifyContent: "center", alignItems: "center", height: "50vh" }}>
+      <Box
+        sx={{
+          display: "flex",
+          justifyContent: "center",
+          alignItems: "center",
+          height: "50vh",
+        }}
+      >
         <CircularProgress />
       </Box>
     );
   }
 
   return (
-    <AuthContext.Provider value={{ user, setToken, token, isUserLoading, checkedAuth }}>
+    <AuthContext.Provider
+      value={{ user, setToken, token, isUserLoading, checkedAuth }}
+    >
       {children}
     </AuthContext.Provider>
   );

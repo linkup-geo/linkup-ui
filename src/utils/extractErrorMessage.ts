@@ -1,4 +1,7 @@
-export function extractApiErrorMessage(error: unknown, fallback = "Something went wrong"): string {
+export function extractApiErrorMessage(
+  error: unknown,
+  fallback = "Something went wrong",
+): string {
   if (!error) return fallback;
 
   const responseData = (error as any)?.response?.data;
@@ -9,7 +12,8 @@ export function extractApiErrorMessage(error: unknown, fallback = "Something wen
     }
     if (typeof responseData === "object") {
       if ("title" in responseData) return String((responseData as any).title);
-      if ("message" in responseData) return String((responseData as any).message);
+      if ("message" in responseData)
+        return String((responseData as any).message);
 
       try {
         return JSON.stringify(responseData);

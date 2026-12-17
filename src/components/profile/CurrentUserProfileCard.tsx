@@ -25,11 +25,20 @@ export default function CurrentUserProfileCard({
   return (
     <Box sx={{ width: "100%", maxWidth: 650, mb: 2 }}>
       {isError && (
-        <Alert icon={<ErrorOutlineIcon fontSize="inherit" />} sx={{ mb: 2 }} severity="error">
-          {extractApiErrorMessage(error, "Failed to logout. Please try again later")}
+        <Alert
+          icon={<ErrorOutlineIcon fontSize="inherit" />}
+          sx={{ mb: 2 }}
+          severity="error"
+        >
+          {extractApiErrorMessage(
+            error,
+            "Failed to logout. Please try again later",
+          )}
         </Alert>
       )}
-      {!user.isVerified && <EmailVerificationCall handleVerifyEmail={handleVerifyEmail} />}
+      {!user.isVerified && (
+        <EmailVerificationCall handleVerifyEmail={handleVerifyEmail} />
+      )}
       <Card>
         <CardContent>
           <Box
@@ -53,7 +62,10 @@ export default function CurrentUserProfileCard({
             </Button>
           </Box>
           <Divider sx={{ my: 2 }} />
-          <FollowersInfo followersCount={user.followersCount} followingCount={user.followingCount} />
+          <FollowersInfo
+            followersCount={user.followersCount}
+            followingCount={user.followingCount}
+          />
         </CardContent>
       </Card>
     </Box>

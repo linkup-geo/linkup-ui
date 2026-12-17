@@ -1,4 +1,11 @@
-import { Box, Card, CardContent, Divider, Typography, Alert } from "@mui/material";
+import {
+  Box,
+  Card,
+  CardContent,
+  Divider,
+  Typography,
+  Alert,
+} from "@mui/material";
 import GoogleAuthButton from "@/components/auth/GoogleAuthButton";
 import RegisterForm from "@/components/auth/RegisterForm";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
@@ -41,9 +48,22 @@ function RegisterPage() {
   }, [token, navigate]);
 
   return (
-    <Box sx={{ minHeight: "100vh", display: "flex", flexDirection: "column", gap: 3 }}>
+    <Box
+      sx={{
+        minHeight: "100vh",
+        display: "flex",
+        flexDirection: "column",
+        gap: 3,
+      }}
+    >
       <Header />
-      <Box display="flex" justifyContent="center" alignItems="center" flexGrow={1} px={2}>
+      <Box
+        display="flex"
+        justifyContent="center"
+        alignItems="center"
+        flexGrow={1}
+        px={2}
+      >
         <Card sx={{ maxWidth: 400, width: "100%", p: 2 }}>
           <CardContent>
             <Typography variant="h2" align="center" gutterBottom>
@@ -51,7 +71,10 @@ function RegisterPage() {
             </Typography>
 
             {isError && (
-              <Alert icon={<ErrorOutlineIcon fontSize="inherit" />} severity="error">
+              <Alert
+                icon={<ErrorOutlineIcon fontSize="inherit" />}
+                severity="error"
+              >
                 {extractApiErrorMessage(error, "Failed to create an account")}
               </Alert>
             )}
@@ -62,7 +85,11 @@ function RegisterPage() {
 
             <RegisterForm onSubmit={handleRegister} isPending={isPending} />
 
-            <AuthPrompt text="Already have an account?" linkText="Login" to="/login" />
+            <AuthPrompt
+              text="Already have an account?"
+              linkText="Login"
+              to="/login"
+            />
           </CardContent>
         </Card>
       </Box>

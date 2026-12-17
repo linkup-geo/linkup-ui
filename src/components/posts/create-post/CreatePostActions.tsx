@@ -10,7 +10,11 @@ type CreatePostActionsProps = {
   selectedImages: File[];
 };
 
-export default function CreatePostActions({ isPending, handleImageSelect, selectedImages }: CreatePostActionsProps) {
+export default function CreatePostActions({
+  isPending,
+  handleImageSelect,
+  selectedImages,
+}: CreatePostActionsProps) {
   const navigate = useNavigate();
 
   return (
@@ -22,7 +26,10 @@ export default function CreatePostActions({ isPending, handleImageSelect, select
         gap: 2,
       }}
     >
-      <SelectImagesInput selectedImagesCount={selectedImages.length} handleImageSelect={handleImageSelect} />
+      <SelectImagesInput
+        selectedImagesCount={selectedImages.length}
+        handleImageSelect={handleImageSelect}
+      />
       <Box sx={{ display: "flex", justifyContent: "space-between", gap: 2 }}>
         <Button
           variant="outlined"
@@ -31,7 +38,12 @@ export default function CreatePostActions({ isPending, handleImageSelect, select
         >
           Cancel
         </Button>
-        <Button type="submit" variant="contained" disabled={isPending} startIcon={<Send />}>
+        <Button
+          type="submit"
+          variant="contained"
+          disabled={isPending}
+          startIcon={<Send />}
+        >
           {isPending ? "Posting..." : "Post"}
         </Button>
       </Box>

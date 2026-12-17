@@ -7,10 +7,17 @@ import { formatDistanceToNow } from "date-fns";
 
 type PostCommentCardProps = {
   comment: PostCommentType;
-  handleToggleCommentLike: (postId: string, commentId: string, isLiked: boolean) => void;
+  handleToggleCommentLike: (
+    postId: string,
+    commentId: string,
+    isLiked: boolean,
+  ) => void;
 };
 
-export default function PostCommentCard({ comment, handleToggleCommentLike }: PostCommentCardProps) {
+export default function PostCommentCard({
+  comment,
+  handleToggleCommentLike,
+}: PostCommentCardProps) {
   const { user } = useAuth();
   const { postId } = useParams({ from: "/posts/$postId" });
 
@@ -28,20 +35,40 @@ export default function PostCommentCard({ comment, handleToggleCommentLike }: Po
       <CardContent sx={{ display: "flex", gap: 1.5, p: 1.5 }}>
         <Link
           to={user?.id === comment.author.id ? "/profile" : "/users/$userId"}
-          params={user?.id === comment.author.id ? undefined : { userId: comment.author.id }}
+          params={
+            user?.id === comment.author.id
+              ? undefined
+              : { userId: comment.author.id }
+          }
         >
-          <UserAvatar id={comment.author.id} size={32} displayName={comment.author.displayName} />
+          <UserAvatar
+            id={comment.author.id}
+            size={32}
+            displayName={comment.author.displayName}
+          />
         </Link>
 
         <Box sx={{ flex: 1, minWidth: 0 }}>
           <Box sx={{ display: "flex", alignItems: "flex-start" }}>
             <Box sx={{ flex: 1 }}>
               <Link
-                to={user?.id === comment.author.id ? "/profile" : "/users/$userId"}
-                params={user?.id === comment.author.id ? undefined : { userId: comment.author.id }}
+                to={
+                  user?.id === comment.author.id ? "/profile" : "/users/$userId"
+                }
+                params={
+                  user?.id === comment.author.id
+                    ? undefined
+                    : { userId: comment.author.id }
+                }
                 style={{ textDecoration: "none", color: "inherit" }}
               >
-                <Typography component="span" variant="subtitle2" fontWeight={600} noWrap sx={{ mr: 0.5 }}>
+                <Typography
+                  component="span"
+                  variant="subtitle2"
+                  fontWeight={600}
+                  noWrap
+                  sx={{ mr: 0.5 }}
+                >
                   {comment.author.displayName}
                 </Typography>
               </Link>
@@ -59,12 +86,22 @@ export default function PostCommentCard({ comment, handleToggleCommentLike }: Po
             </Box>
 
             <IconButton
-              onClick={() => handleToggleCommentLike(postId, comment.id, !!comment.isLikedByCurrentUser)}
+              onClick={() =>
+                handleToggleCommentLike(
+                  postId,
+                  comment.id,
+                  !!comment.isLikedByCurrentUser,
+                )
+              }
               color={comment.isLikedByCurrentUser ? "error" : "default"}
               size="small"
               sx={{ ml: 1 }}
             >
-              {comment.isLikedByCurrentUser ? <Favorite fontSize="small" /> : <FavoriteBorder fontSize="small" />}
+              {comment.isLikedByCurrentUser ? (
+                <Favorite fontSize="small" />
+              ) : (
+                <FavoriteBorder fontSize="small" />
+              )}
             </IconButton>
           </Box>
 

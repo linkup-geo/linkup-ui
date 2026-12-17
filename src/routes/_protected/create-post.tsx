@@ -1,4 +1,11 @@
-import { Box, Card, CardContent, Typography, Alert, Divider } from "@mui/material";
+import {
+  Box,
+  Card,
+  CardContent,
+  Typography,
+  Alert,
+  Divider,
+} from "@mui/material";
 import { createFileRoute } from "@tanstack/react-router";
 import Header from "@/components/auth/Header";
 import SelectedImagesList from "@/components/posts/create-post/SelectedImagesList";
@@ -53,9 +60,20 @@ export default function CreatePostPage() {
             )}
 
             <UserInfoSection />
-            <ContentField control={control} errors={errors} value={contentValue} />
-            <SelectedImagesList selectedImages={selectedImages} handleRemoveSelectedImage={handleRemoveImage} />
-            <SelectLocationButton location={location} setLocation={setLocation} setModalOpen={setModalOpen} />
+            <ContentField
+              control={control}
+              errors={errors}
+              value={contentValue}
+            />
+            <SelectedImagesList
+              selectedImages={selectedImages}
+              handleRemoveSelectedImage={handleRemoveImage}
+            />
+            <SelectLocationButton
+              location={location}
+              setLocation={setLocation}
+              setModalOpen={setModalOpen}
+            />
 
             <Divider sx={{ mb: 3 }} />
 

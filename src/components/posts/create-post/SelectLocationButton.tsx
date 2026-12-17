@@ -8,7 +8,11 @@ type SelectLocationButtonProps = {
   setModalOpen: (value: React.SetStateAction<boolean>) => void;
 };
 
-export default function SelectLocationButton({ location, setLocation, setModalOpen }: SelectLocationButtonProps) {
+export default function SelectLocationButton({
+  location,
+  setLocation,
+  setModalOpen,
+}: SelectLocationButtonProps) {
   return (
     <Button
       variant="outlined"

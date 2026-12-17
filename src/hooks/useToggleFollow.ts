@@ -16,18 +16,25 @@ export default function useToggleFollow(user: UserProfile | undefined) {
     isError: isToggleFollowError,
     error: toggleFollowError,
   } = useMutation({
-    mutationFn: (followData: { followeeId: string; isFollowed: boolean }) => toggleFollow(followData),
+    mutationFn: (followData: { followeeId: string; isFollowed: boolean }) =>
+      toggleFollow(followData),
 
     onMutate: async (followData) => {
-      await queryClient.cancelQueries({ queryKey: ["users", followData.followeeId] });
+      await queryClient.cancelQueries({
+        queryKey: ["users", followData.followeeId],
+      });
 
-      const prevUser = queryClient.getQueryData<UserProfile>(["users", followData.followeeId]);
+      const prevUser = queryClient.getQueryData<UserProfile>([
+        "users",
+        followData.followeeId,
+      ]);
 
       if (prevUser) {
         queryClient.setQueryData(["users", followData.followeeId], {
           ...prevUser,
           isFollowing: followData.isFollowed,
-          followersCount: (prevUser.followersCount ?? 0) + (followData.isFollowed ? 1 : -1),
+          followersCount:
+            (prevUser.followersCount ?? 0) + (followData.isFollowed ? 1 : -1),
         });
       }
 
@@ -38,12 +45,17 @@ export default function useToggleFollow(user: UserProfile | undefined) {
       console.log(_err);
 
       if (context?.prevUser) {
-        queryClient.setQueryData(["users", followData.followeeId], context.prevUser);
+        queryClient.setQueryData(
+          ["users", followData.followeeId],
+          context.prevUser,
+        );
       }
     },
 
     onSettled: (_data, _error, followData) => {
-      queryClient.invalidateQueries({ queryKey: ["users", followData.followeeId] });
+      queryClient.invalidateQueries({
+        queryKey: ["users", followData.followeeId],
+      });
     },
   });
 

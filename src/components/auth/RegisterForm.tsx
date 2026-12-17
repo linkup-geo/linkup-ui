@@ -10,7 +10,10 @@ type RegisterFormProps = {
   isPending: boolean;
 };
 
-export default function RegisterForm({ onSubmit, isPending }: RegisterFormProps) {
+export default function RegisterForm({
+  onSubmit,
+  isPending,
+}: RegisterFormProps) {
   const {
     handleSubmit,
     control,
@@ -77,7 +80,13 @@ export default function RegisterForm({ onSubmit, isPending }: RegisterFormProps)
         setShowPassword={setShowPassword}
       />
 
-      <Button type="submit" fullWidth variant="contained" disabled={isPending} sx={{ mt: 2, py: 1.2, borderRadius: 2 }}>
+      <Button
+        type="submit"
+        fullWidth
+        variant="contained"
+        disabled={isPending}
+        sx={{ mt: 2, py: 1.2, borderRadius: 2 }}
+      >
         Register
       </Button>
     </Box>

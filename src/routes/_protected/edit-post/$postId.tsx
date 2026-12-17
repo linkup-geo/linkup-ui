@@ -1,4 +1,11 @@
-import { Box, Card, CardContent, Typography, Alert, Divider } from "@mui/material";
+import {
+  Box,
+  Card,
+  CardContent,
+  Typography,
+  Alert,
+  Divider,
+} from "@mui/material";
 import { createFileRoute } from "@tanstack/react-router";
 import Header from "@/components/auth/Header";
 import EditPostActions from "@/components/posts/edit-post/EditPostActions";
@@ -59,13 +66,20 @@ export default function EditPostPage() {
   return (
     <Box sx={{ minHeight: "100vh", backgroundColor: "background.default" }}>
       <Header />
-      <Box sx={{ mx: "auto", width: "100%", maxWidth: 650, py: { xs: 0, sm: 8 } }}>
+      <Box
+        sx={{ mx: "auto", width: "100%", maxWidth: 650, py: { xs: 0, sm: 8 } }}
+      >
         {isPostLoading ? (
           <PostsLoading cardNumber={1} />
         ) : isPostError ? (
           <PostNotFound />
         ) : (
-          <Box component="form" onSubmit={handleSubmit((data) => onEditPost({ ...data, ...location }))}>
+          <Box
+            component="form"
+            onSubmit={handleSubmit((data) =>
+              onEditPost({ ...data, ...location }),
+            )}
+          >
             <Card sx={{ maxWidth: 600, width: "100%" }}>
               <CardContent sx={{ p: 3 }}>
                 <Typography variant="h5" sx={{ mb: 3, fontWeight: 600 }}>
@@ -74,25 +88,35 @@ export default function EditPostPage() {
 
                 {isEditError && (
                   <Alert severity="error" sx={{ mb: 3 }}>
-                    Failed to update post. {extractApiErrorMessage(editError, "")}
+                    Failed to update post.{" "}
+                    {extractApiErrorMessage(editError, "")}
                   </Alert>
                 )}
 
                 {isDeleteError && (
                   <Alert severity="error" sx={{ mb: 3 }}>
-                    Failed to delete post. {extractApiErrorMessage(deleteError, "")}
+                    Failed to delete post.{" "}
+                    {extractApiErrorMessage(deleteError, "")}
                   </Alert>
                 )}
 
                 <UserInfoSection />
-                <ContentField control={control} errors={errors} value={contentValue} />
+                <ContentField
+                  control={control}
+                  errors={errors}
+                  value={contentValue}
+                />
                 <SelectedImagesList
                   selectedImages={selectedImages}
                   existingImages={initialPost?.photos}
                   handleRemoveSelectedImage={handleRemoveSelectedImage}
                   handleRemoveExistingImage={handleRemoveExistingImage}
                 />
-                <SelectLocationButton location={location} setLocation={setLocation} setModalOpen={setModalOpen} />
+                <SelectLocationButton
+                  location={location}
+                  setLocation={setLocation}
+                  setModalOpen={setModalOpen}
+                />
 
                 <Divider sx={{ mb: 3 }} />
 

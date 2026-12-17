@@ -2,7 +2,14 @@ import { getPostClusters } from "@/api/posts";
 import Header from "@/components/auth/Header";
 import Heatmap from "@/components/maps/heatmap/Heatmap";
 import ClusterItem from "@/components/analytics/ClusterItem";
-import { Box, Typography, List, CircularProgress, useTheme, useMediaQuery } from "@mui/material";
+import {
+  Box,
+  Typography,
+  List,
+  CircularProgress,
+  useTheme,
+  useMediaQuery,
+} from "@mui/material";
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
@@ -14,7 +21,9 @@ export const Route = createFileRoute("/analytics")({
 function Analytics() {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("md"));
-  const [selectedCluster, setSelectedCluster] = useState<ClusterType | null>(null);
+  const [selectedCluster, setSelectedCluster] = useState<ClusterType | null>(
+    null,
+  );
   const navigate = useNavigate();
 
   const { data: clusters, isLoading } = useQuery({
@@ -55,7 +64,12 @@ function Analytics() {
             },
           }}
         >
-          <Typography textAlign="center" variant="h6" sx={{ mb: { xs: 2, md: 4 } }} gutterBottom>
+          <Typography
+            textAlign="center"
+            variant="h6"
+            sx={{ mb: { xs: 2, md: 4 } }}
+            gutterBottom
+          >
             Clusters of Posts
           </Typography>
 
@@ -81,7 +95,12 @@ function Analytics() {
                   onOpenLocations={(c) => {
                     navigate({
                       to: "/locations",
-                      search: { sort: "recent", latitude: c.latitude, longitude: c.longitude, radius: 20 },
+                      search: {
+                        sort: "recent",
+                        latitude: c.latitude,
+                        longitude: c.longitude,
+                        radius: 20,
+                      },
                     });
                   }}
                 />

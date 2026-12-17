@@ -27,14 +27,19 @@ export default function Heatmap({ style, selectedCluster }: HeatMapProps) {
 
   const { data: points = [] } = useQuery({
     queryKey: ["weighted-points", bounds, zoom],
-    queryFn: () => (bounds ? getHeatmapPoints({ ...bounds, zoom }) : Promise.resolve([])),
+    queryFn: () =>
+      bounds ? getHeatmapPoints({ ...bounds, zoom }) : Promise.resolve([]),
     enabled: !!bounds,
   });
 
   return (
     <MapContainer
       key={isMobile ? "mobile" : "desktop"}
-      center={isMobile ? HEATMAP_DEFAULT_COORDINATES_MOBILE : HEATMAP_DEFAULT_COORDINATES_DESKTOP}
+      center={
+        isMobile
+          ? HEATMAP_DEFAULT_COORDINATES_MOBILE
+          : HEATMAP_DEFAULT_COORDINATES_DESKTOP
+      }
       zoom={zoom}
       worldCopyJump
       style={{ outline: "none", ...style }}
@@ -45,7 +50,11 @@ export default function Heatmap({ style, selectedCluster }: HeatMapProps) {
         attribution='&copy; <a href="https://www.openstreetmap.org/">OpenStreetMap</a>'
       />
 
-      <WeightedPointsLayer points={points} onBoundsChange={setBounds} onZoomChange={setZoom} />
+      <WeightedPointsLayer
+        points={points}
+        onBoundsChange={setBounds}
+        onZoomChange={setZoom}
+      />
 
       {selectedCluster && <ClusterMarker cluster={selectedCluster} />}
     </MapContainer>

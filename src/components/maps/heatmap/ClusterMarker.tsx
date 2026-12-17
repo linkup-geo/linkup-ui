@@ -10,7 +10,10 @@ export default function ClusterMarker({ cluster }: { cluster: ClusterType }) {
   }, [cluster, map]);
 
   return (
-    <Marker position={[cluster.latitude, cluster.longitude]} icon={defaultMarkerIcon}>
+    <Marker
+      position={[cluster.latitude, cluster.longitude]}
+      icon={defaultMarkerIcon}
+    >
       <Popup>
         Cluster at
         <br />

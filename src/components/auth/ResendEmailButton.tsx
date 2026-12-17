@@ -14,11 +14,22 @@ export function ResendEmailButton({
   caption,
   ...buttonProps
 }: ResendButtonProps) {
-  const buttonText = resendDisabled ? `Resend email in ${resendTimer}s` : isSubmitting ? "Sending..." : caption;
-  const icon = isSubmitting ? <CircularProgress size={20} color="inherit" /> : null;
+  const buttonText = resendDisabled
+    ? `Resend email in ${resendTimer}s`
+    : isSubmitting
+      ? "Sending..."
+      : caption;
+  const icon = isSubmitting ? (
+    <CircularProgress size={20} color="inherit" />
+  ) : null;
 
   return (
-    <Button disabled={resendDisabled || isSubmitting} {...buttonProps} startIcon={icon} fullWidth>
+    <Button
+      disabled={resendDisabled || isSubmitting}
+      {...buttonProps}
+      startIcon={icon}
+      fullWidth
+    >
       {buttonText}
     </Button>
   );

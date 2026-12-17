@@ -20,16 +20,25 @@ type LocationModalProps = {
   initialLocation: PostLocation | null;
 };
 
-export default function LocationModal({ open, onClose, onSave, initialLocation }: LocationModalProps) {
+export default function LocationModal({
+  open,
+  onClose,
+  onSave,
+  initialLocation,
+}: LocationModalProps) {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("md"));
 
-  const [location, setLocation] = useState<PostLocation | null>(initialLocation ?? null);
+  const [location, setLocation] = useState<PostLocation | null>(
+    initialLocation ?? null,
+  );
   useEffect(() => {
     setLocation(initialLocation);
   }, [initialLocation]);
 
-  const mapCenter: [number, number] | undefined = location ? [location.latitude, location.longitude] : undefined;
+  const mapCenter: [number, number] | undefined = location
+    ? [location.latitude, location.longitude]
+    : undefined;
 
   const handleSelect = async (coordinates: LocationCoordinates) => {
     const address = await reverseGeocode(coordinates);
@@ -37,7 +46,11 @@ export default function LocationModal({ open, onClose, onSave, initialLocation }
   };
 
   const updateAddress = (addr: string) => {
-    setLocation((prev) => (prev ? { ...prev, address: addr } : { latitude: 0, longitude: 0, address: addr }));
+    setLocation((prev) =>
+      prev
+        ? { ...prev, address: addr }
+        : { latitude: 0, longitude: 0, address: addr },
+    );
   };
 
   const handleSave = () => {
@@ -46,10 +59,20 @@ export default function LocationModal({ open, onClose, onSave, initialLocation }
   };
 
   return (
-    <Dialog open={open} onClose={onClose} maxWidth="md" fullWidth fullScreen={isMobile}>
+    <Dialog
+      open={open}
+      onClose={onClose}
+      maxWidth="md"
+      fullWidth
+      fullScreen={isMobile}
+    >
       <DialogTitle>Select Location</DialogTitle>
       <DialogContent>
-        <Map handleSelect={handleSelect} mapCenter={mapCenter} zoom={SMALL_ZOOM} />
+        <Map
+          handleSelect={handleSelect}
+          mapCenter={mapCenter}
+          zoom={SMALL_ZOOM}
+        />
 
         <TextField
           fullWidth

@@ -7,7 +7,11 @@ export function usePostLocation() {
   const { sort, latitude, longitude, radius } = Route.useSearch();
 
   const setFilter = useCallback(
-    (newFilter: PostSortType, coordinates?: LocationCoordinates, newRadius?: number) => {
+    (
+      newFilter: PostSortType,
+      coordinates?: LocationCoordinates,
+      newRadius?: number,
+    ) => {
       navigate({
         search: (prev) => ({
           ...prev,
@@ -19,7 +23,7 @@ export function usePostLocation() {
         replace: true,
       });
     },
-    [navigate]
+    [navigate],
   );
 
   useEffect(() => {
@@ -37,9 +41,13 @@ export function usePostLocation() {
 
   const handleSelectLocation = useCallback(
     async (coordinates: LocationCoordinates) => {
-      setFilter(sort, { latitude: coordinates.latitude, longitude: coordinates.longitude }, radius);
+      setFilter(
+        sort,
+        { latitude: coordinates.latitude, longitude: coordinates.longitude },
+        radius,
+      );
     },
-    [sort, radius, setFilter]
+    [sort, radius, setFilter],
   );
 
   const radiusOptions: number[] = [0.1, 1, 5, 10, 20];
@@ -49,7 +57,11 @@ export function usePostLocation() {
     const currentIndex = radiusOptions.indexOf(radius ?? radiusOptions[0]);
     const nextIndex = (currentIndex + 1) % radiusOptions.length;
     const newRadius = radiusOptions[nextIndex];
-    setFilter(sort, latitude && longitude ? { latitude, longitude } : undefined, newRadius);
+    setFilter(
+      sort,
+      latitude && longitude ? { latitude, longitude } : undefined,
+      newRadius,
+    );
   }, [radius, sort, latitude, longitude, setFilter]);
 
   return {

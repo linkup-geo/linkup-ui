@@ -18,7 +18,11 @@ export default function RecommendedUsers() {
       <Typography fontWeight="bold" color="textSecondary" mb={1.5} ml={1}>
         Follow suggestions
       </Typography>
-      <RecommendedUserList users={users} isLoading={isLoading} isError={isError} />
+      <RecommendedUserList
+        users={users}
+        isLoading={isLoading}
+        isError={isError}
+      />
     </Box>
   );
 }

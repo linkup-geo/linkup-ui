@@ -17,7 +17,8 @@ function PostViewPage() {
 
   const { data: post, isLoading: postLoading } = useQuery({
     queryKey: ["posts", postId],
-    queryFn: () => (typeof postId === "string" ? getPostById({ postId }) : undefined),
+    queryFn: () =>
+      typeof postId === "string" ? getPostById({ postId }) : undefined,
     enabled: !!postId,
   });
 

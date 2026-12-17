@@ -12,7 +12,8 @@ export function usePostToggleLike() {
   const theme = useTheme();
 
   const toggleLikeMutation = useMutation({
-    mutationFn: ({ postId, isLiked }: { postId: string; isLiked: boolean }) => togglePostLike(postId, isLiked),
+    mutationFn: ({ postId, isLiked }: { postId: string; isLiked: boolean }) =>
+      togglePostLike(postId, isLiked),
 
     onMutate: async ({ postId, isLiked }) => {
       // stops any current refetches ["posts"] to avoid conflicts
@@ -64,7 +65,7 @@ export function usePostToggleLike() {
         isLiked: !isLikedByCurrentUser,
       });
     },
-    [user, theme, toggleLikeMutation]
+    [user, theme, toggleLikeMutation],
   );
 
   return { handleLike };

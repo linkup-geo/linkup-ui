@@ -8,7 +8,11 @@ type ContentFieldProps = {
   value: string;
 };
 
-export default function ContentField({ control, errors, value }: ContentFieldProps) {
+export default function ContentField({
+  control,
+  errors,
+  value,
+}: ContentFieldProps) {
   return (
     <>
       <Controller
@@ -31,7 +35,10 @@ export default function ContentField({ control, errors, value }: ContentFieldPro
         )}
       />
       <Box sx={{ display: "flex", justifyContent: "flex-end", mb: 2 }}>
-        <Typography variant="caption" color={value.length > 250 ? "error" : "text.secondary"}>
+        <Typography
+          variant="caption"
+          color={value.length > 250 ? "error" : "text.secondary"}
+        >
           {value.length}/300
         </Typography>
       </Box>

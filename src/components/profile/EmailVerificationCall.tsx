@@ -1,6 +1,10 @@
 import { Alert, Button } from "@mui/material";
 
-export default function EmailVerificationCall({ handleVerifyEmail }: { handleVerifyEmail: VoidFunction }) {
+export default function EmailVerificationCall({
+  handleVerifyEmail,
+}: {
+  handleVerifyEmail: VoidFunction;
+}) {
   return (
     <Alert
       severity="warning"
@@ -11,7 +15,12 @@ export default function EmailVerificationCall({ handleVerifyEmail }: { handleVer
         },
       }}
       action={
-        <Button color="inherit" size="small" onClick={handleVerifyEmail} sx={{ fontWeight: "bold" }}>
+        <Button
+          color="inherit"
+          size="small"
+          onClick={handleVerifyEmail}
+          sx={{ fontWeight: "bold" }}
+        >
           Verify
         </Button>
       }

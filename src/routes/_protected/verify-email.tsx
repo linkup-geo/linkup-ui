@@ -42,11 +42,26 @@ function VerifyEmail() {
   }, [isUserLoading, user, navigate]);
 
   return (
-    <Box sx={{ minHeight: "100vh", display: "flex", flexDirection: "column", gap: 1 }}>
+    <Box
+      sx={{
+        minHeight: "100vh",
+        display: "flex",
+        flexDirection: "column",
+        gap: 1,
+      }}
+    >
       <Header />
-      <Box display="flex" justifyContent="center" alignItems="center" flexGrow={1} px={2}>
+      <Box
+        display="flex"
+        justifyContent="center"
+        alignItems="center"
+        flexGrow={1}
+        px={2}
+      >
         <Card sx={{ maxWidth: 400, width: "100%", p: 2 }}>
-          <CardContent sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
+          <CardContent
+            sx={{ display: "flex", flexDirection: "column", gap: 2 }}
+          >
             <Typography variant="h4" align="center" gutterBottom>
               Verify Email
             </Typography>
@@ -66,7 +81,10 @@ function VerifyEmail() {
                 sx={{ display: "flex", justifyContent: "center" }}
                 severity="error"
               >
-                {extractApiErrorMessage(error, "Failed to resend email verification. Try later")}
+                {extractApiErrorMessage(
+                  error,
+                  "Failed to resend email verification. Try later",
+                )}
               </Alert>
             )}
 

@@ -1,19 +1,35 @@
 import { resetPassword } from "@/api/auth";
-import { Box, Card, CardContent, Typography, Alert, Button } from "@mui/material";
-import { createFileRoute, useNavigate, useSearch } from "@tanstack/react-router";
+import {
+  Box,
+  Card,
+  CardContent,
+  Typography,
+  Alert,
+  Button,
+} from "@mui/material";
+import {
+  createFileRoute,
+  useNavigate,
+  useSearch,
+} from "@tanstack/react-router";
 import CheckIcon from "@mui/icons-material/Check";
 import ErrorOutlineIcon from "@mui/icons-material/ErrorOutline";
 import { useState } from "react";
 import { useMutation } from "@tanstack/react-query";
 import Header from "@/components/auth/Header";
-import { resetPasswordSchema, type ResetPasswordSchemaType } from "@/schemas/authSchemas";
+import {
+  resetPasswordSchema,
+  type ResetPasswordSchemaType,
+} from "@/schemas/authSchemas";
 import PasswordField from "@/components/auth/PasswordInput";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { extractApiErrorMessage } from "@/utils/extractErrorMessage";
 
 export const Route = createFileRoute("/reset-password")({
-  validateSearch: (search: Record<string, unknown>): { verificationToken?: string } => {
+  validateSearch: (
+    search: Record<string, unknown>,
+  ): { verificationToken?: string } => {
     return {
       verificationToken: search.verificationToken as string | undefined,
     };
@@ -66,18 +82,37 @@ function ResetPasswordPage() {
   };
 
   return (
-    <Box sx={{ minHeight: "100vh", display: "flex", flexDirection: "column", gap: 1 }}>
+    <Box
+      sx={{
+        minHeight: "100vh",
+        display: "flex",
+        flexDirection: "column",
+        gap: 1,
+      }}
+    >
       <Header />
-      <Box display="flex" justifyContent="center" alignItems="center" flexGrow={1} px={2}>
+      <Box
+        display="flex"
+        justifyContent="center"
+        alignItems="center"
+        flexGrow={1}
+        px={2}
+      >
         <Card sx={{ maxWidth: 400, width: "100%", p: 2 }}>
-          <CardContent sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
+          <CardContent
+            sx={{ display: "flex", flexDirection: "column", gap: 2 }}
+          >
             <Typography variant="h4" align="center" gutterBottom>
               Password Reset
             </Typography>
 
             {!verificationToken && !isError && !isSuccess && !isPending && (
-              <Alert icon={<ErrorOutlineIcon fontSize="inherit" />} severity="error">
-                Verification token is missing. Please check your email for the correct link.
+              <Alert
+                icon={<ErrorOutlineIcon fontSize="inherit" />}
+                severity="error"
+              >
+                Verification token is missing. Please check your email for the
+                correct link.
               </Alert>
             )}
 
@@ -88,8 +123,14 @@ function ResetPasswordPage() {
             )}
 
             {isError && (
-              <Alert icon={<ErrorOutlineIcon fontSize="inherit" />} severity="error">
-                {extractApiErrorMessage(error, "Failed to reset password. Please, try again later")}
+              <Alert
+                icon={<ErrorOutlineIcon fontSize="inherit" />}
+                severity="error"
+              >
+                {extractApiErrorMessage(
+                  error,
+                  "Failed to reset password. Please, try again later",
+                )}
               </Alert>
             )}
 
@@ -99,7 +140,11 @@ function ResetPasswordPage() {
               </Typography>
             )}
 
-            <Box component="form" onSubmit={handleSubmit(handleResetPassword)} noValidate>
+            <Box
+              component="form"
+              onSubmit={handleSubmit(handleResetPassword)}
+              noValidate
+            >
               <PasswordField
                 name="password"
                 control={control}
@@ -118,7 +163,13 @@ function ResetPasswordPage() {
                 setShowPassword={setShowPassword}
               />
 
-              <Button type="submit" fullWidth variant="contained" disabled={isPending} sx={{ mt: 2, py: 1.2 }}>
+              <Button
+                type="submit"
+                fullWidth
+                variant="contained"
+                disabled={isPending}
+                sx={{ mt: 2, py: 1.2 }}
+              >
                 Reset
               </Button>
             </Box>

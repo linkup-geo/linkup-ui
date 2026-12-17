@@ -10,17 +10,27 @@ export default function usePostComments(postId: string) {
 
   const { data: comments, isLoading: commentsLoading } = useQuery({
     queryKey: ["posts", postId, "comments"],
-    queryFn: () => (typeof postId === "string" ? getPostComments({ postId }) : undefined),
+    queryFn: () =>
+      typeof postId === "string" ? getPostComments({ postId }) : undefined,
     enabled: !!postId,
   });
 
-  const { mutate: createPostCommentMutation, isPending: commentCreationPending } = useMutation({
+  const {
+    mutate: createPostCommentMutation,
+    isPending: commentCreationPending,
+  } = useMutation({
     mutationFn: createPostComment,
     onMutate: async ({ postId, content, repliedTo }) => {
       // stops any current refetches ["posts", postId, "comments"] to avoid conflicts
-      await queryClient.cancelQueries({ queryKey: ["posts", postId, "comments"] });
+      await queryClient.cancelQueries({
+        queryKey: ["posts", postId, "comments"],
+      });
 
-      const prevData = queryClient.getQueryData<PostCommentType[]>(["posts", postId, "comments"]);
+      const prevData = queryClient.getQueryData<PostCommentType[]>([
+        "posts",
+        postId,
+        "comments",
+      ]);
 
       // створюємо тимчасовий коментар
       const tempId = `temp-${Date.now()}`;
@@ -36,24 +46,31 @@ export default function usePostComments(postId: string) {
         },
       };
 
-      queryClient.setQueryData<PostCommentType[]>(["posts", postId, "comments"], (old = []) => [
-        optimisticComment,
-        ...old,
-      ]);
+      queryClient.setQueryData<PostCommentType[]>(
+        ["posts", postId, "comments"],
+        (old = []) => [optimisticComment, ...old],
+      );
 
       return { prevData, tempId };
     },
 
     onError: (_err, vars, context) => {
       if (context?.prevData) {
-        queryClient.setQueryData(["posts", vars.postId, "comments"], context.prevData);
+        queryClient.setQueryData(
+          ["posts", vars.postId, "comments"],
+          context.prevData,
+        );
       }
     },
 
     onSuccess: (id, vars, context) => {
       // id — рядок, тому створюємо новий об'єкт на основі тимчасового коменту
-      queryClient.setQueryData<PostCommentType[]>(["posts", vars.postId, "comments"], (old = []) =>
-        old.map((comment) => (comment.id === context?.tempId ? { ...comment, id } : comment))
+      queryClient.setQueryData<PostCommentType[]>(
+        ["posts", vars.postId, "comments"],
+        (old = []) =>
+          old.map((comment) =>
+            comment.id === context?.tempId ? { ...comment, id } : comment,
+          ),
       );
     },
 

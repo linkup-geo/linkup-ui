@@ -13,13 +13,22 @@ export default function PostNotFound({
 }: PostNotFoundProps) {
   const theme = useTheme();
   return (
-    <Box sx={{ minHeight: "100vh", backgroundColor: theme.palette.background.default }}>
+    <Box
+      sx={{
+        minHeight: "100vh",
+        backgroundColor: theme.palette.background.default,
+      }}
+    >
       <Header />
       <Box sx={{ pt: 12, px: { xs: 2, sm: 4 }, pb: 4 }}>
         <Box sx={{ maxWidth: 600, mx: "auto" }}>
           <Card sx={{ textAlign: "center", py: 6 }}>
             <CardContent>
-              <Typography variant="h6" color={theme.palette.text.secondary} sx={{ mb: 2 }}>
+              <Typography
+                variant="h6"
+                color={theme.palette.text.secondary}
+                sx={{ mb: 2 }}
+              >
                 {title}
               </Typography>
               <Typography variant="body2" color={theme.palette.text.secondary}>

@@ -5,7 +5,12 @@ import FollowersInfo from "@/components/profile/FollowersInfo";
 import useToggleFollow from "@/hooks/useToggleFollow";
 
 export default function UserProfileCard({ user }: { user: any }) {
-  const { handleFollowToggle, isToggleFollowPending, isToggleFollowError, toggleFollowError } = useToggleFollow(user);
+  const {
+    handleFollowToggle,
+    isToggleFollowPending,
+    isToggleFollowError,
+    toggleFollowError,
+  } = useToggleFollow(user);
 
   return (
     <Box sx={{ width: "100%", maxWidth: 700, px: { xs: 2, sm: 4 } }}>
@@ -35,7 +40,10 @@ export default function UserProfileCard({ user }: { user: any }) {
           </Box>
 
           <Divider sx={{ my: 2 }} />
-          <FollowersInfo followersCount={user.followersCount} followingCount={user.followingCount} />
+          <FollowersInfo
+            followersCount={user.followersCount}
+            followingCount={user.followingCount}
+          />
         </CardContent>
       </Card>
     </Box>

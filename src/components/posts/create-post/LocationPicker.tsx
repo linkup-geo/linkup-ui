@@ -3,7 +3,11 @@ import { useState } from "react";
 import { defaultMarkerIcon } from "@/utils/defaultMarkerIcon";
 import { DEFAULT_ZOOM, LOCATION_DEFAULT_COORDINATES } from "@/constants/posts";
 
-function LocationMarker({ onSelect }: { onSelect: (lat: number, lng: number) => void }) {
+function LocationMarker({
+  onSelect,
+}: {
+  onSelect: (lat: number, lng: number) => void;
+}) {
   const [position, setPosition] = useState<[number, number] | null>(null);
 
   useMapEvents({
@@ -13,15 +17,26 @@ function LocationMarker({ onSelect }: { onSelect: (lat: number, lng: number) => 
     },
   });
 
-  return position ? <Marker position={position} icon={defaultMarkerIcon} /> : null;
+  return position ? (
+    <Marker position={position} icon={defaultMarkerIcon} />
+  ) : null;
 }
 
-export default function LocationPicker({ onLocationSelect }: { onLocationSelect: (lat: number, lng: number) => void }) {
+export default function LocationPicker({
+  onLocationSelect,
+}: {
+  onLocationSelect: (lat: number, lng: number) => void;
+}) {
   return (
     <MapContainer
       center={LOCATION_DEFAULT_COORDINATES}
       zoom={DEFAULT_ZOOM}
-      style={{ height: "300px", width: "100%", borderRadius: "8px", marginBottom: "16px" }}
+      style={{
+        height: "300px",
+        width: "100%",
+        borderRadius: "8px",
+        marginBottom: "16px",
+      }}
     >
       <TileLayer
         attribution='&copy; <a href="https://www.openstreetmap.org/">OpenStreetMap</a>'
