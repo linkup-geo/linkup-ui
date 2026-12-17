@@ -1,17 +1,31 @@
-import { Paper, Box, Typography, IconButton, Menu, MenuItem } from "@mui/material";
-import MoreVertIcon from "@mui/icons-material/MoreVert";
-import { useState } from "react";
-import PlaceIcon from "@mui/icons-material/Place";
 import CenterFocusStrongIcon from "@mui/icons-material/CenterFocusStrong";
+import MoreVertIcon from "@mui/icons-material/MoreVert";
+import PlaceIcon from "@mui/icons-material/Place";
+import {
+  Box,
+  IconButton,
+  Menu,
+  MenuItem,
+  Paper,
+  Typography,
+} from "@mui/material";
+import { useState } from "react";
+
+import type { Cluster } from "@/types/post";
 
 type ClusterItemProps = {
-  cluster: ClusterType;
-  onSelect: (cluster: ClusterType) => void;
+  cluster: Cluster;
+  onSelect: (cluster: Cluster) => void;
   isSelected: boolean;
-  onOpenLocations: (cluster: ClusterType) => void;
+  onOpenLocations: (cluster: Cluster) => void;
 };
 
-export default function ClusterItem({ cluster, onSelect, isSelected, onOpenLocations }: ClusterItemProps) {
+export default function ClusterItem({
+  cluster,
+  onSelect,
+  isSelected,
+  onOpenLocations,
+}: ClusterItemProps) {
   const [menuAnchor, setMenuAnchor] = useState<null | HTMLElement>(null);
 
   const openMenu = (event: React.MouseEvent<HTMLButtonElement>) => {
@@ -48,9 +62,20 @@ export default function ClusterItem({ cluster, onSelect, isSelected, onOpenLocat
         backgroundColor: isSelected ? "#abf2aa" : "background.default",
       }}
     >
-      <Box display="flex" justifyContent="space-between" alignItems="center">
+      <Box
+        sx={{
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+        }}
+      >
         <Box>
-          <Typography variant="subtitle1" fontWeight="bold">
+          <Typography
+            variant="subtitle1"
+            sx={{
+              fontWeight: "bold",
+            }}
+          >
             {cluster.name}
           </Typography>
 

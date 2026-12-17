@@ -1,54 +1,50 @@
-import { Box, Card, CardContent } from "@mui/material";
+import { Search } from "@mui/icons-material";
+import { Box, Card, InputAdornment, TextField } from "@mui/material";
 import { createFileRoute } from "@tanstack/react-router";
-import Header from "@/components/auth/Header";
-import SearchedUsers from "@/components/people/searched/SearchedUsers";
+
 import RecommendedUsers from "@/components/people/recommended/RecommendedUsers";
+import SearchedUsers from "@/components/people/searched/SearchedUsers";
+import { userSearchSchema } from "@/schemas/searchSchemas";
 
 export const Route = createFileRoute("/search")({
+  validateSearch: userSearchSchema,
+  head: () => ({ meta: [{ title: "Find people · LinkUp" }] }),
   component: UsersSearchPage,
-  validateSearch: (search: Record<string, unknown>) => {
-    return {
-      query: (search.query as string) ?? "",
-    };
-  },
 });
 
-export default function UsersSearchPage() {
-  const navigate = Route.useNavigate();
+function UsersSearchPage() {
   const { query } = Route.useSearch();
-
-  const setQuery = (newQuery: string) => {
-    navigate({
-      search: (prev) => ({ ...prev, query: newQuery }),
-      replace: true,
-    });
-  };
+  const navigate = Route.useNavigate();
 
   return (
-    <Box sx={{ minHeight: "100vh", backgroundColor: "background.default" }}>
-      <Header currentPage="search" />
-
-      <Box sx={{ width: "100%", maxWidth: 650, pb: 4, pt: 4, mx: "auto" }}>
-        <Card sx={{ p: 2, borderRadius: 3 }}>
-          <CardContent>
-            <Box
-              component="input"
-              style={{
-                width: "100%",
-                padding: 12,
-                borderRadius: 8,
-                border: "1px solid #ccc",
-                marginBottom: 16,
-              }}
-              value={query}
-              placeholder="Search users..."
-              onChange={(e) => setQuery(e.target.value)}
-            />
-
-            {query ? <SearchedUsers query={query} /> : <RecommendedUsers />}
-          </CardContent>
-        </Card>
-      </Box>
+    <Box
+      sx={{ width: "100%", maxWidth: 650, mx: "auto", py: { xs: 2, sm: 4 } }}
+    >
+      <Card sx={{ borderRadius: { xs: 0, sm: 4 } }}>
+        <Box sx={{ p: 2 }}>
+          <TextField
+            type="search"
+            fullWidth
+            autoFocus
+            placeholder="Search people by name"
+            value={query}
+            onChange={(event) =>
+              navigate({ search: { query: event.target.value }, replace: true })
+            }
+            slotProps={{
+              htmlInput: { "aria-label": "Search people by name" },
+              input: {
+                startAdornment: (
+                  <InputAdornment position="start">
+                    <Search />
+                  </InputAdornment>
+                ),
+              },
+            }}
+          />
+        </Box>
+        {query.trim() ? <SearchedUsers query={query} /> : <RecommendedUsers />}
+      </Card>
     </Box>
   );
 }

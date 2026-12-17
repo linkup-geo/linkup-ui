@@ -1,26 +1,32 @@
-import { Controller, type Control, type FieldError } from "react-hook-form";
-import { TextField, InputAdornment, IconButton } from "@mui/material";
 import Visibility from "@mui/icons-material/Visibility";
 import VisibilityOff from "@mui/icons-material/VisibilityOff";
+import { IconButton, InputAdornment, TextField } from "@mui/material";
 import type { Dispatch, SetStateAction } from "react";
+import {
+  type Control,
+  Controller,
+  type FieldError,
+  type FieldValues,
+  type Path,
+} from "react-hook-form";
 
-type PasswordFieldProps = {
-  name: string;
-  control: Control<any>;
+type PasswordFieldProps<T extends FieldValues> = {
+  name: Path<T>;
+  control: Control<T>;
   label: string;
   error?: FieldError;
   showPassword: boolean;
   setShowPassword: Dispatch<SetStateAction<boolean>>;
 };
 
-export default function PasswordField({
+export default function PasswordField<T extends FieldValues>({
   name,
   control,
   label,
   error,
   showPassword,
   setShowPassword,
-}: PasswordFieldProps) {
+}: PasswordFieldProps<T>) {
   return (
     <Controller
       name={name}
@@ -39,6 +45,9 @@ export default function PasswordField({
               endAdornment: (
                 <InputAdornment position="end">
                   <IconButton
+                    aria-label={
+                      showPassword ? "Hide password" : "Show password"
+                    }
                     onClick={() => setShowPassword((prev) => !prev)}
                     edge="end"
                   >

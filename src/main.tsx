@@ -1,72 +1,63 @@
-import ReactDOM from "react-dom/client";
-import { RouterProvider, createRouter } from "@tanstack/react-router";
-
-import * as TanStackQueryProvider from "./integrations/tanstack-query/root-provider.tsx";
-
-// Import the generated route tree
-import { routeTree } from "./routeTree.gen";
-
 import "./styles.css";
-import reportWebVitals from "./reportWebVitals.ts";
-import { ThemeProvider } from "@emotion/react";
-import theme from "./theme.ts";
+
 import CssBaseline from "@mui/material/CssBaseline";
-import { AuthProvider, useAuth } from "./contexts/AuthProvider.tsx";
+import { ThemeProvider } from "@mui/material/styles";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { createRouter, RouterProvider } from "@tanstack/react-router";
+import { isAxiosError } from "axios";
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
 import { Toaster } from "react-hot-toast";
 
-// Create a new router instance
+import { getAccessToken, subscribeToAccessToken } from "./api/token";
+import { AuthProvider } from "./contexts/AuthProvider";
+import { routeTree } from "./routeTree.gen";
+import theme from "./theme";
 
-const TanStackQueryProviderContext = TanStackQueryProvider.getContext();
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      // Hovering a link preloads its page; don't refetch what was just loaded.
+      staleTime: 30_000,
+      // Retry network and server errors once; a 4xx won't change on retry.
+      retry: (failureCount, error) =>
+        failureCount < 1 &&
+        !(isAxiosError(error) && (error.response?.status ?? 500) < 500),
+    },
+  },
+});
+
 const router = createRouter({
   routeTree,
   context: {
-    ...TanStackQueryProviderContext,
-    auth: undefined!,
+    queryClient,
+    auth: { isLoggedIn: () => !!getAccessToken() },
   },
   defaultPreload: "intent",
   scrollRestoration: true,
-  defaultStructuralSharing: true,
-  defaultPreloadStaleTime: 0,
 });
 
-// Register the router instance for type safety
+// When the session ends (logout or a failed refresh), re-run the route guards.
+subscribeToAccessToken(() => {
+  if (!getAccessToken()) router.invalidate();
+});
+
 declare module "@tanstack/react-router" {
   interface Register {
     router: typeof router;
   }
 }
 
-function AppWithRouter() {
-  const auth = useAuth();
-  return (
-    <RouterProvider
-      router={router}
-      context={{
-        ...TanStackQueryProviderContext,
-        auth,
-      }}
-    />
-  );
-}
-
-// Render the app
-const rootElement = document.getElementById("app");
-if (rootElement && !rootElement.innerHTML) {
-  const root = ReactDOM.createRoot(rootElement);
-  root.render(
-    <TanStackQueryProvider.Provider {...TanStackQueryProviderContext}>
+createRoot(document.getElementById("app")!).render(
+  <StrictMode>
+    <QueryClientProvider client={queryClient}>
       <ThemeProvider theme={theme}>
         <CssBaseline />
         <AuthProvider>
-          <AppWithRouter />
-          <Toaster position="bottom-center" />
+          <RouterProvider router={router} />
         </AuthProvider>
+        <Toaster position="bottom-center" />
       </ThemeProvider>
-    </TanStackQueryProvider.Provider>
-  );
-}
-
-// If you want to start measuring performance in your app, pass a function
-// to log results (for example: reportWebVitals(console.log))
-// or send to an analytics endpoint. Learn more: https://bit.ly/CRA-vitals
-reportWebVitals();
+    </QueryClientProvider>
+  </StrictMode>,
+);

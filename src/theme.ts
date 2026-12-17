@@ -7,14 +7,6 @@ declare module "@mui/material/styles" {
   interface PaletteOptions {
     toast?: PaletteOptions["primary"];
   }
-
-  interface Theme {
-    custom: {};
-  }
-
-  interface ThemeOptions {
-    custom?: {};
-  }
 }
 
 const theme = createTheme({
@@ -102,20 +94,6 @@ const theme = createTheme({
           boxShadow: "none",
           "&:hover": {
             boxShadow: "0 2px 4px rgba(0, 0, 0, 0.1)",
-          },
-        },
-        containedPrimary: {
-          backgroundColor: "#2e7d32",
-          "&:hover": {
-            backgroundColor: "#4caf50",
-          },
-        },
-        outlinedPrimary: {
-          borderColor: "#2e7d32",
-          color: "#2e7d32",
-          "&:hover": {
-            backgroundColor: "rgba(46, 125, 50, 0.04)",
-            borderColor: "#4caf50",
           },
         },
       },

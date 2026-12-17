@@ -1,6 +1,10 @@
 import { Box, Skeleton } from "@mui/material";
 
-export default function UsersLoading({ cardCount = 10 }: { cardCount?: number }) {
+export default function UsersLoading({
+  cardCount = 10,
+}: {
+  cardCount?: number;
+}) {
   return (
     <Box sx={{ display: "flex", flexDirection: "column", gap: 1 }}>
       {[...Array(cardCount)].map((_, i) => (

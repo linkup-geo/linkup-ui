@@ -1,70 +1,63 @@
-import { Box, CircularProgress } from "@mui/material";
+import { PersonSearchOutlined } from "@mui/icons-material";
+import { Box } from "@mui/material";
 import { createFileRoute } from "@tanstack/react-router";
-import { useInView } from "react-intersection-observer";
-import { useMemo } from "react";
-import Header from "@/components/auth/Header";
-import { usePostList } from "@/hooks/usePostList";
-import { usePostListToggleLike } from "@/hooks/usePostListToggleLike";
-import FilteringTabs from "@/components/posts/post-list/FilteringTabs";
+
+import { RouterButton } from "@/components/common/RouterLinks";
 import AddNewPostButton from "@/components/posts/post-list/AddNewPostButton";
-import PostsList from "@/components/posts/post-list/PostsList";
+import FilteringTabs from "@/components/posts/post-list/FilteringTabs";
+import PostFeed from "@/components/posts/post-list/PostFeed";
+import { useAuth } from "@/contexts/AuthProvider";
+import { feedSearchSchema } from "@/schemas/searchSchemas";
 
 export const Route = createFileRoute("/")({
-  component: PostsListPage,
-  validateSearch: (search: Record<string, unknown>) => {
-    return {
-      sort: (search.sort as PostSortType) ?? "recent",
-    };
-  },
+  validateSearch: feedSearchSchema,
+  component: FeedPage,
 });
 
-export default function PostsListPage() {
-  const navigate = Route.useNavigate();
+function FeedPage() {
   const { sort } = Route.useSearch();
-
-  const setFilter = (newFilter: PostSortType) => {
-    navigate({
-      search: (prev) => ({
-        ...prev,
-        sort: newFilter,
-      }),
-      replace: true,
-    });
-  };
-
-  const { data, fetchNextPage, hasNextPage, isFetchingNextPage, isLoading, isError } = usePostList({ sort });
-  const { handleLike } = usePostListToggleLike({ sort });
-
-  const posts = useMemo(() => data?.pages.flatMap((page) => page.items) ?? [], [data]);
-
-  const { ref: loadMoreRef } = useInView({
-    threshold: 0,
-    rootMargin: "100px",
-    triggerOnce: false,
-    onChange: (inView) => {
-      if (inView && hasNextPage && !isFetchingNextPage) fetchNextPage();
-    },
-  });
+  const navigate = Route.useNavigate();
+  const { isLoggedIn } = useAuth();
 
   return (
-    <Box sx={{ minHeight: "100vh", backgroundColor: "background.default" }}>
-      <Header currentPage="Home" />
-
-      <FilteringTabs sort={sort} setFilter={setFilter} />
-
-      <Box sx={{ width: "100%", maxWidth: 650, pb: 4, pt: 4, mx: "auto" }}>
-        <PostsList posts={posts} isLoading={isLoading} isError={isError} handleLike={handleLike} />
-
-        {hasNextPage && <div ref={loadMoreRef} style={{ height: 1 }} />}
-
-        {isFetchingNextPage && (
-          <Box sx={{ width: "100%", display: "flex", justifyContent: "center", mt: 2 }}>
-            <CircularProgress />
-          </Box>
-        )}
+    <>
+      <FilteringTabs
+        sort={sort}
+        setFilter={(next) =>
+          navigate({ search: { sort: next }, replace: true })
+        }
+      />
+      <Box
+        sx={{ width: "100%", maxWidth: 650, mx: "auto", py: { xs: 2, sm: 4 } }}
+      >
+        <PostFeed
+          filters={{ sort }}
+          {...(sort === "following"
+            ? {
+                emptyTitle: "Your following feed is empty",
+                emptyDescription: "Follow people to see their posts here.",
+                emptyAction: (
+                  <RouterButton
+                    to="/search"
+                    variant="contained"
+                    startIcon={<PersonSearchOutlined />}
+                  >
+                    Find people to follow
+                  </RouterButton>
+                ),
+              }
+            : {
+                emptyTitle: "No posts yet",
+                emptyDescription: "Be the first to share a place.",
+                emptyAction: isLoggedIn && (
+                  <RouterButton to="/create-post" variant="contained">
+                    Create a post
+                  </RouterButton>
+                ),
+              })}
+        />
       </Box>
-
-      <AddNewPostButton />
-    </Box>
+      {isLoggedIn && <AddNewPostButton />}
+    </>
   );
 }

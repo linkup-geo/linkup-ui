@@ -1,8 +1,10 @@
-import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { loginShema, type LoginFormData } from "@/schemas/authSchemas";
-import { TextField, Button, Box } from "@mui/material";
+import { Box, Button, TextField } from "@mui/material";
 import { useState } from "react";
+import { Controller, useForm } from "react-hook-form";
+
+import { type LoginFormData, loginSchema } from "@/schemas/authSchemas";
+
 import PasswordField from "./PasswordInput";
 
 type LoginFormProps = {
@@ -16,7 +18,7 @@ export default function LoginForm({ onSubmit, isPending }: LoginFormProps) {
     control,
     formState: { errors },
   } = useForm<LoginFormData>({
-    resolver: zodResolver(loginShema),
+    resolver: zodResolver(loginSchema),
     defaultValues: {
       email: "",
       password: "",
@@ -51,8 +53,14 @@ export default function LoginForm({ onSubmit, isPending }: LoginFormProps) {
         setShowPassword={setShowPassword}
       />
 
-      <Button type="submit" fullWidth variant="contained" disabled={isPending} sx={{ mt: 2, py: 1.2 }}>
-        Login
+      <Button
+        type="submit"
+        fullWidth
+        variant="contained"
+        loading={isPending}
+        sx={{ mt: 2, py: 1.2 }}
+      >
+        Log in
       </Button>
     </Box>
   );

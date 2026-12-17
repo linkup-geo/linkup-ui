@@ -1,61 +1,52 @@
-import { createFileRoute } from "@tanstack/react-router";
-import Header from "@/components/auth/Header";
 import { Box } from "@mui/material";
-import { useProfilePage } from "@/hooks/useProfilePage";
-import UserLoadingState from "@/components/user/UserLoadingState";
+import { useMutation } from "@tanstack/react-query";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
+
 import CurrentUserProfileCard from "@/components/profile/CurrentUserProfileCard";
-import UserPostsSection from "@/components/profile/UserPostsSection";
-import UserPostLocations from "@/components/maps/routemap/UserPostLocations";
-import { useUserTabs } from "@/hooks/useUserTabs";
-import UserTabs from "@/components/profile/UserTabs";
+import ProfileSkeleton from "@/components/profile/ProfileSkeleton";
+import UserContent from "@/components/profile/UserContent";
+import { useAuth } from "@/contexts/AuthProvider";
+import { showApiError } from "@/utils/toasts";
 
 export const Route = createFileRoute("/_protected/profile")({
+  head: () => ({ meta: [{ title: "Your profile · LinkUp" }] }),
   component: ProfilePage,
 });
 
 function ProfilePage() {
-  const { user, handleVerifyEmail, handleLogout, isPending, isError, error } = useProfilePage();
-  const { activeTab, setActiveTab, mapRef } = useUserTabs();
+  const { user, logOut } = useAuth();
+  const navigate = useNavigate();
 
-  if (!user) return <UserLoadingState />;
+  const logout = useMutation({
+    mutationFn: logOut,
+    onSuccess: () => navigate({ to: "/" }),
+    onError: (error) => showApiError(error, "Failed to log out"),
+  });
 
   return (
-    <Box sx={{ minHeight: "100vh", display: "flex", flexDirection: "column" }}>
-      <Header />
-      <Box
-        sx={{
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "center",
-          flexGrow: 1,
-          mt: 4,
-        }}
-      >
-        <CurrentUserProfileCard
-          user={user}
-          handleLogout={handleLogout}
-          handleVerifyEmail={handleVerifyEmail}
-          isError={isError}
-          error={error}
-          isPending={isPending}
-        />
-        <UserTabs activeTab={activeTab} setActiveTab={setActiveTab} />
-
-        {activeTab === "posts" && <UserPostsSection userId={user.id} />}
-        {activeTab === "map" && (
-          <Box
-            ref={mapRef}
-            sx={{
-              height: "calc(100vh - 200px)",
-              width: "100%",
-              mt: 1,
-              scrollMarginTop: "calc(env(safe-area-inset-top, 0px) + 72px)",
-            }}
-          >
-            <UserPostLocations userId={user.id} />
+    <Box
+      sx={{
+        width: "100%",
+        maxWidth: 650,
+        mx: "auto",
+        px: { xs: 0, sm: 2 },
+        py: 4,
+      }}
+    >
+      {user ? (
+        <>
+          <CurrentUserProfileCard
+            user={user}
+            onLogout={() => logout.mutate()}
+            isLoggingOut={logout.isPending}
+          />
+          <Box sx={{ mt: 3 }}>
+            <UserContent userId={user.id} />
           </Box>
-        )}
-      </Box>
+        </>
+      ) : (
+        <ProfileSkeleton />
+      )}
     </Box>
   );
 }

@@ -1,53 +1,33 @@
-import { verificationCooldown } from "@/api/auth";
-import { useState, useEffect, useCallback } from "react";
+import { useEffect, useState } from "react";
 
-const RESEND_TIMEOUT = 30;
+import { getVerificationCooldown } from "@/api/auth";
 
+const RESEND_TIMEOUT_SECONDS = 30;
+
+/** Seconds until the verification email can be resent; 0 means now. */
 export function useResendTimer() {
-  const [resendDisabled, setResendDisabled] = useState(true);
-  const [resendTimer, setResendTimer] = useState(RESEND_TIMEOUT);
-
-  const startResendTimer = useCallback(() => {
-    setResendDisabled(true);
-    setResendTimer(RESEND_TIMEOUT);
-  }, []);
+  // Wait for the server's cooldown before allowing a resend.
+  const [secondsLeft, setSecondsLeft] = useState<number | null>(null);
 
   useEffect(() => {
-    const initializeCooldown = async () => {
-      const { success, data: cooldownSecondsLeft } = await verificationCooldown();
-
-      if (success && cooldownSecondsLeft !== undefined && cooldownSecondsLeft > 0) {
-        setResendDisabled(true);
-        setResendTimer(cooldownSecondsLeft);
-      } else {
-        setResendDisabled(false);
-        setResendTimer(RESEND_TIMEOUT);
-      }
-    };
-
-    initializeCooldown();
+    getVerificationCooldown()
+      .then((seconds) => setSecondsLeft(Math.max(0, seconds)))
+      .catch(() => setSecondsLeft(0));
   }, []);
 
+  const isCounting = !!secondsLeft;
   useEffect(() => {
-    if (!resendDisabled) return;
-
-    const interval = setInterval(() => {
-      setResendTimer((prev) => {
-        if (prev === 1) {
-          setResendDisabled(false);
-          clearInterval(interval);
-          return RESEND_TIMEOUT;
-        }
-        return prev - 1;
-      });
-    }, 1000);
-
+    if (!isCounting) return;
+    const interval = setInterval(
+      () => setSecondsLeft((seconds) => Math.max(0, (seconds ?? 1) - 1)),
+      1000,
+    );
     return () => clearInterval(interval);
-  }, [resendDisabled]);
+  }, [isCounting]);
 
   return {
-    resendDisabled,
-    resendTimer,
-    startResendTimer,
+    secondsLeft: secondsLeft ?? 0,
+    canResend: secondsLeft === 0,
+    startResendTimer: () => setSecondsLeft(RESEND_TIMEOUT_SECONDS),
   };
 }
