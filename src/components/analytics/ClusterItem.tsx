@@ -1,15 +1,15 @@
+import CenterFocusStrongIcon from "@mui/icons-material/CenterFocusStrong";
+import MoreVertIcon from "@mui/icons-material/MoreVert";
+import PlaceIcon from "@mui/icons-material/Place";
 import {
-  Paper,
   Box,
-  Typography,
   IconButton,
   Menu,
   MenuItem,
+  Paper,
+  Typography,
 } from "@mui/material";
-import MoreVertIcon from "@mui/icons-material/MoreVert";
 import { useState } from "react";
-import PlaceIcon from "@mui/icons-material/Place";
-import CenterFocusStrongIcon from "@mui/icons-material/CenterFocusStrong";
 
 type ClusterItemProps = {
   cluster: ClusterType;

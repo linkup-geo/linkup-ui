@@ -1,8 +1,10 @@
-import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { registerSchema, type RegisterFormData } from "@/schemas/authSchemas";
-import { TextField, Button, Box } from "@mui/material";
+import { Box, Button, TextField } from "@mui/material";
 import { useState } from "react";
+import { Controller, useForm } from "react-hook-form";
+
+import { type RegisterFormData, registerSchema } from "@/schemas/authSchemas";
+
 import PasswordField from "./PasswordInput";
 
 type RegisterFormProps = {

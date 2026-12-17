@@ -1,15 +1,16 @@
-import Header from "@/components/auth/Header";
 import { Box } from "@mui/material";
-import { createFileRoute, useParams } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
+import { createFileRoute, useParams } from "@tanstack/react-router";
+
 import { getUserById } from "@/api/users";
-import UserNotFoundState from "@/components/user/UserNotFoundState";
-import UserLoadingState from "@/components/user/UserLoadingState";
-import UserProfileCard from "@/components/user/UserProfileCard";
-import UserPostsSection from "@/components/profile/UserPostsSection";
+import Header from "@/components/auth/Header";
 import UserPostLocations from "@/components/maps/routemap/UserPostLocations";
-import { useUserTabs } from "@/hooks/useUserTabs";
+import UserPostsSection from "@/components/profile/UserPostsSection";
 import UserTabs from "@/components/profile/UserTabs";
+import UserLoadingState from "@/components/user/UserLoadingState";
+import UserNotFoundState from "@/components/user/UserNotFoundState";
+import UserProfileCard from "@/components/user/UserProfileCard";
+import { useUserTabs } from "@/hooks/useUserTabs";
 
 export const Route = createFileRoute("/users/$userId")({
   component: UserPage,

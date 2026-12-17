@@ -1,4 +1,5 @@
 import { useInfiniteQuery } from "@tanstack/react-query";
+
 import { searchUsersByDisplayName } from "@/api/users";
 
 export function useSearchUsers(query: string) {

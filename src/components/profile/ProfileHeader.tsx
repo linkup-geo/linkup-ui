@@ -1,5 +1,6 @@
 import VerifiedIcon from "@mui/icons-material/Verified";
 import { Box, Typography } from "@mui/material";
+
 import UserAvatar from "../auth/UserAvatar";
 
 export default function ProfileHeader({

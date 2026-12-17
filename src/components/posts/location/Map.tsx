@@ -1,8 +1,10 @@
 import { Box, type SxProps, type Theme } from "@mui/material";
 import { MapContainer, TileLayer } from "react-leaflet";
+
+import { LOCATION_DEFAULT_COORDINATES } from "@/constants/posts";
+
 import LocationMarker from "../create-post/LocationMarker";
 import MapUpdater from "./MapUpdater";
-import { LOCATION_DEFAULT_COORDINATES } from "@/constants/posts";
 
 export type MapProps = {
   mapCenter?: [number, number];

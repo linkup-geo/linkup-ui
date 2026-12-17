@@ -1,6 +1,7 @@
-import { Box, TextField, Button } from "@mui/material";
-import UserAvatar from "@/components/auth/UserAvatar";
+import { Box, Button, TextField } from "@mui/material";
 import { Link } from "@tanstack/react-router";
+
+import UserAvatar from "@/components/auth/UserAvatar";
 
 export default function CommentInput({
   user,

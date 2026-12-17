@@ -1,4 +1,5 @@
 import type { PagedResult } from "@/hooks/usePostList";
+
 import { apiClient } from "./clients";
 
 export const getUserById = async (userId: string): Promise<UserProfile> => {

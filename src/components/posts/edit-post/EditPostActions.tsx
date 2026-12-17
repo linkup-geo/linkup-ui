@@ -1,9 +1,11 @@
-import { Save, Delete } from "@mui/icons-material";
+import { Delete, Save } from "@mui/icons-material";
 import { Box, Button } from "@mui/material";
-import type React from "react";
-import SelectImagesInput from "../create-post/SelectImagesInput";
 import { useNavigate } from "@tanstack/react-router";
+import type React from "react";
+
 import { MAX_IMAGES_COUNT } from "@/constants/posts";
+
+import SelectImagesInput from "../create-post/SelectImagesInput";
 
 type EditPostActionsProps = {
   isEditPending: boolean;

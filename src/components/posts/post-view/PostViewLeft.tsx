@@ -1,4 +1,5 @@
 import { Box } from "@mui/material";
+
 import PostCard from "@/components/posts/post-list/PostCard";
 
 export default function PostViewLeft({

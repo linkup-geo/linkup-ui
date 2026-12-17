@@ -1,7 +1,9 @@
-import { getUserRecommendation } from "@/api/users";
-import { useQuery } from "@tanstack/react-query";
-import RecommendedUserList from "./RecommendedUserList";
 import { Box, Typography } from "@mui/material";
+import { useQuery } from "@tanstack/react-query";
+
+import { getUserRecommendation } from "@/api/users";
+
+import RecommendedUserList from "./RecommendedUserList";
 
 export default function RecommendedUsers() {
   const {

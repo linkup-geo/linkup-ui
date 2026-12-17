@@ -1,5 +1,6 @@
 import type { PagedResult } from "@/hooks/usePostList";
 import { extractApiErrorMessage } from "@/utils/extractErrorMessage";
+
 import { apiClient } from "./clients";
 
 export async function createPost(data: FormData): Promise<string> {

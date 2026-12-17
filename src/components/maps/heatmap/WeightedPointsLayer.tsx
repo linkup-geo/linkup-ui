@@ -1,6 +1,7 @@
-import { CircleMarker } from "react-leaflet";
-import { useMapBounds } from "@/hooks/useMapBounds";
 import { useMediaQuery, useTheme } from "@mui/material";
+import { CircleMarker } from "react-leaflet";
+
+import { useMapBounds } from "@/hooks/useMapBounds";
 
 type PointDto = {
   latitude: number;

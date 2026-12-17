@@ -1,11 +1,12 @@
 import { Box, CircularProgress, Typography } from "@mui/material";
-import { createFileRoute, useParams } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
+import { createFileRoute, useParams } from "@tanstack/react-router";
+
 import { getPostById } from "@/api/posts";
-import { usePostToggleLike } from "@/hooks/usePostToggleLike";
 import Header from "@/components/auth/Header";
-import PostViewLeft from "@/components/posts/post-view/PostViewLeft";
 import PostCommentsSection from "@/components/posts/post-view/PostCommentsSection";
+import PostViewLeft from "@/components/posts/post-view/PostViewLeft";
+import { usePostToggleLike } from "@/hooks/usePostToggleLike";
 
 export const Route = createFileRoute("/posts/$postId")({
   component: PostViewPage,

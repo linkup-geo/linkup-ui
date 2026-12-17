@@ -1,21 +1,22 @@
 import {
+  Alert,
   Box,
   Card,
   CardContent,
   Divider,
   Typography,
-  Alert,
 } from "@mui/material";
-import GoogleAuthButton from "@/components/auth/GoogleAuthButton";
-import RegisterForm from "@/components/auth/RegisterForm";
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { useAuth } from "@/contexts/AuthProvider";
-import AuthPrompt from "@/components/auth/AuthPrompt";
 import { useMutation } from "@tanstack/react-query";
-import { register } from "@/api/auth";
-import Header from "@/components/auth/Header";
-import { extractApiErrorMessage } from "@/utils/extractErrorMessage";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect } from "react";
+
+import { register } from "@/api/auth";
+import AuthPrompt from "@/components/auth/AuthPrompt";
+import GoogleAuthButton from "@/components/auth/GoogleAuthButton";
+import Header from "@/components/auth/Header";
+import RegisterForm from "@/components/auth/RegisterForm";
+import { useAuth } from "@/contexts/AuthProvider";
+import { extractApiErrorMessage } from "@/utils/extractErrorMessage";
 
 export const Route = createFileRoute("/_guest-only/register")({
   component: RegisterPage,

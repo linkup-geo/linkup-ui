@@ -1,4 +1,4 @@
-import { Box, Alert } from "@mui/material";
+import { Alert, Box } from "@mui/material";
 
 export default function PostsError() {
   return (

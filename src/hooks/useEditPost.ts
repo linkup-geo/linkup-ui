@@ -1,13 +1,13 @@
-import type React from "react";
-
-import { useState, useEffect } from "react";
-import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { postSchema, type PostFormValues } from "@/schemas/postSchemas";
-import { deletePostById, updatePost } from "@/api/posts";
 import { useMutation } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
+import type React from "react";
+import { useEffect, useState } from "react";
+import { useForm } from "react-hook-form";
+
+import { deletePostById, updatePost } from "@/api/posts";
 import { MAX_IMAGES_COUNT } from "@/constants/posts";
+import { type PostFormValues, postSchema } from "@/schemas/postSchemas";
 
 type UseEditPostProps = {
   postId: string;

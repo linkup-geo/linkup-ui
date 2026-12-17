@@ -1,21 +1,22 @@
 import {
+  Alert,
   Box,
   Card,
   CardContent,
-  Typography,
-  Alert,
   Divider,
+  Typography,
 } from "@mui/material";
 import { createFileRoute } from "@tanstack/react-router";
-import Header from "@/components/auth/Header";
-import SelectedImagesList from "@/components/posts/create-post/SelectedImagesList";
-import CreatePostActions from "@/components/posts/create-post/CreatePostActions";
-import useCreatePost from "@/hooks/useCreatePost";
-import UserInfoSection from "@/components/posts/create-post/UserInfoSection";
-import ContentField from "@/components/posts/create-post/ContentField";
-import LocationModal from "@/components/posts/create-post/LocationModal";
 import { useState } from "react";
+
+import Header from "@/components/auth/Header";
+import ContentField from "@/components/posts/create-post/ContentField";
+import CreatePostActions from "@/components/posts/create-post/CreatePostActions";
+import LocationModal from "@/components/posts/create-post/LocationModal";
+import SelectedImagesList from "@/components/posts/create-post/SelectedImagesList";
 import SelectLocationButton from "@/components/posts/create-post/SelectLocationButton";
+import UserInfoSection from "@/components/posts/create-post/UserInfoSection";
+import useCreatePost from "@/hooks/useCreatePost";
 
 export const Route = createFileRoute("/_protected/create-post")({
   component: CreatePostPage,

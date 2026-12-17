@@ -1,9 +1,11 @@
 import { Box, CircularProgress, Typography } from "@mui/material";
-import CommentInput from "./CommentInput";
-import { useAuth } from "@/contexts/AuthProvider";
-import usePostComments from "@/hooks/usePostComments";
 import { useParams } from "@tanstack/react-router";
+
+import { useAuth } from "@/contexts/AuthProvider";
 import { useCommentListToggleLike } from "@/hooks/useCommentListToggleLike";
+import usePostComments from "@/hooks/usePostComments";
+
+import CommentInput from "./CommentInput";
 import PostCommentCard from "./PostCommentCard";
 
 export default function PostCommentsSection() {

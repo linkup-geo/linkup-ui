@@ -1,21 +1,22 @@
-import GoogleAuthButton from "@/components/auth/GoogleAuthButton";
-import { useAuth } from "@/contexts/AuthProvider";
 import {
+  Alert,
   Box,
   Card,
   CardContent,
-  Typography,
-  Alert,
   Divider,
+  Typography,
 } from "@mui/material";
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import LoginForm from "@/components/auth/LoginForm";
-import AuthPrompt from "@/components/auth/AuthPrompt";
 import { useMutation } from "@tanstack/react-query";
-import { login } from "@/api/auth";
-import Header from "@/components/auth/Header";
-import { extractApiErrorMessage } from "@/utils/extractErrorMessage";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect } from "react";
+
+import { login } from "@/api/auth";
+import AuthPrompt from "@/components/auth/AuthPrompt";
+import GoogleAuthButton from "@/components/auth/GoogleAuthButton";
+import Header from "@/components/auth/Header";
+import LoginForm from "@/components/auth/LoginForm";
+import { useAuth } from "@/contexts/AuthProvider";
+import { extractApiErrorMessage } from "@/utils/extractErrorMessage";
 
 export const Route = createFileRoute("/_guest-only/login")({
   component: LoginPage,

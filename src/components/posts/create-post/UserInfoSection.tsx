@@ -1,6 +1,7 @@
+import { Box, Typography } from "@mui/material";
+
 import UserAvatar from "@/components/auth/UserAvatar";
 import { useAuth } from "@/contexts/AuthProvider";
-import { Box, Typography } from "@mui/material";
 
 export default function UserInfoSection() {
   const { user } = useAuth();

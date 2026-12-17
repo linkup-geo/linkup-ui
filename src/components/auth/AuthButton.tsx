@@ -1,8 +1,10 @@
 import { Button } from "@mui/material";
-import { ROUTES } from "@/constants/routes";
-import UserAvatar from "./UserAvatar";
-import { useAuth } from "@/contexts/AuthProvider";
 import { useNavigate } from "@tanstack/react-router";
+
+import { ROUTES } from "@/constants/routes";
+import { useAuth } from "@/contexts/AuthProvider";
+
+import UserAvatar from "./UserAvatar";
 
 interface AuthButtonProps {
   variant?: "text" | "outlined" | "contained";

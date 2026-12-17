@@ -1,6 +1,7 @@
+import "react-photo-view/dist/react-photo-view.css";
+
 import { Box, useMediaQuery, useTheme } from "@mui/material";
 import { PhotoProvider, PhotoView } from "react-photo-view";
-import "react-photo-view/dist/react-photo-view.css";
 
 export default function PostPhotos({ photos }: { photos: PostPhoto[] }) {
   const theme = useTheme();

@@ -1,13 +1,14 @@
 import { Box, CircularProgress } from "@mui/material";
 import { createFileRoute } from "@tanstack/react-router";
-import { useInView } from "react-intersection-observer";
 import { useMemo } from "react";
+import { useInView } from "react-intersection-observer";
+
 import Header from "@/components/auth/Header";
+import AddNewPostButton from "@/components/posts/post-list/AddNewPostButton";
+import FilteringTabs from "@/components/posts/post-list/FilteringTabs";
+import PostsList from "@/components/posts/post-list/PostsList";
 import { usePostList } from "@/hooks/usePostList";
 import { usePostListToggleLike } from "@/hooks/usePostListToggleLike";
-import FilteringTabs from "@/components/posts/post-list/FilteringTabs";
-import AddNewPostButton from "@/components/posts/post-list/AddNewPostButton";
-import PostsList from "@/components/posts/post-list/PostsList";
 
 export const Route = createFileRoute("/")({
   component: PostsListPage,

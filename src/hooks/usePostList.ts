@@ -1,4 +1,5 @@
-import { useInfiniteQuery, type InfiniteData } from "@tanstack/react-query";
+import { type InfiniteData, useInfiniteQuery } from "@tanstack/react-query";
+
 import { fetchPosts } from "../api/posts";
 
 export type PagedResult<T> = {

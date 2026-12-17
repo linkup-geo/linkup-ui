@@ -1,5 +1,6 @@
-import { useAuth } from "@/contexts/AuthProvider";
 import { Tab, Tabs } from "@mui/material";
+
+import { useAuth } from "@/contexts/AuthProvider";
 
 type FilteringTabsProps = {
   sort: PostSortType;

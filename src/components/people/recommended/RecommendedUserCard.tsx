@@ -1,8 +1,10 @@
-import { Box, Typography, Button } from "@mui/material";
-import UserAvatar from "../../auth/UserAvatar";
+import { Box, Button, Typography } from "@mui/material";
 import { Link } from "@tanstack/react-router";
-import { useFollowUser } from "@/hooks/useFollowUser";
 import { useState } from "react";
+
+import { useFollowUser } from "@/hooks/useFollowUser";
+
+import UserAvatar from "../../auth/UserAvatar";
 
 export default function RecommendedUserCard({
   userInfo,

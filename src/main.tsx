@@ -1,17 +1,16 @@
+import "./styles.css";
+
+import { ThemeProvider } from "@emotion/react";
+import CssBaseline from "@mui/material/CssBaseline";
+import { createRouter, RouterProvider } from "@tanstack/react-router";
 import ReactDOM from "react-dom/client";
-import { RouterProvider, createRouter } from "@tanstack/react-router";
+import { Toaster } from "react-hot-toast";
 
+import { AuthProvider, useAuth } from "./contexts/AuthProvider.tsx";
 import * as TanStackQueryProvider from "./integrations/tanstack-query/root-provider.tsx";
-
 // Import the generated route tree
 import { routeTree } from "./routeTree.gen";
-
-import "./styles.css";
-import { ThemeProvider } from "@emotion/react";
 import theme from "./theme.ts";
-import CssBaseline from "@mui/material/CssBaseline";
-import { AuthProvider, useAuth } from "./contexts/AuthProvider.tsx";
-import { Toaster } from "react-hot-toast";
 
 // Create a new router instance
 

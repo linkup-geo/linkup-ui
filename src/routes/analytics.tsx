@@ -1,18 +1,19 @@
-import { getPostClusters } from "@/api/posts";
-import Header from "@/components/auth/Header";
-import Heatmap from "@/components/maps/heatmap/Heatmap";
-import ClusterItem from "@/components/analytics/ClusterItem";
 import {
   Box,
-  Typography,
-  List,
   CircularProgress,
-  useTheme,
+  List,
+  Typography,
   useMediaQuery,
+  useTheme,
 } from "@mui/material";
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
+
+import { getPostClusters } from "@/api/posts";
+import ClusterItem from "@/components/analytics/ClusterItem";
+import Header from "@/components/auth/Header";
+import Heatmap from "@/components/maps/heatmap/Heatmap";
 
 export const Route = createFileRoute("/analytics")({
   component: Analytics,

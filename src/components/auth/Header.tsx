@@ -1,23 +1,25 @@
-import { useState } from "react";
+import { Menu as MenuIcon } from "@mui/icons-material";
 import {
   AppBar,
-  Toolbar,
-  Typography,
-  Button,
-  IconButton,
   Box,
+  Button,
+  Container,
   Drawer,
+  IconButton,
   List,
   ListItem,
   ListItemButton,
   ListItemText,
-  Container,
+  Toolbar,
+  Typography,
   useMediaQuery,
   useTheme,
 } from "@mui/material";
-import { Menu as MenuIcon } from "@mui/icons-material";
 import { Link } from "@tanstack/react-router";
+import { useState } from "react";
+
 import internet from "@/assets/internet.svg";
+
 import AuthButton from "./AuthButton";
 
 type HeaderProps = {

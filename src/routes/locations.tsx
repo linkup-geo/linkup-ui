@@ -1,18 +1,19 @@
+import { Box, CircularProgress } from "@mui/material";
+import { createFileRoute } from "@tanstack/react-router";
+import { useMemo } from "react";
+import { useInView } from "react-intersection-observer";
+
 import Header from "@/components/auth/Header";
 import Map from "@/components/posts/location/Map";
 import RadiusPickerButton from "@/components/posts/location/RadiusPickerButton";
 import FilteringTabs from "@/components/posts/post-list/FilteringTabs";
 import PostsError from "@/components/posts/post-list/PostsError";
+import PostsList from "@/components/posts/post-list/PostsList";
 import SelectLocationPrompt from "@/components/posts/post-list/SelectLocationPrompt";
 import { DEFAULT_ZOOM } from "@/constants/posts";
 import { usePostList } from "@/hooks/usePostList";
-import { usePostLocation } from "@/hooks/usePostLocation";
 import { usePostListToggleLike } from "@/hooks/usePostListToggleLike";
-import { Box, CircularProgress } from "@mui/material";
-import { createFileRoute } from "@tanstack/react-router";
-import { useMemo } from "react";
-import { useInView } from "react-intersection-observer";
-import PostsList from "@/components/posts/post-list/PostsList";
+import { usePostLocation } from "@/hooks/usePostLocation";
 
 export const Route = createFileRoute("/locations")({
   validateSearch: (search: Record<string, unknown>) => {

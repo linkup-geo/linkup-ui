@@ -1,11 +1,12 @@
-import { createPost, reverseGeocode } from "@/api/posts";
-import { MAX_IMAGES_COUNT } from "@/constants/posts";
-import { postSchema, type PostFormValues } from "@/schemas/postSchemas";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
 import React, { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
+
+import { createPost, reverseGeocode } from "@/api/posts";
+import { MAX_IMAGES_COUNT } from "@/constants/posts";
+import { type PostFormValues, postSchema } from "@/schemas/postSchemas";
 
 export default function useCreatePost() {
   const navigate = useNavigate();

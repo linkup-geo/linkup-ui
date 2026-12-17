@@ -1,7 +1,8 @@
-import { MAX_IMAGES_COUNT } from "@/constants/posts";
 import { Close } from "@mui/icons-material";
-import { Box, Typography, IconButton } from "@mui/material";
+import { Box, IconButton, Typography } from "@mui/material";
 import { useEffect, useState } from "react";
+
+import { MAX_IMAGES_COUNT } from "@/constants/posts";
 
 type SelectedImagesProps = {
   selectedImages: File[];

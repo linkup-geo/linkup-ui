@@ -1,15 +1,16 @@
-import { resendVerification } from "@/api/auth";
-import { ResendEmailButton } from "@/components/auth/ResendEmailButton";
-import { useResendTimer } from "@/hooks/useResendTimer";
-import { Alert, Box, Card, CardContent, Typography } from "@mui/material";
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import CheckIcon from "@mui/icons-material/Check";
+import { Alert, Box, Card, CardContent, Typography } from "@mui/material";
 import { useMutation } from "@tanstack/react-query";
-import Header from "@/components/auth/Header";
-import { extractApiErrorMessage } from "@/utils/extractErrorMessage";
-import { ROUTES } from "@/constants/routes";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect } from "react";
+
+import { resendVerification } from "@/api/auth";
+import Header from "@/components/auth/Header";
+import { ResendEmailButton } from "@/components/auth/ResendEmailButton";
+import { ROUTES } from "@/constants/routes";
 import { useAuth } from "@/contexts/AuthProvider";
+import { useResendTimer } from "@/hooks/useResendTimer";
+import { extractApiErrorMessage } from "@/utils/extractErrorMessage";
 
 export const Route = createFileRoute("/_protected/verify-email")({
   component: VerifyEmail,

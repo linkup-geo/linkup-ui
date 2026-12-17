@@ -1,6 +1,7 @@
 import { Box, Typography } from "@mui/material";
-import SearchedUserCard from "./SearchedUserCard";
+
 import UsersLoading from "../UsersLoading";
+import SearchedUserCard from "./SearchedUserCard";
 
 type UserListProps = {
   users?: SearchedUser[];

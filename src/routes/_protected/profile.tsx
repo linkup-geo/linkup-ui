@@ -1,13 +1,14 @@
-import { createFileRoute } from "@tanstack/react-router";
-import Header from "@/components/auth/Header";
 import { Box } from "@mui/material";
-import { useProfilePage } from "@/hooks/useProfilePage";
-import UserLoadingState from "@/components/user/UserLoadingState";
+import { createFileRoute } from "@tanstack/react-router";
+
+import Header from "@/components/auth/Header";
+import UserPostLocations from "@/components/maps/routemap/UserPostLocations";
 import CurrentUserProfileCard from "@/components/profile/CurrentUserProfileCard";
 import UserPostsSection from "@/components/profile/UserPostsSection";
-import UserPostLocations from "@/components/maps/routemap/UserPostLocations";
-import { useUserTabs } from "@/hooks/useUserTabs";
 import UserTabs from "@/components/profile/UserTabs";
+import UserLoadingState from "@/components/user/UserLoadingState";
+import { useProfilePage } from "@/hooks/useProfilePage";
+import { useUserTabs } from "@/hooks/useUserTabs";
 
 export const Route = createFileRoute("/_protected/profile")({
   component: ProfilePage,

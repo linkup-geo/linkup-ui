@@ -1,5 +1,5 @@
-import { Button } from "@mui/material";
 import GoogleIcon from "@mui/icons-material/Google";
+import { Button } from "@mui/material";
 
 export default function GoogleAuthButton() {
   const handleLoginWithGoogle = async () => {

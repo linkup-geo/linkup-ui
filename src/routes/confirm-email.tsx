@@ -1,16 +1,17 @@
-import { confirmEmail, refreshToken } from "@/api/auth";
-import { Box, Card, CardContent, Typography, Alert } from "@mui/material";
+import CheckIcon from "@mui/icons-material/Check";
+import { Alert, Box, Card, CardContent, Typography } from "@mui/material";
+import { useMutation } from "@tanstack/react-query";
 import {
   createFileRoute,
   useNavigate,
   useSearch,
 } from "@tanstack/react-router";
-import CheckIcon from "@mui/icons-material/Check";
 import { useEffect } from "react";
-import { useMutation } from "@tanstack/react-query";
+
+import { confirmEmail, refreshToken } from "@/api/auth";
 import Header from "@/components/auth/Header";
-import { extractApiErrorMessage } from "@/utils/extractErrorMessage";
 import { useAuth } from "@/contexts/AuthProvider";
+import { extractApiErrorMessage } from "@/utils/extractErrorMessage";
 
 export const Route = createFileRoute("/confirm-email")({
   validateSearch: (

@@ -1,6 +1,7 @@
-import Header from "@/components/auth/Header";
 import { Box, Card, CardContent, Typography } from "@mui/material";
 import { useTheme } from "@mui/material/styles";
+
+import Header from "@/components/auth/Header";
 
 type PostNotFoundProps = {
   title?: string;

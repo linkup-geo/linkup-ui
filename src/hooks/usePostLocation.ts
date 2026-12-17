@@ -1,6 +1,7 @@
+import { useCallback, useEffect } from "react";
+
 import { getDefaultLocation } from "@/api/posts";
 import { Route } from "@/routes/locations";
-import { useCallback, useEffect } from "react";
 
 export function usePostLocation() {
   const navigate = Route.useNavigate();

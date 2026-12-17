@@ -1,9 +1,11 @@
-import { searchUsersByDisplayName } from "@/api/users";
 import { Box, CircularProgress } from "@mui/material";
 import { useInfiniteQuery } from "@tanstack/react-query";
 import { useInView } from "react-intersection-observer";
-import SearchedUserList from "./SearchedUserList";
+
+import { searchUsersByDisplayName } from "@/api/users";
 import { useDebounce } from "@/hooks/useDebounce";
+
+import SearchedUserList from "./SearchedUserList";
 
 type SearchedUsersType = {
   query: string;

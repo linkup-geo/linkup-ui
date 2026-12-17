@@ -1,11 +1,5 @@
-import { forgotPassword } from "@/api/auth";
-import Header from "@/components/auth/Header";
-import CheckIcon from "@mui/icons-material/Check";
-import {
-  forgotPasswordSchema,
-  type ForgotPasswordSchemaType,
-} from "@/schemas/authSchemas";
 import { zodResolver } from "@hookform/resolvers/zod";
+import CheckIcon from "@mui/icons-material/Check";
 import {
   Alert,
   Box,
@@ -18,7 +12,14 @@ import {
 import { useMutation } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
 import { Controller, useForm } from "react-hook-form";
+
+import { forgotPassword } from "@/api/auth";
 import AuthPrompt from "@/components/auth/AuthPrompt";
+import Header from "@/components/auth/Header";
+import {
+  forgotPasswordSchema,
+  type ForgotPasswordSchemaType,
+} from "@/schemas/authSchemas";
 import { extractApiErrorMessage } from "@/utils/extractErrorMessage";
 
 export const Route = createFileRoute("/_guest-only/forgot-password")({

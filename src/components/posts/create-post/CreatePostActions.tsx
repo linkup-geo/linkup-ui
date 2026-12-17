@@ -1,8 +1,9 @@
 import { Send } from "@mui/icons-material";
 import { Box, Button } from "@mui/material";
-import React from "react";
-import SelectImagesInput from "./SelectImagesInput";
 import { useNavigate } from "@tanstack/react-router";
+import React from "react";
+
+import SelectImagesInput from "./SelectImagesInput";
 
 type CreatePostActionsProps = {
   isPending: boolean;

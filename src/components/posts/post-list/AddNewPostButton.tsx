@@ -1,6 +1,6 @@
+import { Add } from "@mui/icons-material";
 import { Fab } from "@mui/material";
 import { Link } from "@tanstack/react-router";
-import { Add } from "@mui/icons-material";
 
 export default function AddNewPostButton() {
   return (

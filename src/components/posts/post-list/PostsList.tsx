@@ -1,9 +1,11 @@
-import PostsLoading from "./PostsLoading";
-import PostsError from "./PostsError";
-import PostsNotFound from "./PostsNotFound";
-import PostCard from "./PostCard";
-import { getBorderRadius } from "@/utils/post-card/getBorderRadius";
 import { useMediaQuery, useTheme } from "@mui/material";
+
+import { getBorderRadius } from "@/utils/post-card/getBorderRadius";
+
+import PostCard from "./PostCard";
+import PostsError from "./PostsError";
+import PostsLoading from "./PostsLoading";
+import PostsNotFound from "./PostsNotFound";
 
 interface PostsListProps {
   posts: Post[];

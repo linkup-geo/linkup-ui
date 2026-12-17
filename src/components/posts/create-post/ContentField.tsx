@@ -1,6 +1,7 @@
-import type { PostFormValues } from "@/schemas/postSchemas";
 import { Box, TextField, Typography } from "@mui/material";
-import { Controller, type Control, type FieldErrors } from "react-hook-form";
+import { type Control, Controller, type FieldErrors } from "react-hook-form";
+
+import type { PostFormValues } from "@/schemas/postSchemas";
 
 type ContentFieldProps = {
   control: Control<PostFormValues>;

@@ -1,4 +1,5 @@
 import { Marker, useMapEvents } from "react-leaflet";
+
 import { defaultMarkerIcon } from "@/utils/defaultMarkerIcon";
 
 type LocationMarkerProps = {

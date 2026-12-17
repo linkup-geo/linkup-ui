@@ -1,25 +1,26 @@
 import {
+  Alert,
   Box,
   Card,
   CardContent,
-  Typography,
-  Alert,
   Divider,
+  Typography,
 } from "@mui/material";
-import { createFileRoute } from "@tanstack/react-router";
-import Header from "@/components/auth/Header";
-import EditPostActions from "@/components/posts/edit-post/EditPostActions";
-import useEditPost from "@/hooks/useEditPost";
-import { useState } from "react";
-import ContentField from "@/components/posts/create-post/ContentField";
-import SelectLocationButton from "@/components/posts/create-post/SelectLocationButton";
-import LocationModal from "@/components/posts/create-post/LocationModal";
-import UserInfoSection from "@/components/posts/create-post/UserInfoSection";
-import SelectedImagesList from "@/components/posts/create-post/SelectedImagesList";
 import { useQuery } from "@tanstack/react-query";
+import { createFileRoute } from "@tanstack/react-router";
+import { useState } from "react";
+
 import { getPostById } from "@/api/posts";
-import PostsLoading from "@/components/posts/post-list/PostsLoading";
+import Header from "@/components/auth/Header";
+import ContentField from "@/components/posts/create-post/ContentField";
+import LocationModal from "@/components/posts/create-post/LocationModal";
+import SelectedImagesList from "@/components/posts/create-post/SelectedImagesList";
+import SelectLocationButton from "@/components/posts/create-post/SelectLocationButton";
+import UserInfoSection from "@/components/posts/create-post/UserInfoSection";
+import EditPostActions from "@/components/posts/edit-post/EditPostActions";
 import PostNotFound from "@/components/posts/post-list/PostNotFound";
+import PostsLoading from "@/components/posts/post-list/PostsLoading";
+import useEditPost from "@/hooks/useEditPost";
 import { extractApiErrorMessage } from "@/utils/extractErrorMessage";
 
 export const Route = createFileRoute("/_protected/edit-post/$postId")({

@@ -1,8 +1,9 @@
-import { useAuth } from "@/contexts/AuthProvider";
-import { useNavigate } from "@tanstack/react-router";
 import { useMutation } from "@tanstack/react-query";
+import { useNavigate } from "@tanstack/react-router";
+
 import { logout } from "@/api/auth";
 import { ROUTES } from "@/constants/routes";
+import { useAuth } from "@/contexts/AuthProvider";
 
 export function useProfilePage() {
   const { user, setToken } = useAuth();

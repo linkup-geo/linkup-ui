@@ -1,7 +1,9 @@
 import { Box, Button, Typography } from "@mui/material";
-import UserAvatar from "../../auth/UserAvatar";
 import { Link } from "@tanstack/react-router";
+
 import { useFollowUser } from "@/hooks/useFollowUser";
+
+import UserAvatar from "../../auth/UserAvatar";
 
 export default function SearchedUserCard({ user }: { user: SearchedUser }) {
   const { toggleFollowMutation } = useFollowUser();

@@ -1,6 +1,7 @@
 import { Box, Typography } from "@mui/material";
-import RecommendedUserCard from "./RecommendedUserCard";
+
 import UsersLoading from "../UsersLoading";
+import RecommendedUserCard from "./RecommendedUserCard";
 
 type UserListProps = {
   users?: RecommendedUser[];

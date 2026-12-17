@@ -1,3 +1,7 @@
+import Visibility from "@mui/icons-material/Visibility";
+import VisibilityOff from "@mui/icons-material/VisibilityOff";
+import { IconButton, InputAdornment, TextField } from "@mui/material";
+import type { Dispatch, SetStateAction } from "react";
 import {
   type Control,
   Controller,
@@ -5,10 +9,6 @@ import {
   type FieldValues,
   type Path,
 } from "react-hook-form";
-import { TextField, InputAdornment, IconButton } from "@mui/material";
-import Visibility from "@mui/icons-material/Visibility";
-import VisibilityOff from "@mui/icons-material/VisibilityOff";
-import type { Dispatch, SetStateAction } from "react";
 
 type PasswordFieldProps<T extends FieldValues> = {
   name: Path<T>;

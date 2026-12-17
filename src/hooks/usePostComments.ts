@@ -1,7 +1,8 @@
-import { createPostComment, getPostComments } from "@/api/postComments";
-import { useAuth } from "@/contexts/AuthProvider";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
+
+import { createPostComment, getPostComments } from "@/api/postComments";
+import { useAuth } from "@/contexts/AuthProvider";
 
 export default function usePostComments(postId: string) {
   const queryClient = useQueryClient();

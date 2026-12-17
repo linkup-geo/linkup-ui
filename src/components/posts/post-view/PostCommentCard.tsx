@@ -1,9 +1,10 @@
-import UserAvatar from "@/components/auth/UserAvatar";
-import { useAuth } from "@/contexts/AuthProvider";
 import { Favorite, FavoriteBorder } from "@mui/icons-material";
 import { Box, Card, CardContent, IconButton, Typography } from "@mui/material";
 import { Link, useParams } from "@tanstack/react-router";
 import { formatDistanceToNow } from "date-fns";
+
+import UserAvatar from "@/components/auth/UserAvatar";
+import { useAuth } from "@/contexts/AuthProvider";
 
 type PostCommentCardProps = {
   comment: PostCommentType;

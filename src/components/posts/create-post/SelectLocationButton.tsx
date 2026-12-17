@@ -1,6 +1,6 @@
-import { Button } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
 import PlaceIcon from "@mui/icons-material/Place";
+import { Button } from "@mui/material";
 
 type SelectLocationButtonProps = {
   location: PostLocation | null;

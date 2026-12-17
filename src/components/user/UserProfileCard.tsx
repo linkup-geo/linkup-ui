@@ -1,7 +1,8 @@
-import { Box, Card, CardContent, Divider, Alert } from "@mui/material";
-import ProfileHeader from "@/components/profile/ProfileHeader";
+import { Alert, Box, Card, CardContent, Divider } from "@mui/material";
+
 import FollowButton from "@/components/profile/FollowButton";
 import FollowersInfo from "@/components/profile/FollowersInfo";
+import ProfileHeader from "@/components/profile/ProfileHeader";
 import useToggleFollow from "@/hooks/useToggleFollow";
 
 export default function UserProfileCard({ user }: { user: any }) {

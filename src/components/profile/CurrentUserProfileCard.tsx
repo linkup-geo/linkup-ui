@@ -1,7 +1,9 @@
-import { Box, Card, CardContent, Divider, Alert, Button } from "@mui/material";
-import ProfileHeader from "@/components/profile/ProfileHeader";
+import { Alert, Box, Button, Card, CardContent, Divider } from "@mui/material";
+
 import FollowersInfo from "@/components/profile/FollowersInfo";
+import ProfileHeader from "@/components/profile/ProfileHeader";
 import { extractApiErrorMessage } from "@/utils/extractErrorMessage";
+
 import EmailVerificationCall from "./EmailVerificationCall";
 
 type CurrentUserProfileCardType = {

@@ -1,5 +1,6 @@
+import { useCallback, useEffect, useState } from "react";
+
 import { verificationCooldown } from "@/api/auth";
-import { useState, useEffect, useCallback } from "react";
 
 const RESEND_TIMEOUT = 30;
 

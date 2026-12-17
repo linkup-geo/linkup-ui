@@ -1,17 +1,18 @@
+import Box from "@mui/material/Box";
+import CircularProgress from "@mui/material/CircularProgress";
+import { useQuery } from "@tanstack/react-query";
+import type { InternalAxiosRequestConfig } from "axios";
 import {
   createContext,
+  type ReactNode,
   useContext,
   useEffect,
   useLayoutEffect,
   useState,
-  type ReactNode,
 } from "react";
-import type { InternalAxiosRequestConfig } from "axios";
-import { apiClient } from "@/api/clients";
+
 import { getCurrentUser, refreshToken } from "@/api/auth";
-import CircularProgress from "@mui/material/CircularProgress";
-import { useQuery } from "@tanstack/react-query";
-import Box from "@mui/material/Box";
+import { apiClient } from "@/api/clients";
 
 export type AuthContextType = {
   user: User | undefined;

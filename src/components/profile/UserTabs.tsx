@@ -1,5 +1,6 @@
-import type { UserTabsType } from "@/hooks/useUserTabs";
 import { Box, Tab, Tabs } from "@mui/material";
+
+import type { UserTabsType } from "@/hooks/useUserTabs";
 
 type UserTabsProps = {
   activeTab: UserTabsType;

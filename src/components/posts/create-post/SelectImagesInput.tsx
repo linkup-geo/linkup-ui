@@ -1,7 +1,8 @@
-import { MAX_IMAGES_COUNT } from "@/constants/posts";
 import { PhotoCamera } from "@mui/icons-material";
 import { Button } from "@mui/material";
 import type React from "react";
+
+import { MAX_IMAGES_COUNT } from "@/constants/posts";
 
 type SelectImagesInputProps = {
   selectedImagesCount: number;

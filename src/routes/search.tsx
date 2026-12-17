@@ -1,8 +1,9 @@
 import { Box, Card, CardContent } from "@mui/material";
 import { createFileRoute } from "@tanstack/react-router";
+
 import Header from "@/components/auth/Header";
-import SearchedUsers from "@/components/people/searched/SearchedUsers";
 import RecommendedUsers from "@/components/people/recommended/RecommendedUsers";
+import SearchedUsers from "@/components/people/searched/SearchedUsers";
 
 export const Route = createFileRoute("/search")({
   component: UsersSearchPage,

@@ -1,21 +1,23 @@
-import UserAvatar from "@/components/auth/UserAvatar";
-import { Favorite, Comment, Edit, FavoriteBorder } from "@mui/icons-material";
+import { Comment, Edit, Favorite, FavoriteBorder } from "@mui/icons-material";
 import {
+  Box,
   Card,
   CardContent,
-  Box,
-  Typography,
   IconButton,
   type SxProps,
   type Theme,
-  useTheme,
+  Typography,
   useMediaQuery,
+  useTheme,
 } from "@mui/material";
-import { formatDistanceToNow } from "date-fns";
-import PostPhotos from "./PostPhotos";
-import { memo } from "react";
 import { Link, useRouter } from "@tanstack/react-router";
+import { formatDistanceToNow } from "date-fns";
+import { memo } from "react";
+
+import UserAvatar from "@/components/auth/UserAvatar";
 import { useAuth } from "@/contexts/AuthProvider";
+
+import PostPhotos from "./PostPhotos";
 
 type PostCardProps = {
   post: Post;

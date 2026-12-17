@@ -1,6 +1,7 @@
-import { useMapBounds } from "@/hooks/useMapBounds";
 import L from "leaflet";
 import { useEffect } from "react";
+
+import { useMapBounds } from "@/hooks/useMapBounds";
 
 export default function HeatmapLayer({
   points,

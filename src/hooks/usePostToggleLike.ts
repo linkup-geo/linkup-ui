@@ -1,10 +1,12 @@
-import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { togglePostLike } from "../api/posts";
-import { useCallback } from "react";
-import { useAuth } from "@/contexts/AuthProvider";
 import { useTheme } from "@mui/material";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useCallback } from "react";
 import toast from "react-hot-toast";
+
+import { useAuth } from "@/contexts/AuthProvider";
 import { getToastStyle } from "@/utils/toastTheme";
+
+import { togglePostLike } from "../api/posts";
 
 export function usePostToggleLike() {
   const queryClient = useQueryClient();

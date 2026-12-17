@@ -1,7 +1,8 @@
-import { MapContainer, TileLayer, Marker, useMapEvents } from "react-leaflet";
 import { useState } from "react";
-import { defaultMarkerIcon } from "@/utils/defaultMarkerIcon";
+import { MapContainer, Marker, TileLayer, useMapEvents } from "react-leaflet";
+
 import { DEFAULT_ZOOM, LOCATION_DEFAULT_COORDINATES } from "@/constants/posts";
+import { defaultMarkerIcon } from "@/utils/defaultMarkerIcon";
 
 function LocationMarker({
   onSelect,

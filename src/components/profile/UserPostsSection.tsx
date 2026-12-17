@@ -1,8 +1,10 @@
 import { Box, CircularProgress } from "@mui/material";
 import { useMemo } from "react";
 import { useInView } from "react-intersection-observer";
+
 import { usePostList } from "@/hooks/usePostList";
 import { usePostListToggleLike } from "@/hooks/usePostListToggleLike";
+
 import PostsList from "../posts/post-list/PostsList";
 
 export default function UserPostsSection({ userId }: { userId: string }) {

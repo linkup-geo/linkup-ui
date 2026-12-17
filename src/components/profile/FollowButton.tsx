@@ -1,6 +1,6 @@
-import { Button } from "@mui/material";
 import PersonAddIcon from "@mui/icons-material/PersonAdd";
 import PersonRemoveIcon from "@mui/icons-material/PersonRemove";
+import { Button } from "@mui/material";
 
 export default function FollowButton({
   user,

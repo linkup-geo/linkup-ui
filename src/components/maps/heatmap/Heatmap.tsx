@@ -1,17 +1,17 @@
-import { MapContainer, TileLayer } from "react-leaflet";
-import { useState } from "react";
-import { useQuery } from "@tanstack/react-query";
 import { useMediaQuery, useTheme } from "@mui/material";
+import { useQuery } from "@tanstack/react-query";
+import { useState } from "react";
+import { MapContainer, TileLayer } from "react-leaflet";
 
 import { getHeatmapPoints } from "@/api/posts";
-import ClusterMarker from "./ClusterMarker";
-import WeightedPointsLayer from "./WeightedPointsLayer";
-
 import {
   HEATMAP_DEFAULT_COORDINATES_DESKTOP,
   HEATMAP_DEFAULT_COORDINATES_MOBILE,
   HEATMAP_ZOOM,
 } from "@/constants/posts";
+
+import ClusterMarker from "./ClusterMarker";
+import WeightedPointsLayer from "./WeightedPointsLayer";
 
 type HeatMapProps = {
   style?: React.CSSProperties;

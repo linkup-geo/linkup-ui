@@ -1,19 +1,20 @@
-import {
-  MapContainer,
-  TileLayer,
-  Polyline,
-  Marker,
-  Popup,
-} from "react-leaflet";
-import { type LatLngExpression } from "leaflet";
 import { Box, CircularProgress, Typography } from "@mui/material";
 import { useQuery } from "@tanstack/react-query";
-import { getUserPostLocations } from "@/api/posts";
-import { useMemo } from "react";
-import { DEFAULT_ZOOM } from "@/constants/posts";
-import { defaultMarkerIcon } from "@/utils/defaultMarkerIcon";
 import { useNavigate } from "@tanstack/react-router";
 import { format } from "date-fns";
+import { type LatLngExpression } from "leaflet";
+import { useMemo } from "react";
+import {
+  MapContainer,
+  Marker,
+  Polyline,
+  Popup,
+  TileLayer,
+} from "react-leaflet";
+
+import { getUserPostLocations } from "@/api/posts";
+import { DEFAULT_ZOOM } from "@/constants/posts";
+import { defaultMarkerIcon } from "@/utils/defaultMarkerIcon";
 
 type UserPostLocationsProps = {
   userId: string;

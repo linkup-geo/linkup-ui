@@ -1,4 +1,3 @@
-import { getBorderRadius } from "@/utils/post-card/getBorderRadius";
 import {
   Box,
   Card,
@@ -7,6 +6,8 @@ import {
   useMediaQuery,
   useTheme,
 } from "@mui/material";
+
+import { getBorderRadius } from "@/utils/post-card/getBorderRadius";
 
 type PostsLoadingProps = {
   cardNumber?: number;

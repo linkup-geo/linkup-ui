@@ -1,15 +1,17 @@
+import { useTheme } from "@mui/material/styles";
 import {
+  type InfiniteData,
   useMutation,
   useQueryClient,
-  type InfiniteData,
 } from "@tanstack/react-query";
+import { useCallback } from "react";
+import toast from "react-hot-toast";
+
+import { useAuth } from "@/contexts/AuthProvider";
+import { getToastStyle } from "@/utils/toastTheme";
+
 import { togglePostLike } from "../api/posts";
 import type { PagedResult } from "./usePostList";
-import { useCallback } from "react";
-import { useAuth } from "@/contexts/AuthProvider";
-import toast from "react-hot-toast";
-import { getToastStyle } from "@/utils/toastTheme";
-import { useTheme } from "@mui/material/styles";
 
 type UsePostListToggleLikeParams = {
   sort: PostSortType;

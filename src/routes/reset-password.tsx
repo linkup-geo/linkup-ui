@@ -1,28 +1,29 @@
-import { resetPassword } from "@/api/auth";
+import { zodResolver } from "@hookform/resolvers/zod";
+import CheckIcon from "@mui/icons-material/Check";
 import {
+  Alert,
   Box,
+  Button,
   Card,
   CardContent,
   Typography,
-  Alert,
-  Button,
 } from "@mui/material";
+import { useMutation } from "@tanstack/react-query";
 import {
   createFileRoute,
   useNavigate,
   useSearch,
 } from "@tanstack/react-router";
-import CheckIcon from "@mui/icons-material/Check";
 import { useState } from "react";
-import { useMutation } from "@tanstack/react-query";
+import { useForm } from "react-hook-form";
+
+import { resetPassword } from "@/api/auth";
 import Header from "@/components/auth/Header";
+import PasswordField from "@/components/auth/PasswordInput";
 import {
   resetPasswordSchema,
   type ResetPasswordSchemaType,
 } from "@/schemas/authSchemas";
-import PasswordField from "@/components/auth/PasswordInput";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
 import { extractApiErrorMessage } from "@/utils/extractErrorMessage";
 
 export const Route = createFileRoute("/reset-password")({
