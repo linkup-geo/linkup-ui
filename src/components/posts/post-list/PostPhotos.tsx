@@ -9,7 +9,11 @@ export default function PostPhotos({ photos }: { photos: PostPhoto[] }) {
   if (!photos || photos.length === 0) return null;
   if (photos.length === 1) {
     return (
-      <Box mt={1}>
+      <Box
+        sx={{
+          mt: 1,
+        }}
+      >
         <PhotoProvider>
           <PhotoView src={photos[0].url}>
             <Box
@@ -44,9 +48,17 @@ export default function PostPhotos({ photos }: { photos: PostPhoto[] }) {
   }
 
   return (
-    <Box mt={1}>
+    <Box
+      sx={{
+        mt: 1,
+      }}
+    >
       <PhotoProvider>
-        <Box mt={1}>
+        <Box
+          sx={{
+            mt: 1,
+          }}
+        >
           <PhotoProvider>
             <Box
               sx={{

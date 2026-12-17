@@ -9,7 +9,6 @@ import {
   Divider,
 } from "@mui/material";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import ErrorOutlineIcon from "@mui/icons-material/ErrorOutline";
 import LoginForm from "@/components/auth/LoginForm";
 import AuthPrompt from "@/components/auth/AuthPrompt";
 import { useMutation } from "@tanstack/react-query";
@@ -58,11 +57,13 @@ function LoginPage() {
     >
       <Header />
       <Box
-        display="flex"
-        justifyContent="center"
-        alignItems="center"
-        px={2}
-        flexGrow={1}
+        sx={{
+          display: "flex",
+          justifyContent: "center",
+          alignItems: "center",
+          px: 2,
+          flexGrow: 1,
+        }}
       >
         <Card sx={{ maxWidth: 400, width: "100%", p: 2 }}>
           <CardContent>
@@ -71,10 +72,7 @@ function LoginPage() {
             </Typography>
 
             {isError && (
-              <Alert
-                icon={<ErrorOutlineIcon fontSize="inherit" />}
-                severity="error"
-              >
+              <Alert severity="error">
                 {extractApiErrorMessage(error, "Failed to login")}
               </Alert>
             )}

@@ -1,7 +1,6 @@
 import { Box, Card, CardContent, Divider, Alert, Button } from "@mui/material";
 import ProfileHeader from "@/components/profile/ProfileHeader";
 import FollowersInfo from "@/components/profile/FollowersInfo";
-import ErrorOutlineIcon from "@mui/icons-material/ErrorOutline";
 import { extractApiErrorMessage } from "@/utils/extractErrorMessage";
 import EmailVerificationCall from "./EmailVerificationCall";
 
@@ -25,11 +24,7 @@ export default function CurrentUserProfileCard({
   return (
     <Box sx={{ width: "100%", maxWidth: 650, mb: 2 }}>
       {isError && (
-        <Alert
-          icon={<ErrorOutlineIcon fontSize="inherit" />}
-          sx={{ mb: 2 }}
-          severity="error"
-        >
+        <Alert sx={{ mb: 2 }} severity="error">
           {extractApiErrorMessage(
             error,
             "Failed to logout. Please try again later",

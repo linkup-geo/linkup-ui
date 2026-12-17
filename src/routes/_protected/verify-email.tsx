@@ -4,7 +4,6 @@ import { useResendTimer } from "@/hooks/useResendTimer";
 import { Alert, Box, Card, CardContent, Typography } from "@mui/material";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import CheckIcon from "@mui/icons-material/Check";
-import ErrorOutlineIcon from "@mui/icons-material/ErrorOutline";
 import { useMutation } from "@tanstack/react-query";
 import Header from "@/components/auth/Header";
 import { extractApiErrorMessage } from "@/utils/extractErrorMessage";
@@ -52,11 +51,13 @@ function VerifyEmail() {
     >
       <Header />
       <Box
-        display="flex"
-        justifyContent="center"
-        alignItems="center"
-        flexGrow={1}
-        px={2}
+        sx={{
+          display: "flex",
+          justifyContent: "center",
+          alignItems: "center",
+          flexGrow: 1,
+          px: 2,
+        }}
       >
         <Card sx={{ maxWidth: 400, width: "100%", p: 2 }}>
           <CardContent
@@ -77,7 +78,6 @@ function VerifyEmail() {
 
             {isError && (
               <Alert
-                icon={<ErrorOutlineIcon fontSize="inherit" />}
                 sx={{ display: "flex", justifyContent: "center" }}
                 severity="error"
               >
@@ -88,11 +88,22 @@ function VerifyEmail() {
               </Alert>
             )}
 
-            <Typography align="center" color="text.secondary">
+            <Typography
+              align="center"
+              sx={{
+                color: "text.secondary",
+              }}
+            >
               Check your inbox to verify email
             </Typography>
 
-            <Box mt={3} display="flex" justifyContent="center">
+            <Box
+              sx={{
+                mt: 3,
+                display: "flex",
+                justifyContent: "center",
+              }}
+            >
               <ResendEmailButton
                 resendDisabled={resendDisabled || isPending}
                 resendTimer={resendTimer}

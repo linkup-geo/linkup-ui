@@ -60,9 +60,20 @@ export default function ClusterItem({
         backgroundColor: isSelected ? "#abf2aa" : "background.default",
       }}
     >
-      <Box display="flex" justifyContent="space-between" alignItems="center">
+      <Box
+        sx={{
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+        }}
+      >
         <Box>
-          <Typography variant="subtitle1" fontWeight="bold">
+          <Typography
+            variant="subtitle1"
+            sx={{
+              fontWeight: "bold",
+            }}
+          >
             {cluster.name}
           </Typography>
 

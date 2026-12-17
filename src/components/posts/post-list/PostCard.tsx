@@ -77,7 +77,13 @@ const PostCard = memo(function PostCard({
 
         <Box sx={{ flexGrow: 1, minWidth: 0, overflow: "hidden" }}>
           <Box sx={{ mb: 0.5 }}>
-            <Typography variant="subtitle2" fontWeight={600} noWrap>
+            <Typography
+              variant="subtitle2"
+              noWrap
+              sx={{
+                fontWeight: 600,
+              }}
+            >
               <Link
                 className="no-nav"
                 to={user?.id === post.author.id ? "/profile" : "/users/$userId"}
@@ -109,9 +115,11 @@ const PostCard = memo(function PostCard({
                 <Typography
                   variant="caption"
                   color={theme.palette.text.secondary}
-                  textOverflow="ellipsis"
-                  overflow="hidden"
                   noWrap
+                  sx={{
+                    textOverflow: "ellipsis",
+                    overflow: "hidden",
+                  }}
                 >
                   <Link
                     className="no-nav"

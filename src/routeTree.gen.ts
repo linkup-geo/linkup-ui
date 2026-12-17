@@ -9,42 +9,35 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as SearchRouteImport } from './routes/search'
-import { Route as ResetPasswordRouteImport } from './routes/reset-password'
-import { Route as LocationsRouteImport } from './routes/locations'
-import { Route as ConfirmEmailRouteImport } from './routes/confirm-email'
-import { Route as AnalyticsRouteImport } from './routes/analytics'
-import { Route as ProtectedRouteImport } from './routes/_protected'
-import { Route as GuestRouteImport } from './routes/_guest'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as UsersUserIdRouteImport } from './routes/users/$userId'
-import { Route as PostsPostIdRouteImport } from './routes/posts/$postId'
-import { Route as ProtectedVerifyEmailRouteImport } from './routes/_protected/verify-email'
-import { Route as ProtectedProfileRouteImport } from './routes/_protected/profile'
-import { Route as ProtectedCreatePostRouteImport } from './routes/_protected/create-post'
-import { Route as GuestOnlyRegisterRouteImport } from './routes/_guest-only/register'
-import { Route as GuestOnlyLoginRouteImport } from './routes/_guest-only/login'
+import { Route as GuestOnlyRouteImport } from './routes/_guest-only'
+import { Route as ProtectedRouteImport } from './routes/_protected'
+import { Route as AnalyticsRouteImport } from './routes/analytics'
+import { Route as ConfirmEmailRouteImport } from './routes/confirm-email'
+import { Route as LocationsRouteImport } from './routes/locations'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as SearchRouteImport } from './routes/search'
 import { Route as GuestOnlyForgotPasswordRouteImport } from './routes/_guest-only/forgot-password'
+import { Route as GuestOnlyLoginRouteImport } from './routes/_guest-only/login'
+import { Route as GuestOnlyRegisterRouteImport } from './routes/_guest-only/register'
+import { Route as ProtectedCreatePostRouteImport } from './routes/_protected/create-post'
+import { Route as ProtectedProfileRouteImport } from './routes/_protected/profile'
+import { Route as ProtectedVerifyEmailRouteImport } from './routes/_protected/verify-email'
+import { Route as PostsPostIdRouteImport } from './routes/posts/$postId'
+import { Route as UsersUserIdRouteImport } from './routes/users/$userId'
 import { Route as ProtectedEditPostPostIdRouteImport } from './routes/_protected/edit-post/$postId'
 
-const SearchRoute = SearchRouteImport.update({
-  id: '/search',
-  path: '/search',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ResetPasswordRoute = ResetPasswordRouteImport.update({
-  id: '/reset-password',
-  path: '/reset-password',
+const GuestOnlyRoute = GuestOnlyRouteImport.update({
+  id: '/_guest-only',
   getParentRoute: () => rootRouteImport,
 } as any)
-const LocationsRoute = LocationsRouteImport.update({
-  id: '/locations',
-  path: '/locations',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ConfirmEmailRoute = ConfirmEmailRouteImport.update({
-  id: '/confirm-email',
-  path: '/confirm-email',
+const ProtectedRoute = ProtectedRouteImport.update({
+  id: '/_protected',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AnalyticsRoute = AnalyticsRouteImport.update({
@@ -52,32 +45,44 @@ const AnalyticsRoute = AnalyticsRouteImport.update({
   path: '/analytics',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ProtectedRoute = ProtectedRouteImport.update({
-  id: '/_protected',
+const ConfirmEmailRoute = ConfirmEmailRouteImport.update({
+  id: '/confirm-email',
+  path: '/confirm-email',
   getParentRoute: () => rootRouteImport,
 } as any)
-const GuestRoute = GuestRouteImport.update({
-  id: '/_guest',
+const LocationsRoute = LocationsRouteImport.update({
+  id: '/locations',
+  path: '/locations',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
   getParentRoute: () => rootRouteImport,
 } as any)
-const UsersUserIdRoute = UsersUserIdRouteImport.update({
-  id: '/users/$userId',
-  path: '/users/$userId',
+const SearchRoute = SearchRouteImport.update({
+  id: '/search',
+  path: '/search',
   getParentRoute: () => rootRouteImport,
 } as any)
-const PostsPostIdRoute = PostsPostIdRouteImport.update({
-  id: '/posts/$postId',
-  path: '/posts/$postId',
-  getParentRoute: () => rootRouteImport,
+const GuestOnlyForgotPasswordRoute = GuestOnlyForgotPasswordRouteImport.update({
+  id: '/forgot-password',
+  path: '/forgot-password',
+  getParentRoute: () => GuestOnlyRoute,
 } as any)
-const ProtectedVerifyEmailRoute = ProtectedVerifyEmailRouteImport.update({
-  id: '/verify-email',
-  path: '/verify-email',
+const GuestOnlyLoginRoute = GuestOnlyLoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => GuestOnlyRoute,
+} as any)
+const GuestOnlyRegisterRoute = GuestOnlyRegisterRouteImport.update({
+  id: '/register',
+  path: '/register',
+  getParentRoute: () => GuestOnlyRoute,
+} as any)
+const ProtectedCreatePostRoute = ProtectedCreatePostRouteImport.update({
+  id: '/create-post',
+  path: '/create-post',
   getParentRoute: () => ProtectedRoute,
 } as any)
 const ProtectedProfileRoute = ProtectedProfileRouteImport.update({
@@ -85,24 +90,19 @@ const ProtectedProfileRoute = ProtectedProfileRouteImport.update({
   path: '/profile',
   getParentRoute: () => ProtectedRoute,
 } as any)
-const ProtectedCreatePostRoute = ProtectedCreatePostRouteImport.update({
-  id: '/create-post',
-  path: '/create-post',
+const ProtectedVerifyEmailRoute = ProtectedVerifyEmailRouteImport.update({
+  id: '/verify-email',
+  path: '/verify-email',
   getParentRoute: () => ProtectedRoute,
 } as any)
-const GuestOnlyRegisterRoute = GuestOnlyRegisterRouteImport.update({
-  id: '/_guest-only/register',
-  path: '/register',
+const PostsPostIdRoute = PostsPostIdRouteImport.update({
+  id: '/posts/$postId',
+  path: '/posts/$postId',
   getParentRoute: () => rootRouteImport,
 } as any)
-const GuestOnlyLoginRoute = GuestOnlyLoginRouteImport.update({
-  id: '/_guest-only/login',
-  path: '/login',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const GuestOnlyForgotPasswordRoute = GuestOnlyForgotPasswordRouteImport.update({
-  id: '/_guest-only/forgot-password',
-  path: '/forgot-password',
+const UsersUserIdRoute = UsersUserIdRouteImport.update({
+  id: '/users/$userId',
+  path: '/users/$userId',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProtectedEditPostPostIdRoute = ProtectedEditPostPostIdRouteImport.update({
@@ -148,7 +148,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/_guest': typeof GuestRoute
+  '/_guest-only': typeof GuestOnlyRouteWithChildren
   '/_protected': typeof ProtectedRouteWithChildren
   '/analytics': typeof AnalyticsRoute
   '/confirm-email': typeof ConfirmEmailRoute
@@ -203,7 +203,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
-    | '/_guest'
+    | '/_guest-only'
     | '/_protected'
     | '/analytics'
     | '/confirm-email'
@@ -223,48 +223,38 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  GuestRoute: typeof GuestRoute
+  GuestOnlyRoute: typeof GuestOnlyRouteWithChildren
   ProtectedRoute: typeof ProtectedRouteWithChildren
   AnalyticsRoute: typeof AnalyticsRoute
   ConfirmEmailRoute: typeof ConfirmEmailRoute
   LocationsRoute: typeof LocationsRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   SearchRoute: typeof SearchRoute
-  GuestOnlyForgotPasswordRoute: typeof GuestOnlyForgotPasswordRoute
-  GuestOnlyLoginRoute: typeof GuestOnlyLoginRoute
-  GuestOnlyRegisterRoute: typeof GuestOnlyRegisterRoute
   PostsPostIdRoute: typeof PostsPostIdRoute
   UsersUserIdRoute: typeof UsersUserIdRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/search': {
-      id: '/search'
-      path: '/search'
-      fullPath: '/search'
-      preLoaderRoute: typeof SearchRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/reset-password': {
-      id: '/reset-password'
-      path: '/reset-password'
-      fullPath: '/reset-password'
-      preLoaderRoute: typeof ResetPasswordRouteImport
+    '/_guest-only': {
+      id: '/_guest-only'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof GuestOnlyRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/locations': {
-      id: '/locations'
-      path: '/locations'
-      fullPath: '/locations'
-      preLoaderRoute: typeof LocationsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/confirm-email': {
-      id: '/confirm-email'
-      path: '/confirm-email'
-      fullPath: '/confirm-email'
-      preLoaderRoute: typeof ConfirmEmailRouteImport
+    '/_protected': {
+      id: '/_protected'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof ProtectedRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/analytics': {
@@ -274,46 +264,60 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AnalyticsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_protected': {
-      id: '/_protected'
-      path: ''
-      fullPath: ''
-      preLoaderRoute: typeof ProtectedRouteImport
+    '/confirm-email': {
+      id: '/confirm-email'
+      path: '/confirm-email'
+      fullPath: '/confirm-email'
+      preLoaderRoute: typeof ConfirmEmailRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_guest': {
-      id: '/_guest'
-      path: ''
-      fullPath: ''
-      preLoaderRoute: typeof GuestRouteImport
+    '/locations': {
+      id: '/locations'
+      path: '/locations'
+      fullPath: '/locations'
+      preLoaderRoute: typeof LocationsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/users/$userId': {
-      id: '/users/$userId'
-      path: '/users/$userId'
-      fullPath: '/users/$userId'
-      preLoaderRoute: typeof UsersUserIdRouteImport
+    '/search': {
+      id: '/search'
+      path: '/search'
+      fullPath: '/search'
+      preLoaderRoute: typeof SearchRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/posts/$postId': {
-      id: '/posts/$postId'
-      path: '/posts/$postId'
-      fullPath: '/posts/$postId'
-      preLoaderRoute: typeof PostsPostIdRouteImport
-      parentRoute: typeof rootRouteImport
+    '/_guest-only/forgot-password': {
+      id: '/_guest-only/forgot-password'
+      path: '/forgot-password'
+      fullPath: '/forgot-password'
+      preLoaderRoute: typeof GuestOnlyForgotPasswordRouteImport
+      parentRoute: typeof GuestOnlyRoute
     }
-    '/_protected/verify-email': {
-      id: '/_protected/verify-email'
-      path: '/verify-email'
-      fullPath: '/verify-email'
-      preLoaderRoute: typeof ProtectedVerifyEmailRouteImport
+    '/_guest-only/login': {
+      id: '/_guest-only/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof GuestOnlyLoginRouteImport
+      parentRoute: typeof GuestOnlyRoute
+    }
+    '/_guest-only/register': {
+      id: '/_guest-only/register'
+      path: '/register'
+      fullPath: '/register'
+      preLoaderRoute: typeof GuestOnlyRegisterRouteImport
+      parentRoute: typeof GuestOnlyRoute
+    }
+    '/_protected/create-post': {
+      id: '/_protected/create-post'
+      path: '/create-post'
+      fullPath: '/create-post'
+      preLoaderRoute: typeof ProtectedCreatePostRouteImport
       parentRoute: typeof ProtectedRoute
     }
     '/_protected/profile': {
@@ -323,32 +327,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProtectedProfileRouteImport
       parentRoute: typeof ProtectedRoute
     }
-    '/_protected/create-post': {
-      id: '/_protected/create-post'
-      path: '/create-post'
-      fullPath: '/create-post'
-      preLoaderRoute: typeof ProtectedCreatePostRouteImport
+    '/_protected/verify-email': {
+      id: '/_protected/verify-email'
+      path: '/verify-email'
+      fullPath: '/verify-email'
+      preLoaderRoute: typeof ProtectedVerifyEmailRouteImport
       parentRoute: typeof ProtectedRoute
     }
-    '/_guest-only/register': {
-      id: '/_guest-only/register'
-      path: '/register'
-      fullPath: '/register'
-      preLoaderRoute: typeof GuestOnlyRegisterRouteImport
+    '/posts/$postId': {
+      id: '/posts/$postId'
+      path: '/posts/$postId'
+      fullPath: '/posts/$postId'
+      preLoaderRoute: typeof PostsPostIdRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_guest-only/login': {
-      id: '/_guest-only/login'
-      path: '/login'
-      fullPath: '/login'
-      preLoaderRoute: typeof GuestOnlyLoginRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/_guest-only/forgot-password': {
-      id: '/_guest-only/forgot-password'
-      path: '/forgot-password'
-      fullPath: '/forgot-password'
-      preLoaderRoute: typeof GuestOnlyForgotPasswordRouteImport
+    '/users/$userId': {
+      id: '/users/$userId'
+      path: '/users/$userId'
+      fullPath: '/users/$userId'
+      preLoaderRoute: typeof UsersUserIdRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_protected/edit-post/$postId': {
@@ -360,6 +357,22 @@ declare module '@tanstack/react-router' {
     }
   }
 }
+
+interface GuestOnlyRouteChildren {
+  GuestOnlyForgotPasswordRoute: typeof GuestOnlyForgotPasswordRoute
+  GuestOnlyLoginRoute: typeof GuestOnlyLoginRoute
+  GuestOnlyRegisterRoute: typeof GuestOnlyRegisterRoute
+}
+
+const GuestOnlyRouteChildren: GuestOnlyRouteChildren = {
+  GuestOnlyForgotPasswordRoute: GuestOnlyForgotPasswordRoute,
+  GuestOnlyLoginRoute: GuestOnlyLoginRoute,
+  GuestOnlyRegisterRoute: GuestOnlyRegisterRoute,
+}
+
+const GuestOnlyRouteWithChildren = GuestOnlyRoute._addFileChildren(
+  GuestOnlyRouteChildren,
+)
 
 interface ProtectedRouteChildren {
   ProtectedCreatePostRoute: typeof ProtectedCreatePostRoute
@@ -381,16 +394,13 @@ const ProtectedRouteWithChildren = ProtectedRoute._addFileChildren(
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  GuestRoute: GuestRoute,
+  GuestOnlyRoute: GuestOnlyRouteWithChildren,
   ProtectedRoute: ProtectedRouteWithChildren,
   AnalyticsRoute: AnalyticsRoute,
   ConfirmEmailRoute: ConfirmEmailRoute,
   LocationsRoute: LocationsRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   SearchRoute: SearchRoute,
-  GuestOnlyForgotPasswordRoute: GuestOnlyForgotPasswordRoute,
-  GuestOnlyLoginRoute: GuestOnlyLoginRoute,
-  GuestOnlyRegisterRoute: GuestOnlyRegisterRoute,
   PostsPostIdRoute: PostsPostIdRoute,
   UsersUserIdRoute: UsersUserIdRoute,
 }

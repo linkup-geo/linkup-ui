@@ -48,7 +48,12 @@ export default function UserPostLocations({ userId }: UserPostLocationsProps) {
 
   if (isLoading) {
     return (
-      <Box textAlign="center" mt={1}>
+      <Box
+        sx={{
+          textAlign: "center",
+          mt: 1,
+        }}
+      >
         <CircularProgress />
       </Box>
     );
@@ -57,8 +62,12 @@ export default function UserPostLocations({ userId }: UserPostLocationsProps) {
   if (!timestampedPositions.length)
     return (
       <Typography
-        sx={{ width: "100%", mt: 4, color: "text.secondary" }}
-        textAlign="center"
+        sx={{
+          textAlign: "center",
+          width: "100%",
+          mt: 4,
+          color: "text.secondary",
+        }}
       >
         User doesn't have posts with locations yet
       </Typography>

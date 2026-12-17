@@ -15,7 +15,14 @@ export default function RecommendedUsers() {
 
   return (
     <Box>
-      <Typography fontWeight="bold" color="textSecondary" mb={1.5} ml={1}>
+      <Typography
+        color="textSecondary"
+        sx={{
+          fontWeight: "bold",
+          mb: 1.5,
+          ml: 1,
+        }}
+      >
         Follow suggestions
       </Typography>
       <RecommendedUserList

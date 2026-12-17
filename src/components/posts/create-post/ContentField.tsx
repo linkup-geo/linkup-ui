@@ -29,7 +29,7 @@ export default function ContentField({
             variant="outlined"
             error={!!errors.content}
             helperText={errors.content?.message}
-            inputProps={{ maxLength: 300 }}
+            slotProps={{ htmlInput: { maxLength: 300 } }}
             sx={{ mb: 1 }}
           />
         )}

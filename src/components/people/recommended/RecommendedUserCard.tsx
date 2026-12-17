@@ -47,14 +47,22 @@ export default function RecommendedUserCard({
         <Link to="/users/$userId" params={{ userId: userInfo.user.id }}>
           <Typography
             variant="subtitle1"
-            fontWeight={600}
-            sx={{ lineHeight: 1 }}
+            sx={{
+              fontWeight: 600,
+              lineHeight: 1,
+            }}
           >
             {userInfo.user.displayName}
           </Typography>
         </Link>
 
-        <Typography variant="body2" color="text.secondary" noWrap>
+        <Typography
+          variant="body2"
+          noWrap
+          sx={{
+            color: "text.secondary",
+          }}
+        >
           {userInfo.followersCount
             ? `${userInfo.followersCount} users following`
             : userInfo.sameLocationsCount

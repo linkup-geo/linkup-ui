@@ -65,9 +65,11 @@ export default function PostCommentCard({
                 <Typography
                   component="span"
                   variant="subtitle2"
-                  fontWeight={600}
                   noWrap
-                  sx={{ mr: 0.5 }}
+                  sx={{
+                    fontWeight: 600,
+                    mr: 0.5,
+                  }}
                 >
                   {comment.author.displayName}
                 </Typography>
@@ -106,12 +108,22 @@ export default function PostCommentCard({
           </Box>
 
           <Box sx={{ display: "flex", alignItems: "center", gap: 1, mt: 0.5 }}>
-            <Typography variant="caption" color="text.secondary">
+            <Typography
+              variant="caption"
+              sx={{
+                color: "text.secondary",
+              }}
+            >
               {formatDistanceToNow(new Date(comment.createdAt), {
                 addSuffix: true,
               })}
             </Typography>
-            <Typography variant="caption" color="text.secondary">
+            <Typography
+              variant="caption"
+              sx={{
+                color: "text.secondary",
+              }}
+            >
               {comment.reactionCount || 0} likes
             </Typography>
           </Box>

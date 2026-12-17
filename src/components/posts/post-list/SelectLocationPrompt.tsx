@@ -10,10 +10,21 @@ export default function SelectLocationPrompt() {
       }}
     >
       <CardContent sx={{ p: 3 }}>
-        <Typography variant="h6" color="text.secondary" sx={{ mb: 1 }}>
+        <Typography
+          variant="h6"
+          sx={{
+            color: "text.secondary",
+            mb: 1,
+          }}
+        >
           Select a location
         </Typography>
-        <Typography variant="body2" color="text.secondary">
+        <Typography
+          variant="body2"
+          sx={{
+            color: "text.secondary",
+          }}
+        >
           Click on the map to choose a place and view nearby posts.
         </Typography>
       </CardContent>

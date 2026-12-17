@@ -46,10 +46,12 @@ export default function PostCommentsSection() {
         </Box>
       ) : !comments?.length ? (
         <Typography
-          mt={2}
           variant="body1"
-          color="text.secondary"
-          textAlign="center"
+          sx={{
+            mt: 2,
+            color: "text.secondary",
+            textAlign: "center",
+          }}
         >
           Be first to comment the post!
         </Typography>

@@ -32,8 +32,10 @@ export default function SearchedUserCard({ user }: { user: SearchedUser }) {
         <Link to="/users/$userId" params={{ userId: user.id }}>
           <Typography
             variant="subtitle1"
-            fontWeight={600}
-            sx={{ lineHeight: 1 }}
+            sx={{
+              fontWeight: 600,
+              lineHeight: 1,
+            }}
           >
             {user.displayName}
           </Typography>

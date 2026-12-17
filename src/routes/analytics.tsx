@@ -65,10 +65,12 @@ function Analytics() {
           }}
         >
           <Typography
-            textAlign="center"
             variant="h6"
-            sx={{ mb: { xs: 2, md: 4 } }}
             gutterBottom
+            sx={{
+              textAlign: "center",
+              mb: { xs: 2, md: 4 },
+            }}
           >
             Clusters of Posts
           </Typography>

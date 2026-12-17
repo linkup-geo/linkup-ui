@@ -13,7 +13,12 @@ export default function UserNotFoundState() {
           height: "50vh",
         }}
       >
-        <Typography variant="h6" color="text.secondary">
+        <Typography
+          variant="h6"
+          sx={{
+            color: "text.secondary",
+          }}
+        >
           User not found
         </Typography>
       </Box>

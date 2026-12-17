@@ -1,5 +1,5 @@
 import { Outlet, createRootRouteWithContext } from "@tanstack/react-router";
-import { TanstackDevtools } from "@tanstack/react-devtools";
+import { TanStackDevtools } from "@tanstack/react-devtools";
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
 import TanStackQueryDevtools from "../integrations/tanstack-query/devtools";
 
@@ -19,7 +19,7 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
       <>
         <Outlet />
         {isDev && (
-          <TanstackDevtools
+          <TanStackDevtools
             config={{
               position: "bottom-left",
             }}

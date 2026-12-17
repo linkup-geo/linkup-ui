@@ -25,7 +25,12 @@ export default function RadiusPickerButton({
         zIndex: 1000,
       }}
     >
-      <Typography fontSize={10} noWrap>
+      <Typography
+        noWrap
+        sx={{
+          fontSize: 10,
+        }}
+      >
         {radius ? (radius < 1 ? `${radius * 1000} m` : `${radius} km`) : "R"}
       </Typography>
     </Button>

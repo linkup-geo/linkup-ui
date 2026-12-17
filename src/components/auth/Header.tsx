@@ -51,7 +51,14 @@ export default function Header({ currentPage }: HeaderProps) {
           userSelect: "none",
         }}
       >
-        <Box component="img" src={internet} height="35px" mr={1} />
+        <Box
+          component="img"
+          src={internet}
+          sx={{
+            height: "35px",
+            mr: 1,
+          }}
+        />
         <Typography variant="h6" component="div">
           LinkUp
         </Typography>
@@ -97,7 +104,14 @@ export default function Header({ currentPage }: HeaderProps) {
                 userSelect: "none",
               }}
             >
-              <Box component="img" src={internet} height="40px" mr={1} />
+              <Box
+                component="img"
+                src={internet}
+                sx={{
+                  height: "40px",
+                  mr: 1,
+                }}
+              />
               <Typography
                 variant="h6"
                 component="div"

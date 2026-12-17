@@ -13,7 +13,6 @@ import {
   useSearch,
 } from "@tanstack/react-router";
 import CheckIcon from "@mui/icons-material/Check";
-import ErrorOutlineIcon from "@mui/icons-material/ErrorOutline";
 import { useState } from "react";
 import { useMutation } from "@tanstack/react-query";
 import Header from "@/components/auth/Header";
@@ -92,11 +91,13 @@ function ResetPasswordPage() {
     >
       <Header />
       <Box
-        display="flex"
-        justifyContent="center"
-        alignItems="center"
-        flexGrow={1}
-        px={2}
+        sx={{
+          display: "flex",
+          justifyContent: "center",
+          alignItems: "center",
+          flexGrow: 1,
+          px: 2,
+        }}
       >
         <Card sx={{ maxWidth: 400, width: "100%", p: 2 }}>
           <CardContent
@@ -107,10 +108,7 @@ function ResetPasswordPage() {
             </Typography>
 
             {!verificationToken && !isError && !isSuccess && !isPending && (
-              <Alert
-                icon={<ErrorOutlineIcon fontSize="inherit" />}
-                severity="error"
-              >
+              <Alert severity="error">
                 Verification token is missing. Please check your email for the
                 correct link.
               </Alert>
@@ -123,10 +121,7 @@ function ResetPasswordPage() {
             )}
 
             {isError && (
-              <Alert
-                icon={<ErrorOutlineIcon fontSize="inherit" />}
-                severity="error"
-              >
+              <Alert severity="error">
                 {extractApiErrorMessage(
                   error,
                   "Failed to reset password. Please, try again later",
@@ -135,7 +130,12 @@ function ResetPasswordPage() {
             )}
 
             {isPending && (
-              <Typography align="center" color="text.secondary">
+              <Typography
+                align="center"
+                sx={{
+                  color: "text.secondary",
+                }}
+              >
                 Verifying...
               </Typography>
             )}

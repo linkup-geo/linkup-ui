@@ -1,7 +1,6 @@
 import { forgotPassword } from "@/api/auth";
 import Header from "@/components/auth/Header";
 import CheckIcon from "@mui/icons-material/Check";
-import ErrorOutlineIcon from "@mui/icons-material/ErrorOutline";
 import {
   forgotPasswordSchema,
   type ForgotPasswordSchemaType,
@@ -59,11 +58,13 @@ function ForgotPassword() {
     >
       <Header />
       <Box
-        display="flex"
-        justifyContent="center"
-        alignItems="center"
-        flexGrow={1}
-        px={2}
+        sx={{
+          display: "flex",
+          justifyContent: "center",
+          alignItems: "center",
+          flexGrow: 1,
+          px: 2,
+        }}
       >
         <Card sx={{ maxWidth: 400, width: "100%", p: 2 }}>
           <CardContent
@@ -84,7 +85,6 @@ function ForgotPassword() {
 
             {isError && (
               <Alert
-                icon={<ErrorOutlineIcon fontSize="inherit" />}
                 sx={{ display: "flex", justifyContent: "center" }}
                 severity="error"
               >

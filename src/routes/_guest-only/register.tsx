@@ -10,7 +10,6 @@ import GoogleAuthButton from "@/components/auth/GoogleAuthButton";
 import RegisterForm from "@/components/auth/RegisterForm";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useAuth } from "@/contexts/AuthProvider";
-import ErrorOutlineIcon from "@mui/icons-material/ErrorOutline";
 import AuthPrompt from "@/components/auth/AuthPrompt";
 import { useMutation } from "@tanstack/react-query";
 import { register } from "@/api/auth";
@@ -58,11 +57,13 @@ function RegisterPage() {
     >
       <Header />
       <Box
-        display="flex"
-        justifyContent="center"
-        alignItems="center"
-        flexGrow={1}
-        px={2}
+        sx={{
+          display: "flex",
+          justifyContent: "center",
+          alignItems: "center",
+          flexGrow: 1,
+          px: 2,
+        }}
       >
         <Card sx={{ maxWidth: 400, width: "100%", p: 2 }}>
           <CardContent>
@@ -71,10 +72,7 @@ function RegisterPage() {
             </Typography>
 
             {isError && (
-              <Alert
-                icon={<ErrorOutlineIcon fontSize="inherit" />}
-                severity="error"
-              >
+              <Alert severity="error">
                 {extractApiErrorMessage(error, "Failed to create an account")}
               </Alert>
             )}
