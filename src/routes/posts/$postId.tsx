@@ -1,62 +1,71 @@
-import { Box, CircularProgress, Typography } from "@mui/material";
-import { useQuery } from "@tanstack/react-query";
-import { createFileRoute, useParams } from "@tanstack/react-router";
+import { Box } from "@mui/material";
+import { createFileRoute } from "@tanstack/react-router";
 
-import { getPostById } from "@/api/posts";
-import Header from "@/components/auth/Header";
+import NotFoundPage from "@/components/common/NotFoundPage";
+import PostCard from "@/components/posts/post-list/PostCard";
+import PostsLoading from "@/components/posts/post-list/PostsLoading";
 import PostCommentsSection from "@/components/posts/post-view/PostCommentsSection";
-import PostViewLeft from "@/components/posts/post-view/PostViewLeft";
-import { usePostToggleLike } from "@/hooks/usePostToggleLike";
+import { postQuery, usePost } from "@/hooks/usePost";
+
+const TITLE_LENGTH = 60;
 
 export const Route = createFileRoute("/posts/$postId")({
-  component: PostViewPage,
+  // Starts loading on link hover; a missing post is handled by the page.
+  loader: ({ context, params }) =>
+    context.queryClient
+      .ensureQueryData(postQuery(params.postId))
+      .catch(() => null),
+  head: ({ loaderData }) => ({
+    meta: [
+      {
+        title: loaderData
+          ? `${loaderData.author.displayName}: “${loaderData.content.slice(0, TITLE_LENGTH)}” · LinkUp`
+          : "Post · LinkUp",
+      },
+    ],
+  }),
+  component: PostPage,
 });
 
-function PostViewPage() {
-  const { postId } = useParams({ from: "/posts/$postId" });
-  const { handleLike } = usePostToggleLike();
+function PostPage() {
+  const { postId } = Route.useParams();
+  const { data: post, isLoading } = usePost(postId);
 
-  const { data: post, isLoading: postLoading } = useQuery({
-    queryKey: ["posts", postId],
-    queryFn: () =>
-      typeof postId === "string" ? getPostById({ postId }) : undefined,
-    enabled: !!postId,
-  });
+  if (!isLoading && !post) {
+    return (
+      <NotFoundPage
+        title="Post not found"
+        description="It may have been deleted by its author."
+      />
+    );
+  }
 
   return (
     <Box
       sx={{
-        minHeight: "100vh",
-        display: "flex",
-        flexDirection: "column",
-        backgroundColor: "background.default",
+        width: "100%",
+        maxWidth: 1200,
+        mx: "auto",
+        px: { xs: 0, sm: 2 },
+        py: { xs: 0, sm: 3 },
+        display: "grid",
+        gridTemplateColumns: { xs: "1fr", md: "minmax(0, 1fr) minmax(0, 1fr)" },
+        gap: { xs: 0, md: 4 },
+        alignItems: "start",
       }}
     >
-      <Header />
-
-      {postLoading ? (
-        <Box sx={{ display: "flex", justifyContent: "center", mt: 4 }}>
-          <CircularProgress />
-        </Box>
-      ) : !post ? (
-        <Typography align="center" sx={{ mt: 4 }}>
-          Post not found
-        </Typography>
-      ) : (
-        <Box
-          sx={{
-            flex: 1,
-            display: "flex",
-            flexDirection: { xs: "column", md: "row" },
-            height: "calc(100vh - 65px)",
-          }}
-        >
-          <PostViewLeft post={post} handleLike={handleLike} />
-          <PostCommentsSection />
-        </Box>
-      )}
+      <Box sx={{ position: { md: "sticky" }, top: { md: 88 } }}>
+        {post ? (
+          <PostCard
+            post={post}
+            linkToPost={false}
+            sx={{ borderRadius: { xs: 0, sm: 4 } }}
+          />
+        ) : (
+          <PostsLoading cardNumber={1} />
+        )}
+      </Box>
+      <PostCommentsSection postId={postId} />
     </Box>
   );
 }
-
-export default PostViewPage;

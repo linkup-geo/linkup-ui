@@ -8,6 +8,7 @@ import { MAX_IMAGES_COUNT } from "@/constants/posts";
 import SelectImagesInput from "../create-post/SelectImagesInput";
 
 type EditPostActionsProps = {
+  postId: string;
   isEditPending: boolean;
   isDeletePending: boolean;
   handleImageSelect: (event: React.ChangeEvent<HTMLInputElement>) => void;
@@ -16,6 +17,7 @@ type EditPostActionsProps = {
 };
 
 export default function EditPostActions({
+  postId,
   isEditPending,
   isDeletePending,
   handleImageSelect,
@@ -58,7 +60,7 @@ export default function EditPostActions({
         </Button>
         <Button
           variant="outlined"
-          onClick={() => navigate({ to: "/", search: { sort: "recent" } })}
+          onClick={() => navigate({ to: "/posts/$postId", params: { postId } })}
           disabled={isEditPending || isDeletePending}
         >
           Cancel

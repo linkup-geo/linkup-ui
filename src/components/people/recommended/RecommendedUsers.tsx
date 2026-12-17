@@ -1,37 +1,41 @@
-import { Box, Typography } from "@mui/material";
+import { Typography } from "@mui/material";
 import { useQuery } from "@tanstack/react-query";
 
-import { getUserRecommendation } from "@/api/users";
+import { queryKeys } from "@/api/queryKeys";
+import { getRecommendedUsers } from "@/api/users";
 
-import RecommendedUserList from "./RecommendedUserList";
+import UsersLoading from "../UsersLoading";
+import RecommendedUserCard from "./RecommendedUserCard";
 
 export default function RecommendedUsers() {
   const {
     data: users,
-    isLoading,
+    isPending,
     isError,
   } = useQuery({
-    queryKey: ["users", "recommended"],
-    queryFn: getUserRecommendation,
+    queryKey: queryKeys.recommendedUsers,
+    queryFn: getRecommendedUsers,
   });
 
+  // Suggestions are optional: say nothing when there are none or they fail.
+  if (isError || users?.length === 0) return null;
+
   return (
-    <Box>
+    <>
       <Typography
-        color="textSecondary"
-        sx={{
-          fontWeight: "bold",
-          mb: 1.5,
-          ml: 1,
-        }}
+        variant="overline"
+        component="h2"
+        sx={{ display: "block", color: "text.secondary", px: 2, pt: 1 }}
       >
-        Follow suggestions
+        Suggested for you
       </Typography>
-      <RecommendedUserList
-        users={users}
-        isLoading={isLoading}
-        isError={isError}
-      />
-    </Box>
+      {isPending ? (
+        <UsersLoading cardCount={5} />
+      ) : (
+        users.map((info) => (
+          <RecommendedUserCard key={info.user.id} userInfo={info} />
+        ))
+      )}
+    </>
   );
 }

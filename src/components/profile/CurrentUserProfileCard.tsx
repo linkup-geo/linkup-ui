@@ -1,41 +1,25 @@
-import { Alert, Box, Button, Card, CardContent, Divider } from "@mui/material";
+import { Box, Button, Card, CardContent, Divider } from "@mui/material";
 
-import FollowersInfo from "@/components/profile/FollowersInfo";
-import ProfileHeader from "@/components/profile/ProfileHeader";
-import { extractApiErrorMessage } from "@/utils/extractErrorMessage";
+import type { CurrentUser } from "@/types/user";
 
 import EmailVerificationCall from "./EmailVerificationCall";
+import FollowersInfo from "./FollowersInfo";
+import ProfileHeader from "./ProfileHeader";
 
-type CurrentUserProfileCardType = {
-  handleVerifyEmail: VoidFunction;
-  user: User;
-  isError: boolean;
-  error: Error | null;
-  isPending: boolean;
-  handleLogout: VoidFunction;
+type CurrentUserProfileCardProps = {
+  user: CurrentUser;
+  onLogout: () => void;
+  isLoggingOut: boolean;
 };
 
 export default function CurrentUserProfileCard({
-  handleVerifyEmail,
   user,
-  isError,
-  error,
-  isPending,
-  handleLogout,
-}: CurrentUserProfileCardType) {
+  onLogout,
+  isLoggingOut,
+}: CurrentUserProfileCardProps) {
   return (
-    <Box sx={{ width: "100%", maxWidth: 650, mb: 2 }}>
-      {isError && (
-        <Alert sx={{ mb: 2 }} severity="error">
-          {extractApiErrorMessage(
-            error,
-            "Failed to logout. Please try again later",
-          )}
-        </Alert>
-      )}
-      {!user.isVerified && (
-        <EmailVerificationCall handleVerifyEmail={handleVerifyEmail} />
-      )}
+    <Box sx={{ width: "100%" }}>
+      {!user.isVerified && <EmailVerificationCall />}
       <Card>
         <CardContent>
           <Box
@@ -49,11 +33,11 @@ export default function CurrentUserProfileCard({
           >
             <ProfileHeader user={user} />
             <Button
-              variant="contained"
+              variant="outlined"
               size="small"
-              sx={{ my: "auto", width: { xs: "80%", sm: "auto" } }}
-              disabled={isPending}
-              onClick={() => handleLogout()}
+              loading={isLoggingOut}
+              onClick={onLogout}
+              sx={{ width: { xs: "100%", sm: "auto" } }}
             >
               Log out
             </Button>

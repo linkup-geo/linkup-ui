@@ -2,20 +2,16 @@ import { useMediaQuery, useTheme } from "@mui/material";
 import { CircleMarker } from "react-leaflet";
 
 import { useMapBounds } from "@/hooks/useMapBounds";
-
-type PointDto = {
-  latitude: number;
-  longitude: number;
-  count: number;
-};
+import type { HeatmapPoint } from "@/types/post";
+import type { Bounds } from "@/types/post";
 
 export default function WeightedPointsLayer({
   points,
   onBoundsChange,
   onZoomChange,
 }: {
-  points: PointDto[];
-  onBoundsChange: (bounds: BoundsType) => void;
+  points: HeatmapPoint[];
+  onBoundsChange: (bounds: Bounds) => void;
   onZoomChange: (zoom: number) => void;
 }) {
   useMapBounds(onBoundsChange, onZoomChange);

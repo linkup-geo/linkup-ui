@@ -1,44 +1,34 @@
-import type { PagedResult } from "@/hooks/usePostList";
+import type { PagedResult } from "@/types/api";
+import type { RecommendedUser, SearchedUser, UserProfile } from "@/types/user";
 
 import { apiClient } from "./clients";
 
-export const getUserById = async (userId: string): Promise<UserProfile> => {
-  const response = await apiClient.get(`/users/${userId}`);
-  return response.data;
-};
+export const SEARCH_PAGE_SIZE = 20;
 
-export async function toggleFollow({
-  followeeId,
-  isFollowed,
-}: {
-  followeeId: string;
-  isFollowed: boolean;
-}): Promise<void> {
-  await apiClient.post(`/users/${followeeId}/toggle-follow`, {
-    isFollowed,
-  });
+export async function getUser(userId: string): Promise<UserProfile> {
+  const { data } = await apiClient.get<UserProfile>(`/users/${userId}`);
+  return data;
 }
 
-export const getUserRecommendation = async (): Promise<RecommendedUser[]> => {
-  const response = await apiClient.get("/users/recommended");
-  return response.data;
-};
+/** Sets the follow state; the API ignores a request that changes nothing. */
+export async function setFollow(
+  userId: string,
+  isFollowed: boolean,
+): Promise<void> {
+  await apiClient.post(`/users/${userId}/toggle-follow`, { isFollowed });
+}
 
-export const searchUsersByDisplayName = async ({
-  displayName,
-  cursor = "0",
-  pageSize = 20,
-}: {
-  displayName: string;
-  cursor: string;
-  pageSize: number;
-}): Promise<PagedResult<SearchedUser>> => {
-  const response = await apiClient.get("/users", {
-    params: {
-      displayName,
-      pageSize,
-      cursor,
-    },
+export async function getRecommendedUsers(): Promise<RecommendedUser[]> {
+  const { data } = await apiClient.get<RecommendedUser[]>("/users/recommended");
+  return data;
+}
+
+export async function searchUsers(
+  displayName: string,
+  cursor: string,
+): Promise<PagedResult<SearchedUser>> {
+  const { data } = await apiClient.get<PagedResult<SearchedUser>>("/users", {
+    params: { displayName, cursor, pageSize: SEARCH_PAGE_SIZE },
   });
-  return response.data;
-};
+  return data;
+}

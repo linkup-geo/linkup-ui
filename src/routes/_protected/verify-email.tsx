@@ -1,123 +1,57 @@
-import CheckIcon from "@mui/icons-material/Check";
-import { Alert, Box, Card, CardContent, Typography } from "@mui/material";
+import { Alert, Button, Typography } from "@mui/material";
 import { useMutation } from "@tanstack/react-query";
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { useEffect } from "react";
+import { createFileRoute, Navigate } from "@tanstack/react-router";
 
 import { resendVerification } from "@/api/auth";
-import Header from "@/components/auth/Header";
-import { ResendEmailButton } from "@/components/auth/ResendEmailButton";
-import { ROUTES } from "@/constants/routes";
+import AuthCard from "@/components/auth/AuthCard";
 import { useAuth } from "@/contexts/AuthProvider";
 import { useResendTimer } from "@/hooks/useResendTimer";
 import { extractApiErrorMessage } from "@/utils/extractErrorMessage";
 
 export const Route = createFileRoute("/_protected/verify-email")({
-  component: VerifyEmail,
+  head: () => ({ meta: [{ title: "Verify your email · LinkUp" }] }),
+  component: VerifyEmailPage,
 });
 
-function VerifyEmail() {
-  const { resendDisabled, resendTimer, startResendTimer } = useResendTimer();
-  const { isUserLoading, user } = useAuth();
-  const navigate = useNavigate();
-
-  const handleResend = async () => {
-    mutate();
-  };
+function VerifyEmailPage() {
+  const { user } = useAuth();
+  const { secondsLeft, canResend, startResendTimer } = useResendTimer();
 
   const { mutate, isPending, isSuccess, isError, error } = useMutation({
     mutationFn: resendVerification,
-    onSuccess: () => {
-      startResendTimer();
-    },
-    onError: (error: any) => {
-      console.log(error);
-    },
+    onSuccess: startResendTimer,
   });
 
-  useEffect(() => {
-    if (!isUserLoading && user?.isVerified) {
-      navigate({ to: ROUTES.PROFILE, replace: true });
-    }
-  }, [isUserLoading, user, navigate]);
+  if (user?.isVerified) return <Navigate to="/profile" replace />;
 
   return (
-    <Box
-      sx={{
-        minHeight: "100vh",
-        display: "flex",
-        flexDirection: "column",
-        gap: 1,
-      }}
-    >
-      <Header />
-      <Box
-        sx={{
-          display: "flex",
-          justifyContent: "center",
-          alignItems: "center",
-          flexGrow: 1,
-          px: 2,
-        }}
+    <AuthCard title="Verify your email">
+      {isSuccess && (
+        <Alert severity="success">We've sent the email again.</Alert>
+      )}
+      {isError && (
+        <Alert severity="error">
+          {extractApiErrorMessage(
+            error,
+            "Failed to resend the email. Please try again later.",
+          )}
+        </Alert>
+      )}
+      <Typography align="center" sx={{ color: "text.secondary" }}>
+        We've sent a confirmation link to{" "}
+        <strong>{user?.email ?? "your email"}</strong>. Open it to verify your
+        account.
+      </Typography>
+      <Button
+        variant="contained"
+        fullWidth
+        loading={isPending}
+        disabled={!canResend}
+        onClick={() => mutate()}
+        sx={{ mt: 1 }}
       >
-        <Card sx={{ maxWidth: 400, width: "100%", p: 2 }}>
-          <CardContent
-            sx={{ display: "flex", flexDirection: "column", gap: 2 }}
-          >
-            <Typography variant="h4" align="center" gutterBottom>
-              Verify Email
-            </Typography>
-            {isSuccess && (
-              <Alert
-                icon={<CheckIcon fontSize="inherit" />}
-                sx={{ display: "flex", justifyContent: "center" }}
-                severity="success"
-              >
-                Verification resent to your email
-              </Alert>
-            )}
-
-            {isError && (
-              <Alert
-                sx={{ display: "flex", justifyContent: "center" }}
-                severity="error"
-              >
-                {extractApiErrorMessage(
-                  error,
-                  "Failed to resend email verification. Try later",
-                )}
-              </Alert>
-            )}
-
-            <Typography
-              align="center"
-              sx={{
-                color: "text.secondary",
-              }}
-            >
-              Check your inbox to verify email
-            </Typography>
-
-            <Box
-              sx={{
-                mt: 3,
-                display: "flex",
-                justifyContent: "center",
-              }}
-            >
-              <ResendEmailButton
-                resendDisabled={resendDisabled || isPending}
-                resendTimer={resendTimer}
-                isSubmitting={isPending}
-                type="button"
-                variant="contained"
-                caption="Resend Email"
-                onClick={handleResend}
-              />
-            </Box>
-          </CardContent>
-        </Card>
-      </Box>
-    </Box>
+        {canResend ? "Resend email" : `Resend email in ${secondsLeft}s`}
+      </Button>
+    </AuthCard>
   );
 }

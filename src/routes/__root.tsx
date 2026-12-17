@@ -1,39 +1,56 @@
-import { TanStackDevtools } from "@tanstack/react-devtools";
+import { Box } from "@mui/material";
 import type { QueryClient } from "@tanstack/react-query";
-import { createRootRouteWithContext, Outlet } from "@tanstack/react-router";
-import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
+import {
+  createRootRouteWithContext,
+  HeadContent,
+  Outlet,
+} from "@tanstack/react-router";
+import { lazy, Suspense } from "react";
 
-import type { AuthContextType } from "@/contexts/AuthProvider";
+import Header from "@/components/auth/Header";
+import ErrorPage from "@/components/common/ErrorPage";
+import NotFoundPage from "@/components/common/NotFoundPage";
 
-import TanStackQueryDevtools from "../integrations/tanstack-query/devtools";
-
-interface MyRouterContext {
+export type RouterContext = {
   queryClient: QueryClient;
-  auth: AuthContextType;
-}
+  auth: { isLoggedIn: () => boolean };
+};
 
-export const Route = createRootRouteWithContext<MyRouterContext>()({
-  component: () => {
-    const isDev = import.meta.env.MODE === "development";
+// Loaded only in development, so devtools never reach the production bundle.
+const Devtools = import.meta.env.DEV
+  ? lazy(() => import("@/components/common/Devtools"))
+  : () => null;
 
-    return (
-      <>
-        <Outlet />
-        {isDev && (
-          <TanStackDevtools
-            config={{
-              position: "bottom-left",
-            }}
-            plugins={[
-              {
-                name: "Tanstack Router",
-                render: <TanStackRouterDevtoolsPanel />,
-              },
-              TanStackQueryDevtools,
-            ]}
-          />
-        )}
-      </>
-    );
-  },
+export const Route = createRootRouteWithContext<RouterContext>()({
+  head: () => ({ meta: [{ title: "LinkUp" }] }),
+  component: RootLayout,
+  notFoundComponent: () => <NotFoundPage />,
+  errorComponent: ErrorPage,
 });
+
+function RootLayout() {
+  return (
+    <>
+      <HeadContent />
+      <Box
+        sx={{
+          minHeight: "100vh",
+          display: "flex",
+          flexDirection: "column",
+          bgcolor: "background.default",
+        }}
+      >
+        <Header />
+        <Box
+          component="main"
+          sx={{ flexGrow: 1, display: "flex", flexDirection: "column" }}
+        >
+          <Outlet />
+        </Box>
+      </Box>
+      <Suspense>
+        <Devtools />
+      </Suspense>
+    </>
+  );
+}

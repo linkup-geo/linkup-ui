@@ -1,48 +1,44 @@
-import { Box, TextField, Typography } from "@mui/material";
-import { type Control, Controller, type FieldErrors } from "react-hook-form";
+import { TextField } from "@mui/material";
+import { type Control, Controller } from "react-hook-form";
 
-import type { PostFormValues } from "@/schemas/postSchemas";
-
-type ContentFieldProps = {
-  control: Control<PostFormValues>;
-  errors: FieldErrors<PostFormValues>;
-  value: string;
-};
+import { POST_MAX_LENGTH, type PostFormValues } from "@/schemas/postSchemas";
 
 export default function ContentField({
   control,
-  errors,
-  value,
-}: ContentFieldProps) {
+}: {
+  control: Control<PostFormValues>;
+}) {
   return (
-    <>
-      <Controller
-        name="content"
-        control={control}
-        render={({ field }) => (
+    <Controller
+      name="content"
+      control={control}
+      render={({ field, fieldState: { error } }) => {
+        const length = field.value.length;
+        const counter = `${length}/${POST_MAX_LENGTH}`;
+        return (
           <TextField
             {...field}
             fullWidth
             multiline
-            rows={4}
+            minRows={4}
             label="Content"
             placeholder="What's on your mind?"
-            variant="outlined"
-            error={!!errors.content}
-            helperText={errors.content?.message}
-            slotProps={{ htmlInput: { maxLength: 300 } }}
-            sx={{ mb: 1 }}
+            error={!!error}
+            helperText={error ? `${error.message} · ${counter}` : counter}
+            slotProps={{
+              htmlInput: { maxLength: POST_MAX_LENGTH },
+              formHelperText: {
+                sx: {
+                  textAlign: "right",
+                  color:
+                    length > POST_MAX_LENGTH - 50 ? "warning.main" : undefined,
+                },
+              },
+            }}
+            sx={{ mb: 2 }}
           />
-        )}
-      />
-      <Box sx={{ display: "flex", justifyContent: "flex-end", mb: 2 }}>
-        <Typography
-          variant="caption"
-          color={value.length > 250 ? "error" : "text.secondary"}
-        >
-          {value.length}/300
-        </Typography>
-      </Box>
-    </>
+        );
+      }}
+    />
   );
 }

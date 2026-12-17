@@ -10,36 +10,34 @@ import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 
-import { getPostClusters } from "@/api/posts";
+import { getClusters } from "@/api/geo";
+import { queryKeys } from "@/api/queryKeys";
 import ClusterItem from "@/components/analytics/ClusterItem";
-import Header from "@/components/auth/Header";
 import Heatmap from "@/components/maps/heatmap/Heatmap";
+import type { Cluster } from "@/types/post";
 
 export const Route = createFileRoute("/analytics")({
+  head: () => ({ meta: [{ title: "Analytics · LinkUp" }] }),
   component: Analytics,
 });
 
 function Analytics() {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("md"));
-  const [selectedCluster, setSelectedCluster] = useState<ClusterType | null>(
-    null,
-  );
+  const [selectedCluster, setSelectedCluster] = useState<Cluster | null>(null);
   const navigate = useNavigate();
 
   const { data: clusters, isLoading } = useQuery({
-    queryKey: ["clusters"],
-    queryFn: getPostClusters,
+    queryKey: queryKeys.clusters,
+    queryFn: getClusters,
   });
 
-  const handleClusterClick = (cluster: ClusterType) => {
+  const handleClusterClick = (cluster: Cluster) => {
     setSelectedCluster(cluster);
   };
 
   return (
-    <Box sx={{ minHeight: "100vh" }}>
-      <Header currentPage="Analytics" />
-
+    <Box>
       <Box sx={{ display: "flex", flexDirection: { xs: "column", md: "row" } }}>
         <Heatmap
           style={{

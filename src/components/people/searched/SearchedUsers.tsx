@@ -1,73 +1,74 @@
+import { PersonSearchOutlined } from "@mui/icons-material";
 import { Box, CircularProgress } from "@mui/material";
 import { useInfiniteQuery } from "@tanstack/react-query";
 import { useInView } from "react-intersection-observer";
 
-import { searchUsersByDisplayName } from "@/api/users";
+import { queryKeys } from "@/api/queryKeys";
+import { searchUsers } from "@/api/users";
+import StatusPage from "@/components/common/StatusPage";
 import { useDebounce } from "@/hooks/useDebounce";
 
-import SearchedUserList from "./SearchedUserList";
+import UsersLoading from "../UsersLoading";
+import SearchedUserCard from "./SearchedUserCard";
 
-type SearchedUsersType = {
-  query: string;
-};
-
-export default function SearchedUsers({ query }: SearchedUsersType) {
-  const debouncedQuery = useDebounce<string>(query, 400);
+export default function SearchedUsers({ query }: { query: string }) {
+  const trimmed = query.trim();
+  const debouncedQuery = useDebounce(trimmed, 300);
 
   const {
     data,
-    fetchNextPage,
-    isLoading,
+    isPending,
     isError,
-    isFetchingNextPage,
     hasNextPage,
+    isFetchingNextPage,
+    fetchNextPage,
   } = useInfiniteQuery({
-    queryKey: ["users", "search", debouncedQuery],
-    queryFn: ({ pageParam }) =>
-      searchUsersByDisplayName({
-        displayName: debouncedQuery,
-        cursor: pageParam,
-        pageSize: 20,
-      }),
+    queryKey: queryKeys.userSearch(debouncedQuery),
+    queryFn: ({ pageParam }) => searchUsers(debouncedQuery, pageParam),
     initialPageParam: "0",
     getNextPageParam: (lastPage) => lastPage.nextCursor ?? undefined,
-    enabled: debouncedQuery.trim().length > 0,
+    enabled: debouncedQuery.length > 0,
   });
 
-  const isDebouncing = debouncedQuery !== query;
-  const showLoading = isLoading || isDebouncing;
-
-  const users = data?.pages.flatMap((p) => p.items) ?? [];
-
   const { ref: loadMoreRef } = useInView({
-    threshold: 0,
-    rootMargin: "100px",
-    triggerOnce: false,
+    rootMargin: "200px",
     onChange: (inView) => {
-      if (inView && hasNextPage && !isFetchingNextPage) {
-        fetchNextPage();
-      }
+      if (inView && hasNextPage && !isFetchingNextPage) fetchNextPage();
     },
   });
 
+  if (isPending || debouncedQuery !== trimmed)
+    return <UsersLoading cardCount={5} />;
+  if (isError) {
+    return (
+      <StatusPage
+        icon={<PersonSearchOutlined />}
+        title="Search failed"
+        description="Please try again."
+      />
+    );
+  }
+
+  const users = data.pages.flatMap((page) => page.items);
+  if (users.length === 0) {
+    return (
+      <StatusPage
+        icon={<PersonSearchOutlined />}
+        title={`No one called “${debouncedQuery}”`}
+        description="Check the spelling or try part of the name."
+      />
+    );
+  }
+
   return (
     <>
-      <SearchedUserList
-        users={users}
-        isLoading={showLoading}
-        isError={isError}
-      />
-      <div ref={loadMoreRef} style={{ height: 1 }} />
+      {users.map((user) => (
+        <SearchedUserCard key={user.id} user={user} />
+      ))}
+      {hasNextPage && <div ref={loadMoreRef} />}
       {isFetchingNextPage && (
-        <Box
-          sx={{
-            width: "100%",
-            display: "flex",
-            justifyContent: "center",
-            mt: 2,
-          }}
-        >
-          <CircularProgress />
+        <Box sx={{ display: "flex", justifyContent: "center", py: 2 }}>
+          <CircularProgress size={24} />
         </Box>
       )}
     </>

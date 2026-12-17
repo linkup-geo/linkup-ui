@@ -1,37 +1,27 @@
-import { Button } from "@mui/material";
-import { useNavigate } from "@tanstack/react-router";
-
-import { ROUTES } from "@/constants/routes";
+import {
+  RouterButton,
+  RouterIconButton,
+} from "@/components/common/RouterLinks";
 import { useAuth } from "@/contexts/AuthProvider";
 
 import UserAvatar from "./UserAvatar";
 
-interface AuthButtonProps {
-  variant?: "text" | "outlined" | "contained";
-}
+export default function AuthButton() {
+  const { user, isLoggedIn } = useAuth();
 
-export default function AuthButton({ variant = "text" }: AuthButtonProps) {
-  const { user } = useAuth();
-  const navigate = useNavigate();
-  const handleProfileClick = () => navigate({ to: ROUTES.PROFILE });
-  const handleLoginClick = () => navigate({ to: ROUTES.LOGIN });
+  if (isLoggedIn) {
+    return (
+      <RouterIconButton to="/profile" aria-label="Your profile">
+        {user && (
+          <UserAvatar id={user.id} size={34} displayName={user.displayName} />
+        )}
+      </RouterIconButton>
+    );
+  }
 
-  return user ? (
-    <Button onClick={handleProfileClick} sx={{ textTransform: "none" }}>
-      <UserAvatar id={user.id} size={35} displayName={user.displayName} />
-    </Button>
-  ) : (
-    <Button
-      onClick={handleLoginClick}
-      variant={variant}
-      color="inherit"
-      sx={{
-        fontWeight: 500,
-        fontSize: 14,
-        borderRadius: 0,
-      }}
-    >
-      Login
-    </Button>
+  return (
+    <RouterButton to="/login" variant="outlined" size="small">
+      Log in
+    </RouterButton>
   );
 }

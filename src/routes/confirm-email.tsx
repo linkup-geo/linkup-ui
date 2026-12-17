@@ -1,129 +1,78 @@
-import CheckIcon from "@mui/icons-material/Check";
-import { Alert, Box, Card, CardContent, Typography } from "@mui/material";
-import { useMutation } from "@tanstack/react-query";
-import {
-  createFileRoute,
-  useNavigate,
-  useSearch,
-} from "@tanstack/react-router";
+import { Alert, Typography } from "@mui/material";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect } from "react";
+import { z } from "zod";
 
-import { confirmEmail, refreshToken } from "@/api/auth";
-import Header from "@/components/auth/Header";
+import { confirmEmail } from "@/api/auth";
+import { queryKeys } from "@/api/queryKeys";
+import AuthCard from "@/components/auth/AuthCard";
 import { useAuth } from "@/contexts/AuthProvider";
 import { extractApiErrorMessage } from "@/utils/extractErrorMessage";
 
 export const Route = createFileRoute("/confirm-email")({
-  validateSearch: (
-    search: Record<string, unknown>,
-  ): { verificationToken?: string } => {
-    return {
-      verificationToken: search.verificationToken as string | undefined,
-    };
-  },
+  validateSearch: z.object({
+    verificationToken: z.string().optional().catch(undefined),
+  }),
+  head: () => ({ meta: [{ title: "Confirm email · LinkUp" }] }),
   component: ConfirmEmailPage,
 });
 
+const REDIRECT_DELAY_MS = 2000;
+
 function ConfirmEmailPage() {
-  const { verificationToken } = useSearch({ from: "/confirm-email" });
+  const { verificationToken } = Route.useSearch();
   const navigate = useNavigate();
-  const { token, setToken } = useAuth();
+  const queryClient = useQueryClient();
+  const { isLoggedIn } = useAuth();
 
   const { mutate, isPending, isSuccess, isError, error } = useMutation({
     mutationFn: confirmEmail,
-    onSuccess: async () => {
-      if (token) {
-        const { success, data: accessToken } = await refreshToken();
-        if (success && accessToken) setToken(accessToken);
-        setTimeout(() => navigate({ to: "/profile", replace: true }), 2000);
-      } else {
-        setTimeout(() => navigate({ to: "/login", replace: true }), 2000);
-      }
-    },
-    onError: (error: any) => {
-      console.log(error);
+    onSuccess: () => {
+      if (isLoggedIn) queryClient.invalidateQueries({ queryKey: queryKeys.me });
+      setTimeout(
+        () =>
+          navigate({ to: isLoggedIn ? "/profile" : "/login", replace: true }),
+        REDIRECT_DELAY_MS,
+      );
     },
   });
 
   useEffect(() => {
     if (!verificationToken) return;
     mutate(verificationToken);
-
-    const cleanUrl = () => {
-      if (window.history.replaceState) {
-        const newUrl = new URL(window.location.href);
-        newUrl.searchParams.delete("verificationToken");
-        window.history.replaceState({}, document.title, newUrl.pathname);
-      }
-    };
-
-    cleanUrl();
-  }, [verificationToken]);
+    // Keep the one-time token out of the history.
+    navigate({ to: "/confirm-email", search: {}, replace: true });
+  }, [verificationToken, mutate, navigate]);
 
   return (
-    <Box
-      sx={{
-        minHeight: "100vh",
-        display: "flex",
-        flexDirection: "column",
-        gap: 1,
-      }}
-    >
-      <Header />
-      <Box
-        sx={{
-          display: "flex",
-          justifyContent: "center",
-          alignItems: "center",
-          flexGrow: 1,
-          px: 2,
-        }}
-      >
-        <Card sx={{ maxWidth: 400, width: "100%", p: 2 }}>
-          <CardContent
-            sx={{ display: "flex", flexDirection: "column", gap: 2 }}
-          >
-            <Typography variant="h4" align="center" gutterBottom>
-              Email Confirmation
-            </Typography>
-
-            {!verificationToken && !isError && !isSuccess && !isPending && (
-              <Alert severity="error">
-                Verification token is missing. Please check your email for the
-                correct link.
-              </Alert>
-            )}
-
-            {isSuccess && (
-              <Alert icon={<CheckIcon fontSize="inherit" />} severity="success">
-                {token
-                  ? "Your email is successfully verified!"
-                  : "Your email is successfully verified. You can login now!"}
-              </Alert>
-            )}
-
-            {isError && (
-              <Alert severity="error">
-                {extractApiErrorMessage(
-                  error,
-                  "Failed to confirm your email. Try later",
-                )}
-              </Alert>
-            )}
-
-            {isPending && (
-              <Typography
-                align="center"
-                sx={{
-                  color: "text.secondary",
-                }}
-              >
-                Verifying...
-              </Typography>
-            )}
-          </CardContent>
-        </Card>
-      </Box>
-    </Box>
+    <AuthCard title="Email confirmation">
+      {isPending && (
+        <Typography align="center" sx={{ color: "text.secondary" }}>
+          Verifying…
+        </Typography>
+      )}
+      {isSuccess && (
+        <Alert severity="success">
+          {isLoggedIn
+            ? "Your email is verified!"
+            : "Your email is verified. You can log in now!"}
+        </Alert>
+      )}
+      {isError && (
+        <Alert severity="error">
+          {extractApiErrorMessage(
+            error,
+            "Failed to confirm your email. Please try again later.",
+          )}
+        </Alert>
+      )}
+      {!verificationToken && !isPending && !isSuccess && !isError && (
+        <Alert severity="error">
+          The verification link is incomplete. Please open the link from your
+          email again.
+        </Alert>
+      )}
+    </AuthCard>
   );
 }

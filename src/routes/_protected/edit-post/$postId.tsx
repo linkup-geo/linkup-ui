@@ -6,139 +6,141 @@ import {
   Divider,
   Typography,
 } from "@mui/material";
-import { useQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 
-import { getPostById } from "@/api/posts";
-import Header from "@/components/auth/Header";
+import ConfirmDialog from "@/components/common/ConfirmDialog";
+import NotFoundPage from "@/components/common/NotFoundPage";
 import ContentField from "@/components/posts/create-post/ContentField";
 import LocationModal from "@/components/posts/create-post/LocationModal";
 import SelectedImagesList from "@/components/posts/create-post/SelectedImagesList";
 import SelectLocationButton from "@/components/posts/create-post/SelectLocationButton";
 import UserInfoSection from "@/components/posts/create-post/UserInfoSection";
 import EditPostActions from "@/components/posts/edit-post/EditPostActions";
-import PostNotFound from "@/components/posts/post-list/PostNotFound";
 import PostsLoading from "@/components/posts/post-list/PostsLoading";
+import { useAuth } from "@/contexts/AuthProvider";
 import useEditPost from "@/hooks/useEditPost";
+import { usePost } from "@/hooks/usePost";
+import type { Post } from "@/types/post";
 import { extractApiErrorMessage } from "@/utils/extractErrorMessage";
 
 export const Route = createFileRoute("/_protected/edit-post/$postId")({
+  head: () => ({ meta: [{ title: "Edit post · LinkUp" }] }),
   component: EditPostPage,
 });
 
-export default function EditPostPage() {
+function EditPostPage() {
   const { postId } = Route.useParams();
-
-  const {
-    data: initialPost,
-    isLoading: isPostLoading,
-    isError: isPostError,
-  } = useQuery({
-    queryKey: ["posts", postId],
-    queryFn: () => getPostById({ postId }),
-    enabled: !!postId,
-  });
-
-  const {
-    onEditPost,
-    handleSubmit,
-    control,
-    errors,
-    contentValue,
-    isEditPending,
-    isEditError,
-    editError,
-    handleRemoveSelectedImage,
-    handleRemoveExistingImage,
-    selectedImages,
-    location,
-    setLocation,
-    handleImageSelect,
-    handleDeletePost,
-    isDeletePending,
-    isDeleteError,
-    deleteError,
-    availableImagesCount,
-  } = useEditPost({ postId, initialPost });
-
-  const [modalOpen, setModalOpen] = useState(false);
+  const { user } = useAuth();
+  const { data: post, isLoading } = usePost(postId);
 
   return (
-    <Box sx={{ minHeight: "100vh", backgroundColor: "background.default" }}>
-      <Header />
-      <Box
-        sx={{ mx: "auto", width: "100%", maxWidth: 650, py: { xs: 0, sm: 8 } }}
-      >
-        {isPostLoading ? (
-          <PostsLoading cardNumber={1} />
-        ) : isPostError ? (
-          <PostNotFound />
-        ) : (
-          <Box
-            component="form"
-            onSubmit={handleSubmit((data) =>
-              onEditPost({ ...data, ...location }),
-            )}
+    <Box
+      sx={{ mx: "auto", width: "100%", maxWidth: 600, py: { xs: 0, sm: 6 } }}
+    >
+      {isLoading ? (
+        <PostsLoading cardNumber={1} />
+      ) : !post || post.author.id !== user?.id ? (
+        <NotFoundPage
+          title="Post not found"
+          description="It may have been deleted, or it isn't yours to edit."
+        />
+      ) : (
+        <EditPostForm post={post} />
+      )}
+    </Box>
+  );
+}
+
+function EditPostForm({ post }: { post: Post }) {
+  const {
+    form,
+    submit,
+    editMutation,
+    deleteMutation,
+    selectedImages,
+    deletedImages,
+    availableImagesCount,
+    handleImageSelect,
+    handleRemoveSelectedImage,
+    handleRemoveExistingImage,
+    location,
+    setLocation,
+  } = useEditPost(post);
+  const [locationOpen, setLocationOpen] = useState(false);
+  const [confirmDeleteOpen, setConfirmDeleteOpen] = useState(false);
+
+  const error = editMutation.error ?? deleteMutation.error;
+  const keptPhotos = post.photos.filter(
+    (photo) => !deletedImages.includes(photo.publicId),
+  );
+
+  return (
+    <Box component="form" onSubmit={submit} noValidate>
+      <Card>
+        <CardContent sx={{ p: 3 }}>
+          <Typography
+            variant="h5"
+            component="h1"
+            sx={{ mb: 3, fontWeight: 600 }}
           >
-            <Card sx={{ maxWidth: 600, width: "100%" }}>
-              <CardContent sx={{ p: 3 }}>
-                <Typography variant="h5" sx={{ mb: 3, fontWeight: 600 }}>
-                  Edit Post
-                </Typography>
+            Edit post
+          </Typography>
 
-                {isEditError && (
-                  <Alert severity="error" sx={{ mb: 3 }}>
-                    Failed to update post.{" "}
-                    {extractApiErrorMessage(editError, "")}
-                  </Alert>
-                )}
+          {error && (
+            <Alert severity="error" sx={{ mb: 3 }}>
+              {editMutation.error
+                ? "Failed to update the post. "
+                : "Failed to delete the post. "}
+              {extractApiErrorMessage(error, "")}
+            </Alert>
+          )}
 
-                {isDeleteError && (
-                  <Alert severity="error" sx={{ mb: 3 }}>
-                    Failed to delete post.{" "}
-                    {extractApiErrorMessage(deleteError, "")}
-                  </Alert>
-                )}
+          <UserInfoSection />
+          <ContentField control={form.control} />
+          <SelectedImagesList
+            selectedImages={selectedImages}
+            existingImages={keptPhotos}
+            handleRemoveSelectedImage={handleRemoveSelectedImage}
+            handleRemoveExistingImage={handleRemoveExistingImage}
+          />
+          <SelectLocationButton
+            location={location}
+            setLocation={setLocation}
+            setModalOpen={setLocationOpen}
+          />
 
-                <UserInfoSection />
-                <ContentField
-                  control={control}
-                  errors={errors}
-                  value={contentValue}
-                />
-                <SelectedImagesList
-                  selectedImages={selectedImages}
-                  existingImages={initialPost?.photos}
-                  handleRemoveSelectedImage={handleRemoveSelectedImage}
-                  handleRemoveExistingImage={handleRemoveExistingImage}
-                />
-                <SelectLocationButton
-                  location={location}
-                  setLocation={setLocation}
-                  setModalOpen={setModalOpen}
-                />
+          <Divider sx={{ mb: 3 }} />
 
-                <Divider sx={{ mb: 3 }} />
-
-                <EditPostActions
-                  handleImageSelect={handleImageSelect}
-                  handleDeletePost={handleDeletePost}
-                  isEditPending={isEditPending}
-                  isDeletePending={isDeletePending}
-                  availableImagesCount={availableImagesCount}
-                />
-              </CardContent>
-            </Card>
-          </Box>
-        )}
-      </Box>
+          <EditPostActions
+            postId={post.id}
+            handleImageSelect={handleImageSelect}
+            handleDeletePost={() => setConfirmDeleteOpen(true)}
+            isEditPending={editMutation.isPending}
+            isDeletePending={deleteMutation.isPending}
+            availableImagesCount={availableImagesCount}
+          />
+        </CardContent>
+      </Card>
 
       <LocationModal
-        open={modalOpen}
-        onClose={() => setModalOpen(false)}
-        onSave={(loc) => setLocation(loc)}
+        open={locationOpen}
         initialLocation={location}
+        onClose={() => setLocationOpen(false)}
+        onSave={setLocation}
+      />
+
+      <ConfirmDialog
+        open={confirmDeleteOpen}
+        title="Delete this post?"
+        description="The post, its photos and comments will be removed. This can't be undone."
+        confirmLabel="Delete"
+        destructive
+        onCancel={() => setConfirmDeleteOpen(false)}
+        onConfirm={() => {
+          setConfirmDeleteOpen(false);
+          deleteMutation.mutate();
+        }}
       />
     </Box>
   );

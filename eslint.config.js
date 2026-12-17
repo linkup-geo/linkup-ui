@@ -22,12 +22,16 @@ export default defineConfig([
     rules: {
       "simple-import-sort/imports": "error",
       "simple-import-sort/exports": "error",
-      // Route files export `Route` next to their component, as TanStack Router expects.
       "react-refresh/only-export-components": [
         "warn",
-        { allowExportNames: ["Route"] },
+        { extraHOCs: ["createLink"] },
       ],
     },
+  },
+  {
+    // Route files export `Route` next to their component; the router plugin handles their hot reload.
+    files: ["src/routes/**"],
+    rules: { "react-refresh/only-export-components": "off" },
   },
   prettier,
 ]);

@@ -1,30 +1,29 @@
 import { Favorite, FavoriteBorder } from "@mui/icons-material";
 import { Box, Card, CardContent, IconButton, Typography } from "@mui/material";
-import { Link, useParams } from "@tanstack/react-router";
+import { Link } from "@tanstack/react-router";
 import { formatDistanceToNow } from "date-fns";
 
 import UserAvatar from "@/components/auth/UserAvatar";
 import { useAuth } from "@/contexts/AuthProvider";
+import { useCommentLike } from "@/hooks/useComments";
+import type { PostComment } from "@/types/post";
+import { showApiError, showLoginRequired } from "@/utils/toasts";
 
-type PostCommentCardProps = {
-  comment: PostCommentType;
-  handleToggleCommentLike: (
-    postId: string,
-    commentId: string,
-    isLiked: boolean,
-  ) => void;
-};
-
-export default function PostCommentCard({
-  comment,
-  handleToggleCommentLike,
-}: PostCommentCardProps) {
+export default function PostCommentCard({ comment }: { comment: PostComment }) {
   const { user } = useAuth();
-  const { postId } = useParams({ from: "/posts/$postId" });
+  const like = useCommentLike(comment.postId);
+  const isSaved = !comment.id.startsWith("temp-");
+
+  const handleLike = () => {
+    if (!user) return showLoginRequired("Log in to like comments");
+    like.mutate(
+      { commentId: comment.id, isLiked: !comment.isLikedByCurrentUser },
+      { onError: (error) => showApiError(error, "Couldn't save your like") },
+    );
+  };
 
   return (
     <Card
-      key={comment.id}
       variant="outlined"
       sx={{
         my: 1.5,
@@ -89,13 +88,12 @@ export default function PostCommentCard({
             </Box>
 
             <IconButton
-              onClick={() =>
-                handleToggleCommentLike(
-                  postId,
-                  comment.id,
-                  !!comment.isLikedByCurrentUser,
-                )
+              onClick={handleLike}
+              disabled={!isSaved}
+              aria-label={
+                comment.isLikedByCurrentUser ? "Unlike comment" : "Like comment"
               }
+              aria-pressed={comment.isLikedByCurrentUser}
               color={comment.isLikedByCurrentUser ? "error" : "default"}
               size="small"
               sx={{ ml: 1 }}
@@ -125,7 +123,8 @@ export default function PostCommentCard({
                 color: "text.secondary",
               }}
             >
-              {comment.reactionCount || 0} likes
+              {comment.reactionCount}{" "}
+              {comment.reactionCount === 1 ? "like" : "likes"}
             </Typography>
           </Box>
         </Box>

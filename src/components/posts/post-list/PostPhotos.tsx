@@ -1,101 +1,57 @@
 import "react-photo-view/dist/react-photo-view.css";
 
-import { Box, useMediaQuery, useTheme } from "@mui/material";
+import { Box } from "@mui/material";
 import { PhotoProvider, PhotoView } from "react-photo-view";
 
-export default function PostPhotos({ photos }: { photos: PostPhoto[] }) {
-  const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
+import type { PostPhoto } from "@/types/post";
+import { sizedImageUrl } from "@/utils/images";
 
-  if (!photos || photos.length === 0) return null;
-  if (photos.length === 1) {
-    return (
-      <Box
-        sx={{
-          mt: 1,
-        }}
-      >
-        <PhotoProvider>
-          <PhotoView src={photos[0].url}>
-            <Box
-              sx={{
-                pl: "60px",
-                pr: "24px",
-                display: "inline-block",
-                borderRadius: 1,
-                overflow: "hidden",
-              }}
-            >
-              <Box
-                className="no-nav"
-                component="img"
-                src={photos[0].url}
-                alt="Post image"
-                loading="lazy"
-                sx={{
-                  maxHeight: isMobile ? 240 : 300,
-                  width: "auto",
-                  display: "block",
-                  objectFit: "contain",
-                  cursor: "pointer",
-                  borderRadius: 1.2,
-                }}
-              />
-            </Box>
-          </PhotoView>
-        </PhotoProvider>
-      </Box>
-    );
-  }
+/** Photos open full size in a viewer; the feed loads small copies. */
+export default function PostPhotos({ photos }: { photos: PostPhoto[] }) {
+  if (photos.length === 0) return null;
+  const single = photos.length === 1;
 
   return (
-    <Box
-      sx={{
-        mt: 1,
-      }}
-    >
-      <PhotoProvider>
-        <Box
-          sx={{
-            mt: 1,
-          }}
-        >
-          <PhotoProvider>
+    <PhotoProvider>
+      <Box
+        sx={{
+          display: "flex",
+          gap: 0.5,
+          overflowX: "auto",
+          scrollbarWidth: "none",
+          "&::-webkit-scrollbar": { display: "none" },
+        }}
+      >
+        {photos.map((photo, index) => (
+          <PhotoView key={photo.id} src={photo.url}>
             <Box
+              component="img"
+              src={sizedImageUrl(photo.url, single ? 800 : 400)}
+              alt={`Photo ${index + 1} of ${photos.length}`}
+              loading="lazy"
+              decoding="async"
               sx={{
-                display: "flex",
-                gap: 0.5,
-                overflowX: "auto",
-                pl: "60px",
-                pr: 2,
-                scrollbarWidth: "none",
-                "&::-webkit-scrollbar": { display: "none" },
-              }}
-            >
-              {photos.map((photo, index) => (
-                <PhotoView key={photo.id} src={photo.url}>
-                  <Box
-                    className="no-nav"
-                    component="img"
-                    src={photo.url}
-                    alt={`Post image ${index + 1}`}
-                    loading="lazy"
-                    sx={{
-                      flexShrink: 0,
-                      width: isMobile ? 160 : 200,
-                      height: isMobile ? 160 : 200,
-                      borderRadius: 1,
+                flexShrink: 0,
+                display: "block",
+                cursor: "zoom-in",
+                borderRadius: 1.5,
+                bgcolor: "action.hover",
+                ...(single
+                  ? {
+                      maxWidth: "100%",
+                      maxHeight: { xs: 280, sm: 360 },
+                      objectFit: "contain",
+                    }
+                  : {
+                      width: { xs: 160, sm: 200 },
+                      height: { xs: 160, sm: 200 },
                       objectFit: "cover",
-                      cursor: "pointer",
-                      backgroundColor: "#f0f0f0",
-                    }}
-                  />
-                </PhotoView>
-              ))}
-            </Box>
-          </PhotoProvider>
-        </Box>
-      </PhotoProvider>
-    </Box>
+                    }),
+              }}
+            />
+          </PhotoView>
+        ))}
+      </Box>
+    </PhotoProvider>
   );
 }

@@ -1,21 +1,12 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import CheckIcon from "@mui/icons-material/Check";
-import {
-  Alert,
-  Box,
-  Button,
-  Card,
-  CardContent,
-  TextField,
-  Typography,
-} from "@mui/material";
+import { Alert, Box, Button, TextField } from "@mui/material";
 import { useMutation } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
 import { Controller, useForm } from "react-hook-form";
 
 import { forgotPassword } from "@/api/auth";
+import AuthCard from "@/components/auth/AuthCard";
 import AuthPrompt from "@/components/auth/AuthPrompt";
-import Header from "@/components/auth/Header";
 import {
   forgotPasswordSchema,
   type ForgotPasswordSchemaType,
@@ -23,116 +14,71 @@ import {
 import { extractApiErrorMessage } from "@/utils/extractErrorMessage";
 
 export const Route = createFileRoute("/_guest-only/forgot-password")({
-  component: ForgotPassword,
+  head: () => ({ meta: [{ title: "Forgot password · LinkUp" }] }),
+  component: ForgotPasswordPage,
 });
 
-function ForgotPassword() {
-  const {
-    handleSubmit,
-    control,
-    formState: { errors },
-  } = useForm<ForgotPasswordSchemaType>({
+function ForgotPasswordPage() {
+  const { handleSubmit, control } = useForm<ForgotPasswordSchemaType>({
     resolver: zodResolver(forgotPasswordSchema),
-    defaultValues: {
-      email: "",
-    },
+    defaultValues: { email: "" },
   });
-
-  const handleForgotPassword = (data: ForgotPasswordSchemaType) => {
-    mutate(data.email);
-  };
 
   const { mutate, isPending, isSuccess, isError, error } = useMutation({
     mutationFn: forgotPassword,
-    onError: (error: any) => {
-      console.log(error);
-    },
   });
+
   return (
-    <Box
-      sx={{
-        minHeight: "100vh",
-        display: "flex",
-        flexDirection: "column",
-        gap: 1,
-      }}
-    >
-      <Header />
+    <AuthCard title="Forgot password">
+      {isSuccess && (
+        <Alert severity="success">
+          If an account uses this email, we've sent it a reset link.
+        </Alert>
+      )}
+      {isError && (
+        <Alert severity="error">
+          {extractApiErrorMessage(
+            error,
+            "Failed to send the email. Please try again later.",
+          )}
+        </Alert>
+      )}
       <Box
-        sx={{
-          display: "flex",
-          justifyContent: "center",
-          alignItems: "center",
-          flexGrow: 1,
-          px: 2,
-        }}
+        component="form"
+        onSubmit={handleSubmit(({ email }) => mutate(email))}
+        noValidate
       >
-        <Card sx={{ maxWidth: 400, width: "100%", p: 2 }}>
-          <CardContent
-            sx={{ display: "flex", flexDirection: "column", gap: 2 }}
-          >
-            <Typography variant="h2" align="center" gutterBottom>
-              Forgot Password
-            </Typography>
-            {isSuccess && (
-              <Alert
-                icon={<CheckIcon fontSize="inherit" />}
-                sx={{ display: "flex", justifyContent: "center" }}
-                severity="success"
-              >
-                Check your inbox and follow further instructions
-              </Alert>
-            )}
-
-            {isError && (
-              <Alert
-                sx={{ display: "flex", justifyContent: "center" }}
-                severity="error"
-              >
-                {extractApiErrorMessage(
-                  error,
-                  "Failed to send email. Please, try again later",
-                )}
-              </Alert>
-            )}
-            <Box
-              component="form"
-              onSubmit={handleSubmit(handleForgotPassword)}
-              noValidate
-            >
-              <Controller
-                name="email"
-                control={control}
-                render={({ field }) => (
-                  <TextField
-                    {...field}
-                    label="Email"
-                    fullWidth
-                    margin="normal"
-                    error={!!errors.email}
-                    helperText={errors.email?.message ?? ""}
-                  />
-                )}
-              />
-
-              <Button
-                type="submit"
-                fullWidth
-                variant="contained"
-                disabled={isPending}
-                sx={{ mt: 2, py: 1.2 }}
-              >
-                Send email
-              </Button>
-            </Box>
-            <AuthPrompt
-              text="Don't have an account?"
-              linkText="Register"
-              to="/register"
+        <Controller
+          name="email"
+          control={control}
+          render={({ field, fieldState: { error } }) => (
+            <TextField
+              {...field}
+              type="email"
+              label="Email"
+              autoComplete="email"
+              fullWidth
+              margin="normal"
+              error={!!error}
+              helperText={error?.message}
             />
-          </CardContent>
-        </Card>
+          )}
+        />
+        <Button
+          type="submit"
+          fullWidth
+          variant="contained"
+          loading={isPending}
+          sx={{ mt: 2, py: 1.2 }}
+        >
+          Send reset link
+        </Button>
       </Box>
-    </Box>
+      <AuthPrompt
+        text="Don't have an account?"
+        linkText="Register"
+        to="/register"
+      />
+    </AuthCard>
   );
 }

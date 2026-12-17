@@ -1,64 +1,70 @@
 import { Box } from "@mui/material";
-import { useQuery } from "@tanstack/react-query";
-import { createFileRoute, useParams } from "@tanstack/react-router";
+import { queryOptions, useQuery } from "@tanstack/react-query";
+import { createFileRoute, Navigate } from "@tanstack/react-router";
 
-import { getUserById } from "@/api/users";
-import Header from "@/components/auth/Header";
-import UserPostLocations from "@/components/maps/routemap/UserPostLocations";
-import UserPostsSection from "@/components/profile/UserPostsSection";
-import UserTabs from "@/components/profile/UserTabs";
-import UserLoadingState from "@/components/user/UserLoadingState";
-import UserNotFoundState from "@/components/user/UserNotFoundState";
+import { queryKeys } from "@/api/queryKeys";
+import { getUser } from "@/api/users";
+import NotFoundPage from "@/components/common/NotFoundPage";
+import ProfileSkeleton from "@/components/profile/ProfileSkeleton";
+import UserContent from "@/components/profile/UserContent";
 import UserProfileCard from "@/components/user/UserProfileCard";
-import { useUserTabs } from "@/hooks/useUserTabs";
+import { useAuth } from "@/contexts/AuthProvider";
+
+const userQuery = (userId: string) =>
+  queryOptions({
+    queryKey: queryKeys.user(userId),
+    queryFn: () => getUser(userId),
+  });
 
 export const Route = createFileRoute("/users/$userId")({
+  // Starts loading on link hover; a missing user is handled by the page.
+  loader: ({ context, params }) =>
+    context.queryClient
+      .ensureQueryData(userQuery(params.userId))
+      .catch(() => null),
+  head: ({ loaderData }) => ({
+    meta: [
+      { title: loaderData ? `${loaderData.displayName} · LinkUp` : "LinkUp" },
+    ],
+  }),
   component: UserPage,
 });
 
 function UserPage() {
-  const { userId } = useParams({ from: "/users/$userId" });
-  const { activeTab, setActiveTab, mapRef } = useUserTabs();
+  const { userId } = Route.useParams();
+  const { user: currentUser } = useAuth();
+  const { data: user, isLoading } = useQuery(userQuery(userId));
 
-  const { data: user, isLoading } = useQuery({
-    queryKey: ["users", userId],
-    queryFn: () => getUserById(userId),
-    enabled: !!userId,
-  });
-
-  if (isLoading) return <UserLoadingState />;
-  if (!user) return <UserNotFoundState />;
+  if (currentUser?.id === userId) return <Navigate to="/profile" replace />;
+  if (!isLoading && !user) {
+    return (
+      <NotFoundPage
+        title="User not found"
+        description="This account may have been removed."
+      />
+    );
+  }
 
   return (
-    <Box sx={{ minHeight: "100vh", display: "flex", flexDirection: "column" }}>
-      <Header />
-      <Box
-        sx={{
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "center",
-          flexGrow: 1,
-          mt: 4,
-        }}
-      >
-        <UserProfileCard user={user} />
-        <UserTabs activeTab={activeTab} setActiveTab={setActiveTab} />
-
-        {activeTab === "posts" && <UserPostsSection userId={user.id} />}
-        {activeTab === "map" && (
-          <Box
-            ref={mapRef}
-            sx={{
-              height: "calc(100vh - 200px)",
-              width: "100%",
-              mt: 1,
-              scrollMarginTop: "calc(env(safe-area-inset-top, 0px) + 72px)",
-            }}
-          >
-            <UserPostLocations userId={user.id} />
+    <Box
+      sx={{
+        width: "100%",
+        maxWidth: 650,
+        mx: "auto",
+        px: { xs: 0, sm: 2 },
+        py: 4,
+      }}
+    >
+      {user ? (
+        <>
+          <UserProfileCard user={user} />
+          <Box sx={{ mt: 3 }}>
+            <UserContent userId={user.id} />
           </Box>
-        )}
-      </Box>
+        </>
+      ) : (
+        <ProfileSkeleton />
+      )}
     </Box>
   );
 }

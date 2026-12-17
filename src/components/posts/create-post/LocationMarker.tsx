@@ -1,9 +1,10 @@
 import { Marker, useMapEvents } from "react-leaflet";
 
+import type { Coordinates } from "@/types/post";
 import { defaultMarkerIcon } from "@/utils/defaultMarkerIcon";
 
 type LocationMarkerProps = {
-  onSelect: (coordinates: LocationCoordinates) => Promise<void>;
+  onSelect: (coordinates: Coordinates) => Promise<void>;
   position?: [number, number];
 };
 

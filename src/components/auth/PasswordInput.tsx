@@ -45,6 +45,9 @@ export default function PasswordField<T extends FieldValues>({
               endAdornment: (
                 <InputAdornment position="end">
                   <IconButton
+                    aria-label={
+                      showPassword ? "Hide password" : "Show password"
+                    }
                     onClick={() => setShowPassword((prev) => !prev)}
                     edge="end"
                   >

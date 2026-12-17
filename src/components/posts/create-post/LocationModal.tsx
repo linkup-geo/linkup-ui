@@ -8,10 +8,11 @@ import {
   useMediaQuery,
   useTheme,
 } from "@mui/material";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
-import { reverseGeocode } from "@/api/posts";
+import { reverseGeocode } from "@/api/geo";
 import { SMALL_ZOOM } from "@/constants/posts";
+import type { Coordinates, PostLocation } from "@/types/post";
 
 import Map from "../location/Map";
 
@@ -25,40 +26,10 @@ type LocationModalProps = {
 export default function LocationModal({
   open,
   onClose,
-  onSave,
-  initialLocation,
+  ...props
 }: LocationModalProps) {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("md"));
-
-  const [location, setLocation] = useState<PostLocation | null>(
-    initialLocation ?? null,
-  );
-  useEffect(() => {
-    setLocation(initialLocation);
-  }, [initialLocation]);
-
-  const mapCenter: [number, number] | undefined = location
-    ? [location.latitude, location.longitude]
-    : undefined;
-
-  const handleSelect = async (coordinates: LocationCoordinates) => {
-    const address = await reverseGeocode(coordinates);
-    setLocation({ ...coordinates, address });
-  };
-
-  const updateAddress = (addr: string) => {
-    setLocation((prev) =>
-      prev
-        ? { ...prev, address: addr }
-        : { latitude: 0, longitude: 0, address: addr },
-    );
-  };
-
-  const handleSave = () => {
-    if (location) onSave(location);
-    onClose();
-  };
 
   return (
     <Dialog
@@ -68,27 +39,72 @@ export default function LocationModal({
       fullWidth
       fullScreen={isMobile}
     >
-      <DialogTitle>Select Location</DialogTitle>
+      {/* Dialog content unmounts when closed, so each opening starts from initialLocation. */}
+      <LocationPickerContent onClose={onClose} {...props} />
+    </Dialog>
+  );
+}
+
+function LocationPickerContent({
+  onClose,
+  onSave,
+  initialLocation,
+}: Omit<LocationModalProps, "open">) {
+  const [location, setLocation] = useState(initialLocation);
+  const [isLookingUp, setIsLookingUp] = useState(false);
+
+  const handleSelect = async (coordinates: Coordinates) => {
+    setLocation({ ...coordinates, address: null });
+    setIsLookingUp(true);
+    const address = await reverseGeocode(coordinates);
+    setIsLookingUp(false);
+    setLocation((current) =>
+      current?.latitude === coordinates.latitude &&
+      current.longitude === coordinates.longitude
+        ? { ...current, address }
+        : current,
+    );
+  };
+
+  return (
+    <>
+      <DialogTitle>Choose a location</DialogTitle>
       <DialogContent>
         <Map
           handleSelect={handleSelect}
-          mapCenter={mapCenter}
+          mapCenter={
+            location ? [location.latitude, location.longitude] : undefined
+          }
           zoom={SMALL_ZOOM}
         />
-
         <TextField
           fullWidth
           label="Address"
+          placeholder={isLookingUp ? "Looking up the address…" : undefined}
+          helperText={location ? undefined : "Click the map to place the post."}
+          disabled={!location}
           value={location?.address ?? ""}
-          onChange={(e) => updateAddress(e.target.value)}
+          onChange={(event) =>
+            setLocation(
+              (current) =>
+                current && { ...current, address: event.target.value },
+            )
+          }
         />
       </DialogContent>
       <DialogActions>
         <Button onClick={onClose}>Cancel</Button>
-        <Button variant="contained" onClick={handleSave}>
+        <Button
+          variant="contained"
+          disabled={!location}
+          onClick={() => {
+            if (location) onSave(location);
+            onClose();
+          }}
+        >
           Save
         </Button>
       </DialogActions>
-    </Dialog>
+    </>
   );
 }

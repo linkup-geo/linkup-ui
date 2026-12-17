@@ -1,50 +1,39 @@
-import { useMediaQuery, useTheme } from "@mui/material";
+import { Box } from "@mui/material";
+import type { ReactNode } from "react";
 
-import { getBorderRadius } from "@/utils/post-card/getBorderRadius";
+import type { Post } from "@/types/post";
 
 import PostCard from "./PostCard";
-import PostsError from "./PostsError";
-import PostsLoading from "./PostsLoading";
-import PostsNotFound from "./PostsNotFound";
 
-interface PostsListProps {
-  posts: Post[];
-  isLoading: boolean;
-  isError: boolean;
-  handleLike: (postId: string, isLikedByCurrentUser: boolean) => void;
-  showRecommendedUsers?: boolean;
+/** Cards joined into one rounded block, separated by dividers. */
+export function PostListFrame({ children }: { children: ReactNode }) {
+  return (
+    <Box
+      sx={{
+        border: 1,
+        borderColor: "divider",
+        borderRadius: { xs: 0, sm: 4 },
+        borderLeftWidth: { xs: 0, sm: 1 },
+        borderRightWidth: { xs: 0, sm: 1 },
+        overflow: "hidden",
+        "& > .MuiCard-root": { border: 0, borderRadius: 0, boxShadow: "none" },
+        "& > .MuiCard-root + .MuiCard-root": {
+          borderTop: 1,
+          borderColor: "divider",
+        },
+      }}
+    >
+      {children}
+    </Box>
+  );
 }
 
-export default function PostsList({
-  posts,
-  isLoading,
-  isError,
-  handleLike,
-}: PostsListProps) {
-  const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
-
-  if (isLoading) return <PostsLoading />;
-  if (isError) return <PostsError />;
-  if (posts.length === 0) return <PostsNotFound />;
-
+export default function PostsList({ posts }: { posts: Post[] }) {
   return (
-    <>
-      {posts.map((post, index) => (
-        <>
-          <PostCard
-            key={post.id}
-            post={post}
-            handleLike={handleLike}
-            sx={{
-              border: 1,
-              borderBottom: index === posts.length - 1 ? 1 : 0,
-              borderColor: "divider",
-              borderRadius: getBorderRadius(index, posts.length, isMobile),
-            }}
-          />
-        </>
+    <PostListFrame>
+      {posts.map((post) => (
+        <PostCard key={post.id} post={post} />
       ))}
-    </>
+    </PostListFrame>
   );
 }

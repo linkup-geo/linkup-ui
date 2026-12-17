@@ -1,13 +1,14 @@
 import VerifiedIcon from "@mui/icons-material/Verified";
 import { Box, Typography } from "@mui/material";
 
+import type { CurrentUser, UserProfile } from "@/types/user";
+
 import UserAvatar from "../auth/UserAvatar";
 
 export default function ProfileHeader({
   user,
 }: {
-  user: User | UserProfile;
-  compact?: boolean;
+  user: CurrentUser | UserProfile;
 }) {
   return (
     <Box

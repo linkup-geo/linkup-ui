@@ -1,49 +1,69 @@
-import { Box, Button, TextField } from "@mui/material";
-import { Link } from "@tanstack/react-router";
+import { Send } from "@mui/icons-material";
+import { Box, IconButton, TextField } from "@mui/material";
+import { type FormEvent, useState } from "react";
 
 import UserAvatar from "@/components/auth/UserAvatar";
+import { useCreateComment } from "@/hooks/useComments";
+import type { CurrentUser } from "@/types/user";
+import { showApiError } from "@/utils/toasts";
 
-export default function CommentInput({
-  user,
-  newComment,
-  setNewComment,
-  onSend,
-  disabled,
-}: any) {
+type CommentInputProps = {
+  postId: string;
+  user: CurrentUser;
+};
+
+export default function CommentInput({ postId, user }: CommentInputProps) {
+  const [text, setText] = useState("");
+  const createComment = useCreateComment(postId, {
+    id: user.id,
+    displayName: user.displayName,
+  });
+
+  const submit = (event?: FormEvent) => {
+    event?.preventDefault();
+    const content = text.trim();
+    if (!content) return;
+    setText("");
+    createComment.mutate(content, {
+      onError: (error) => {
+        setText(content);
+        showApiError(error, "Couldn't post your comment");
+      },
+    });
+  };
+
   return (
     <Box
-      sx={{
-        display: "flex",
-        gap: 1,
-        position: "sticky",
-        top: 0,
-        backgroundColor: "background.default",
-        alignItems: "flex-start",
-        zIndex: 2,
-        py: 3,
-      }}
+      component="form"
+      onSubmit={submit}
+      sx={{ display: "flex", gap: 1, alignItems: "flex-start", mb: 2 }}
     >
-      <Link to="/profile">
-        <UserAvatar id={user.id} size={32} displayName={user.displayName} />
-      </Link>
+      <UserAvatar id={user.id} size={36} displayName={user.displayName} />
       <TextField
-        value={newComment}
-        onChange={(e) => setNewComment(e.target.value)}
-        placeholder="Write a comment..."
+        value={text}
+        onChange={(event) => setText(event.target.value)}
+        onKeyDown={(event) => {
+          // Enter sends, Shift+Enter adds a line.
+          if (event.key === "Enter" && !event.shiftKey) {
+            event.preventDefault();
+            submit();
+          }
+        }}
+        placeholder="Write a comment…"
         size="small"
         fullWidth
         multiline
-        minRows={1}
-        maxRows={3}
+        maxRows={4}
+        slotProps={{ htmlInput: { "aria-label": "Write a comment" } }}
       />
-      <Button
-        variant="contained"
-        disabled={!newComment.trim() || disabled}
-        sx={{ textTransform: "none" }}
-        onClick={onSend}
+      <IconButton
+        type="submit"
+        color="primary"
+        aria-label="Send comment"
+        disabled={!text.trim()}
       >
-        Send
-      </Button>
+        <Send />
+      </IconButton>
     </Box>
   );
 }

@@ -2,6 +2,8 @@ import CloseIcon from "@mui/icons-material/Close";
 import PlaceIcon from "@mui/icons-material/Place";
 import { Button } from "@mui/material";
 
+import type { PostLocation } from "@/types/post";
+
 type SelectLocationButtonProps = {
   location: PostLocation | null;
   setLocation: React.Dispatch<React.SetStateAction<PostLocation | null>>;

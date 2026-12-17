@@ -1,29 +1,26 @@
-import { Box, Button, Typography } from "@mui/material";
+import { Box, Typography } from "@mui/material";
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 
-import { useFollowUser } from "@/hooks/useFollowUser";
+import UserAvatar from "@/components/auth/UserAvatar";
+import { RouterLink } from "@/components/common/RouterLinks";
+import FollowButton from "@/components/profile/FollowButton";
+import type { RecommendedUser } from "@/types/user";
 
-import UserAvatar from "../../auth/UserAvatar";
+function reason({ followersCount, sameLocationsCount }: RecommendedUser) {
+  if (followersCount) return `${followersCount} followers`;
+  if (sameLocationsCount) return `${sameLocationsCount} places in common`;
+  return "";
+}
 
 export default function RecommendedUserCard({
   userInfo,
 }: {
   userInfo: RecommendedUser;
 }) {
-  const { toggleFollowMutation } = useFollowUser();
-  const [followed, setFollowed] = useState(false);
-
-  const handleClick = () => {
-    toggleFollowMutation.mutate(
-      { followeeId: userInfo.user.id, isFollowed: !followed },
-      {
-        onSuccess: () => {
-          setFollowed(!followed);
-        },
-      },
-    );
-  };
+  const { user } = userInfo;
+  // Suggestions don't carry a follow state: everyone suggested is unfollowed.
+  const [isFollowed, setIsFollowed] = useState(false);
 
   return (
     <Box
@@ -33,54 +30,42 @@ export default function RecommendedUserCard({
         gap: 2,
         px: 2,
         py: 1.5,
-        borderBottom: "1px solid",
+        borderBottom: 1,
         borderColor: "divider",
       }}
     >
-      <Link to="/users/$userId" params={{ userId: userInfo.user.id }}>
-        <UserAvatar
-          id={userInfo.user.id}
-          size={42}
-          displayName={userInfo.user.displayName}
-        />
+      <Link
+        to="/users/$userId"
+        params={{ userId: user.id }}
+        aria-hidden
+        tabIndex={-1}
+      >
+        <UserAvatar id={user.id} size={42} displayName={user.displayName} />
       </Link>
-
-      <Box sx={{ flexGrow: 1 }}>
-        <Link to="/users/$userId" params={{ userId: userInfo.user.id }}>
-          <Typography
-            variant="subtitle1"
-            sx={{
-              fontWeight: 600,
-              lineHeight: 1,
-            }}
-          >
-            {userInfo.user.displayName}
-          </Typography>
-        </Link>
-
-        <Typography
-          variant="body2"
+      <Box sx={{ flexGrow: 1, minWidth: 0 }}>
+        <RouterLink
+          to="/users/$userId"
+          params={{ userId: user.id }}
+          variant="subtitle1"
           noWrap
           sx={{
-            color: "text.secondary",
+            display: "block",
+            fontWeight: 600,
+            color: "inherit",
+            textDecoration: "none",
           }}
         >
-          {userInfo.followersCount
-            ? `${userInfo.followersCount} users following`
-            : userInfo.sameLocationsCount
-              ? `Has ${userInfo.sameLocationsCount} shared locations`
-              : ""}
+          {user.displayName}
+        </RouterLink>
+        <Typography variant="body2" noWrap sx={{ color: "text.secondary" }}>
+          {reason(userInfo)}
         </Typography>
       </Box>
-
-      <Button
-        variant={followed ? "outlined" : "contained"}
-        size="small"
-        disabled={toggleFollowMutation.isPending}
-        onClick={handleClick}
-      >
-        {followed ? "Followed" : "Follow"}
-      </Button>
+      <FollowButton
+        userId={user.id}
+        isFollowed={isFollowed}
+        onChange={setIsFollowed}
+      />
     </Box>
   );
 }

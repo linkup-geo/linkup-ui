@@ -11,11 +11,13 @@ import {
 } from "@mui/material";
 import { useState } from "react";
 
+import type { Cluster } from "@/types/post";
+
 type ClusterItemProps = {
-  cluster: ClusterType;
-  onSelect: (cluster: ClusterType) => void;
+  cluster: Cluster;
+  onSelect: (cluster: Cluster) => void;
   isSelected: boolean;
-  onOpenLocations: (cluster: ClusterType) => void;
+  onOpenLocations: (cluster: Cluster) => void;
 };
 
 export default function ClusterItem({

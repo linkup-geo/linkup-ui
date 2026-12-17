@@ -3,7 +3,7 @@ import { Box, Button, TextField } from "@mui/material";
 import { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 
-import { type LoginFormData, loginShema } from "@/schemas/authSchemas";
+import { type LoginFormData, loginSchema } from "@/schemas/authSchemas";
 
 import PasswordField from "./PasswordInput";
 
@@ -18,7 +18,7 @@ export default function LoginForm({ onSubmit, isPending }: LoginFormProps) {
     control,
     formState: { errors },
   } = useForm<LoginFormData>({
-    resolver: zodResolver(loginShema),
+    resolver: zodResolver(loginSchema),
     defaultValues: {
       email: "",
       password: "",
@@ -57,10 +57,10 @@ export default function LoginForm({ onSubmit, isPending }: LoginFormProps) {
         type="submit"
         fullWidth
         variant="contained"
-        disabled={isPending}
+        loading={isPending}
         sx={{ mt: 2, py: 1.2 }}
       >
-        Login
+        Log in
       </Button>
     </Box>
   );

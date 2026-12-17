@@ -1,35 +1,60 @@
 import PersonAddIcon from "@mui/icons-material/PersonAdd";
 import PersonRemoveIcon from "@mui/icons-material/PersonRemove";
-import { Button } from "@mui/material";
+import { Button, type ButtonProps } from "@mui/material";
+
+import { useAuth } from "@/contexts/AuthProvider";
+import { useFollow } from "@/hooks/useFollow";
+import { showApiError, showLoginRequired } from "@/utils/toasts";
+
+type FollowButtonProps = {
+  userId: string;
+  isFollowed: boolean;
+  /** Called after the server accepts the change. */
+  onChange?: (isFollowed: boolean) => void;
+  showIcon?: boolean;
+} & Pick<ButtonProps, "size" | "sx">;
 
 export default function FollowButton({
-  user,
-  handleFollowToggle,
-  isToggleFollowPending,
-}: any) {
+  userId,
+  isFollowed,
+  onChange,
+  showIcon = false,
+  size = "small",
+  sx,
+}: FollowButtonProps) {
+  const { isLoggedIn } = useAuth();
+  const follow = useFollow();
+
+  const handleClick = () => {
+    if (!isLoggedIn) return showLoginRequired("Log in to follow people");
+    const next = !isFollowed;
+    follow.mutate(
+      { userId, isFollowed: next },
+      {
+        onSuccess: () => onChange?.(next),
+        onError: (error) => showApiError(error, "Couldn't update the follow"),
+      },
+    );
+  };
+
   return (
     <Button
-      variant={user.isFollowing ? "outlined" : "contained"}
-      size="small"
+      variant={isFollowed ? "outlined" : "contained"}
+      size={size}
+      disabled={follow.isPending}
+      onClick={handleClick}
       startIcon={
-        user.isFollowing ? (
-          <PersonRemoveIcon fontSize="small" />
-        ) : (
-          <PersonAddIcon fontSize="small" />
-        )
+        showIcon ? (
+          isFollowed ? (
+            <PersonRemoveIcon />
+          ) : (
+            <PersonAddIcon />
+          )
+        ) : undefined
       }
-      onClick={handleFollowToggle}
-      disabled={isToggleFollowPending}
-      sx={{
-        borderRadius: 2,
-        textTransform: "none",
-        fontWeight: 500,
-        px: 2,
-        minWidth: 100,
-        width: { xs: "70%", sm: "auto" },
-      }}
+      sx={{ minWidth: 100, flexShrink: 0, ...sx }}
     >
-      {user.isFollowing ? "Unfollow" : "Follow"}
+      {isFollowed ? "Following" : "Follow"}
     </Button>
   );
 }

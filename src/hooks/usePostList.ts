@@ -1,66 +1,22 @@
-import { type InfiniteData, useInfiniteQuery } from "@tanstack/react-query";
+import { useInfiniteQuery } from "@tanstack/react-query";
 
-import { fetchPosts } from "../api/posts";
+import { fetchPosts } from "@/api/posts";
+import { queryKeys } from "@/api/queryKeys";
+import type { PostListFilters } from "@/types/post";
 
-export type PagedResult<T> = {
-  items: T[];
-  nextCursor: string | null;
-};
+/** An infinite post list. Undefined filters are left out of the query key. */
+export function usePostList(filters: PostListFilters) {
+  const definedFilters = Object.fromEntries(
+    Object.entries(filters).filter(([, value]) => value !== undefined),
+  ) as PostListFilters;
 
-type PostParams = {
-  sort: PostSortType;
-  latitude?: number;
-  longitude?: number;
-  radius?: number;
-  pageSize?: number;
-  authorId?: string;
-};
-
-type UsePostListParams = PostParams & {
-  enabled?: boolean;
-};
-
-export function usePostList({
-  sort,
-  latitude,
-  longitude,
-  radius,
-  authorId,
-  enabled = true,
-  pageSize = 10,
-}: UsePostListParams) {
-  const infiniteQuery = useInfiniteQuery<
-    PagedResult<Post>,
-    Error,
-    InfiniteData<PagedResult<Post>>,
-    [string, PostParams],
-    string | null
-  >({
-    queryKey: [
-      "posts",
-      {
-        sort,
-        pageSize,
-        ...(latitude !== undefined && { latitude }),
-        ...(longitude !== undefined && { longitude }),
-        ...(radius !== undefined && { radius }),
-        ...(authorId !== undefined && { authorId }),
-      },
-    ],
-    queryFn: ({ pageParam }) =>
-      fetchPosts({
-        sort,
-        cursor: pageParam,
-        pageSize,
-        latitude,
-        longitude,
-        radius,
-        authorId,
-      }),
-    getNextPageParam: (lastPage) => lastPage.nextCursor ?? null,
-    initialPageParam: null,
-    enabled: enabled,
+  const query = useInfiniteQuery({
+    queryKey: queryKeys.postList(definedFilters),
+    queryFn: ({ pageParam }) => fetchPosts(definedFilters, pageParam),
+    initialPageParam: null as string | null,
+    getNextPageParam: (lastPage) => lastPage.nextCursor,
   });
 
-  return { ...infiniteQuery };
+  const posts = query.data?.pages.flatMap((page) => page.items) ?? [];
+  return { ...query, posts };
 }

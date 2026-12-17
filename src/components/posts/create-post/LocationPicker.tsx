@@ -1,6 +1,7 @@
 import { useState } from "react";
-import { MapContainer, Marker, TileLayer, useMapEvents } from "react-leaflet";
+import { MapContainer, Marker, useMapEvents } from "react-leaflet";
 
+import OsmTileLayer from "@/components/maps/OsmTileLayer";
 import { DEFAULT_ZOOM, LOCATION_DEFAULT_COORDINATES } from "@/constants/posts";
 import { defaultMarkerIcon } from "@/utils/defaultMarkerIcon";
 
@@ -39,10 +40,7 @@ export default function LocationPicker({
         marginBottom: "16px",
       }}
     >
-      <TileLayer
-        attribution='&copy; <a href="https://www.openstreetmap.org/">OpenStreetMap</a>'
-        url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-      />
+      <OsmTileLayer />
       <LocationMarker onSelect={onLocationSelect} />
     </MapContainer>
   );

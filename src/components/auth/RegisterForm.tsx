@@ -86,10 +86,10 @@ export default function RegisterForm({
         type="submit"
         fullWidth
         variant="contained"
-        disabled={isPending}
+        loading={isPending}
         sx={{ mt: 2, py: 1.2, borderRadius: 2 }}
       >
-        Register
+        Create account
       </Button>
     </Box>
   );
