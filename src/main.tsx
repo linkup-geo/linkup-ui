@@ -3,15 +3,26 @@ import "./styles.css";
 
 import CssBaseline from "@mui/material/CssBaseline";
 import { ThemeProvider } from "@mui/material/styles";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import {
+  onlineManager,
+  QueryClient,
+  QueryClientProvider,
+} from "@tanstack/react-query";
 import { createRouter, RouterProvider } from "@tanstack/react-router";
 import { isAxiosError } from "axios";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { Toaster } from "react-hot-toast";
 
-import { getAccessToken, subscribeToAccessToken } from "./api/token";
+import { restoreSession } from "./api/session";
+import {
+  getAccessToken,
+  hadSession,
+  subscribeToAccessToken,
+} from "./api/token";
+import RouteLoader from "./components/common/RouteLoader";
 import { AuthProvider } from "./contexts/AuthProvider";
+import { registerServiceWorker } from "./pwa";
 import { routeTree } from "./routeTree.gen";
 import theme from "./theme";
 
@@ -32,9 +43,13 @@ const router = createRouter({
   routeTree,
   context: {
     queryClient,
-    auth: { isLoggedIn: () => !!getAccessToken() },
+    auth: {
+      isLoggedIn: () => !!getAccessToken(),
+      sessionChecked: () => restoreSession().catch(() => null),
+    },
   },
   defaultPreload: "intent",
+  defaultPendingComponent: () => <RouteLoader label="Loading the page" />,
   scrollRestoration: true,
 });
 
@@ -42,6 +57,19 @@ const router = createRouter({
 subscribeToAccessToken(() => {
   if (!getAccessToken()) router.invalidate();
 });
+
+// A session found in the background may move someone off the login page.
+if (!hadSession()) {
+  restoreSession().then(
+    (token) => (token ? router.invalidate() : undefined),
+    () => {},
+  );
+}
+
+// Queries pause while offline instead of failing.
+onlineManager.setOnline(navigator.onLine);
+
+registerServiceWorker();
 
 declare module "@tanstack/react-router" {
   interface Register {

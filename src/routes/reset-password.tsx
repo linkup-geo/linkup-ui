@@ -4,7 +4,6 @@ import { useMutation } from "@tanstack/react-query";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
-import { z } from "zod";
 
 import { resetPassword } from "@/api/auth";
 import AuthCard from "@/components/auth/AuthCard";
@@ -13,12 +12,11 @@ import {
   resetPasswordSchema,
   type ResetPasswordSchemaType,
 } from "@/schemas/authSchemas";
+import { emailLinkSearchSchema } from "@/schemas/searchSchemas";
 import { extractApiErrorMessage } from "@/utils/extractErrorMessage";
 
 export const Route = createFileRoute("/reset-password")({
-  validateSearch: z.object({
-    verificationToken: z.string().optional().catch(undefined),
-  }),
+  validateSearch: emailLinkSearchSchema,
   head: () => ({ meta: [{ title: "Reset password · LinkUp" }] }),
   component: ResetPasswordPage,
 });

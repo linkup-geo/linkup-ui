@@ -10,10 +10,15 @@ import { lazy, Suspense } from "react";
 import Header from "@/components/auth/Header";
 import ErrorPage from "@/components/common/ErrorPage";
 import NotFoundPage from "@/components/common/NotFoundPage";
+import OfflineNotice from "@/components/common/OfflineNotice";
 
 export type RouterContext = {
   queryClient: QueryClient;
-  auth: { isLoggedIn: () => boolean };
+  auth: {
+    isLoggedIn: () => boolean;
+    /** Resolves once we know whether there is a session. */
+    sessionChecked: () => Promise<unknown>;
+  };
 };
 
 // Loaded only in development, so devtools never reach the production bundle.
@@ -54,6 +59,7 @@ function RootLayout() {
           <Outlet />
         </Box>
       </Box>
+      <OfflineNotice />
       <Suspense>
         <Devtools />
       </Suspense>

@@ -1,3 +1,5 @@
+import { CloudOffOutlined } from "@mui/icons-material";
+import { Button } from "@mui/material";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   createContext,
@@ -12,13 +14,15 @@ import {
 
 import { getCurrentUser, logout as logoutRequest } from "@/api/auth";
 import { queryKeys } from "@/api/queryKeys";
-import { refreshAccessToken } from "@/api/refresh";
+import { restoreSession } from "@/api/session";
 import {
   getAccessToken,
+  hadSession,
   setAccessToken,
   subscribeToAccessToken,
 } from "@/api/token";
 import SplashScreen from "@/components/common/SplashScreen";
+import StatusPage from "@/components/common/StatusPage";
 import type { CurrentUser } from "@/types/user";
 
 export type AuthContextType = {
@@ -34,16 +38,26 @@ const AuthContext = createContext<AuthContextType | null>(null);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const queryClient = useQueryClient();
-  const [checkedSession, setCheckedSession] = useState(false);
   const token = useSyncExternalStore(subscribeToAccessToken, getAccessToken);
+  // Visitors see the app right away; a returning user waits for their session.
+  const [session, setSession] = useState<"checking" | "ready" | "unreachable">(
+    () => (hadSession() ? "checking" : "ready"),
+  );
 
-  // Restore the session from the refresh cookie before rendering the app.
   useEffect(() => {
-    refreshAccessToken().then((accessToken) => {
-      setAccessToken(accessToken);
-      setCheckedSession(true);
-    });
-  }, []);
+    const check = () =>
+      restoreSession().then(
+        (restored) => {
+          // Pages may already show data loaded as a visitor.
+          if (restored) queryClient.invalidateQueries();
+          setSession("ready");
+        },
+        () => setSession((now) => (now === "checking" ? "unreachable" : now)),
+      );
+    check();
+    window.addEventListener("online", check);
+    return () => window.removeEventListener("online", check);
+  }, [queryClient]);
 
   const { data: user, isLoading: isUserLoading } = useQuery({
     queryKey: queryKeys.me,
@@ -75,7 +89,22 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     [user, token, isUserLoading, logIn, logOut],
   );
 
-  if (!checkedSession) return <SplashScreen />;
+  if (session === "checking") return <SplashScreen />;
+  if (session === "unreachable") {
+    return (
+      <StatusPage
+        icon={<CloudOffOutlined />}
+        title="Can't reach LinkUp"
+        description="Check your connection. You're still logged in."
+        action={
+          <Button variant="contained" onClick={() => window.location.reload()}>
+            Try again
+          </Button>
+        }
+        fullScreen
+      />
+    );
+  }
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }

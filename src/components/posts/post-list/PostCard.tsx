@@ -25,7 +25,7 @@ type PostCardProps = {
   post: Post;
   /** Make the whole card a link to the post page. */
   linkToPost?: boolean;
-  /** The first card has no divider. */
+  /** The first card has no divider, and its photo loads with priority. */
   isFirst?: boolean;
 };
 
@@ -162,7 +162,7 @@ function PostCard({ post, linkToPost = true, isFirst = false }: PostCardProps) {
 
         {post.photos.length > 0 && (
           <Box sx={{ ...ABOVE_LINK, mt: 1.5 }}>
-            <PostPhotos photos={post.photos} />
+            <PostPhotos photos={post.photos} isPriority={isFirst} />
           </Box>
         )}
 
