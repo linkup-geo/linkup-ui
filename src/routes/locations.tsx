@@ -11,7 +11,11 @@ import RadiusCircle from "@/components/posts/location/RadiusCircle";
 import RadiusPicker from "@/components/posts/location/RadiusPicker";
 import FilteringTabs from "@/components/posts/post-list/FilteringTabs";
 import PostFeed from "@/components/posts/post-list/PostFeed";
-import { DEFAULT_RADIUS_KM, DEFAULT_ZOOM } from "@/constants/posts";
+import {
+  DEFAULT_RADIUS_KM,
+  DEFAULT_ZOOM,
+  RADIUS_OPTIONS_KM,
+} from "@/constants/posts";
 import { locationsSearchSchema } from "@/schemas/searchSchemas";
 
 export const Route = createFileRoute("/locations")({
@@ -93,6 +97,12 @@ function LocationsPage() {
             filters={{ sort, latitude, longitude, radius }}
             emptyTitle="No posts around here"
             emptyDescription="Try a bigger radius or another place on the map."
+            endTitle="That's everything around here"
+            endDescription={
+              radius < Math.max(...RADIUS_OPTIONS_KM)
+                ? "Try a bigger radius or another place on the map."
+                : "Try another place on the map."
+            }
           />
         ) : (
           <StatusPage

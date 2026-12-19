@@ -1,4 +1,5 @@
 import { PersonSearchOutlined } from "@mui/icons-material";
+import { Button } from "@mui/material";
 import { createFileRoute } from "@tanstack/react-router";
 
 import PageColumn from "@/components/common/PageColumn";
@@ -19,6 +20,11 @@ export const Route = createFileRoute("/")({
   },
   component: FeedPage,
 });
+
+function scrollToTop() {
+  const isCalm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  window.scrollTo({ top: 0, behavior: isCalm ? "auto" : "smooth" });
+}
 
 function FeedPage() {
   const { sort } = Route.useSearch();
@@ -48,6 +54,10 @@ function FeedPage() {
                   Find people to follow
                 </RouterButton>
               ),
+              endTitle: "You're all caught up",
+              endAction: (
+                <RouterButton to="/search">Find more people</RouterButton>
+              ),
             }
           : {
               emptyTitle: "No posts yet",
@@ -57,6 +67,8 @@ function FeedPage() {
                   Create a post
                 </RouterButton>
               ),
+              endTitle: "You've reached the end of the road",
+              endAction: <Button onClick={scrollToTop}>Back to top</Button>,
             })}
       />
       {isLoggedIn && <AddNewPostButton />}

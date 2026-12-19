@@ -1,15 +1,8 @@
 import { Box, keyframes } from "@mui/material";
 
-const ROUTE = "M10 40 C 22 8, 42 52, 62 26";
+import { draw, drop } from "./routeAnimation";
+import RouteDrawing from "./RouteDrawing";
 
-const draw = keyframes`
-  0% { stroke-dashoffset: 1; }
-  45%, 100% { stroke-dashoffset: 0; }
-`;
-const drop = keyframes`
-  0%, 38% { opacity: 0; transform: translateY(-8px); }
-  52%, 100% { opacity: 1; transform: none; }
-`;
 const cycle = keyframes`
   0%, 80% { opacity: 1; }
   95%, 100% { opacity: 0; }
@@ -41,26 +34,7 @@ export default function RouteLoader({ label }: { label: string }) {
         },
       }}
     >
-      <svg width="88" height="56" viewBox="0 0 80 52" fill="none" aria-hidden>
-        <g className="group">
-          <circle cx="10" cy="40" r="4" fill="currentColor" />
-          <path
-            className="route"
-            d={ROUTE}
-            pathLength={1}
-            stroke="currentColor"
-            strokeWidth="3"
-            strokeLinecap="round"
-          />
-          <g className="pin">
-            <path
-              d="M62 28c-6-6.500-9-10.500-9-15a9 9 0 0 1 18 0c0 4.500-3 8.500-9 15z"
-              fill="currentColor"
-            />
-            <circle cx="62" cy="13" r="3.200" fill="#fff" />
-          </g>
-        </g>
-      </svg>
+      <RouteDrawing />
     </Box>
   );
 }

@@ -8,6 +8,7 @@ import StatusPage from "@/components/common/StatusPage";
 import { usePostList } from "@/hooks/usePostList";
 import type { PostListFilters } from "@/types/post";
 
+import FeedEnd from "./FeedEnd";
 import PostsList from "./PostsList";
 import PostsLoading from "./PostsLoading";
 
@@ -16,6 +17,9 @@ type PostFeedProps = {
   emptyTitle?: string;
   emptyDescription?: string;
   emptyAction?: ReactNode;
+  endTitle?: string;
+  endDescription?: string;
+  endAction?: ReactNode;
 };
 
 /** A post list that loads more as you scroll, with loading, empty and error states. */
@@ -24,8 +28,12 @@ export default function PostFeed({
   emptyTitle = "No posts here yet",
   emptyDescription,
   emptyAction,
+  endTitle = "No more posts",
+  endDescription,
+  endAction,
 }: PostFeedProps) {
   const {
+    data,
     posts,
     isPending,
     isError,
@@ -69,6 +77,14 @@ export default function PostFeed({
       <PostsList posts={posts} />
       {hasNextPage && <div ref={loadMoreRef} />}
       {isFetchingNextPage && <RouteLoader label="Loading more posts" />}
+      {/* A feed that fits on one page needs no finish line. */}
+      {!hasNextPage && data.pages.length > 1 && (
+        <FeedEnd
+          title={endTitle}
+          description={endDescription}
+          action={endAction}
+        />
+      )}
     </>
   );
 }
