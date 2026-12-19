@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 
 import { HEADER_HEIGHT, RADIUS } from "@/theme";
 
-import { BAR_HEIGHT, STICKY } from "./sticky";
+import { BAR_HEIGHT, stickTo, STICKY } from "./sticky";
 
 /**
  * A white surface for lists, placed right after a `StickyBar`. Its rounded top
@@ -38,10 +38,7 @@ export default function Sheet({ children }: { children: ReactNode }) {
           zIndex: 2,
           overflow: "hidden",
           pointerEvents: "none",
-          [STICKY]: {
-            position: "sticky",
-            top: HEADER_HEIGHT.sm + BAR_HEIGHT,
-          },
+          [STICKY]: stickTo(HEADER_HEIGHT.sm + BAR_HEIGHT),
           "&::before": {
             content: '""',
             position: "absolute",

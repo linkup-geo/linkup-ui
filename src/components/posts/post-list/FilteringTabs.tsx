@@ -13,7 +13,7 @@ export default function FilteringTabs({ sort, setFilter }: FilteringTabsProps) {
   const { user } = useAuth();
 
   return (
-    <StickyBar>
+    <StickyBar hideOnScroll>
       <Tabs value={sort} onChange={(_, v) => setFilter(v)} aria-label="Sort">
         <Tab label="Recent" value="recent" />
         <Tab label="Top" value="top" />

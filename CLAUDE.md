@@ -64,6 +64,7 @@ src/utils       pure helpers (error messages, FormData builders, toasts, image U
   menus), never on post cards, and only under `@media (hover: hover)`.
 - Pages use `PageColumn` (640 px). Lists sit in a `Sheet` after a `StickyBar`; on phones they run
   edge to edge with square corners. Pages opened from a list start with a `BackBar`.
+- Filters and tabs use `<StickyBar hideOnScroll>`; back buttons and search fields stay in view.
 - Check new UI from 320 px up, with a keyboard and with reduced motion.
 
 ## Auth

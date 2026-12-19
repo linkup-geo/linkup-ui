@@ -18,7 +18,7 @@ export default function UserContent({ userId }: { userId: string }) {
   const [tab, setTab] = useState<UserTab>("posts");
 
   const tabs = (
-    <StickyBar>
+    <StickyBar hideOnScroll>
       <Tabs
         value={tab}
         onChange={(_, value: UserTab) => setTab(value)}
