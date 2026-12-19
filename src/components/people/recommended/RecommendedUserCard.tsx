@@ -30,7 +30,7 @@ export default function RecommendedUserCard({
         alignItems: "center",
         gap: 1.5,
         px: { xs: 2, sm: 3 },
-        py: 1.5,
+        py: 2,
         borderBottom: 1,
         borderColor: "divider",
         "&:last-of-type": { borderBottom: 0 },

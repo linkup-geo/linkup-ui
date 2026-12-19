@@ -59,6 +59,8 @@ src/utils       pure helpers (error messages, FormData builders, toasts, image U
 - Colours, type and radii live in `src/theme.ts`. Three radii only: `RADIUS.surface` (24 px: feeds,
   cards, dialogs), `RADIUS.control` (12 px: buttons, fields, photos, menus), `RADIUS.pill` (filters).
   In `sx`, `borderRadius: 1` is 12 px and `2` is 24 px.
+- In a rounded corner, content sits 24 px from both edges (`Sheet` and cards handle this), so avatars
+  follow the curve. List rows use 16 px vertical and 24 px horizontal padding.
 - Surfaces are flat: a 1 px `divider` border, no shadows. Spacing steps are 4, 8, 12, 16 and 24 px.
 - Hover is `action.hover` and selection is `action.selected`, on compact rows only (people, places,
   menus), never on post cards, and only under `@media (hover: hover)`.

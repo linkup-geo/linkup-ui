@@ -5,10 +5,23 @@ import { HEADER_HEIGHT, RADIUS } from "@/theme";
 
 import { BAR_HEIGHT, stickTo, STICKY } from "./sticky";
 
+/** Lies over the content without catching clicks. Phones have no outline. */
+const OUTLINE = {
+  display: { xs: "none", sm: "block" },
+  position: "absolute",
+  insetInline: 0,
+  zIndex: 2,
+  pointerEvents: "none",
+} as const;
+
 /**
  * A white surface for lists, placed right after a `StickyBar`. Its rounded top
  * corners stay in view while the content scrolls under them. Edge to edge on
  * phones.
+ *
+ * The top corners and the sides are one line, drawn by one element. Separate
+ * ones round to different pixels when the browser is zoomed to 110% or 125%,
+ * and the line looks thicker where they meet.
  */
 export default function Sheet({ children }: { children: ReactNode }) {
   return (
@@ -16,44 +29,59 @@ export default function Sheet({ children }: { children: ReactNode }) {
       sx={{
         position: "relative",
         bgcolor: "background.paper",
-        border: 1,
+        borderStyle: "solid",
+        borderWidth: { xs: "1px 0", sm: 0 },
         borderColor: "divider",
-        borderInlineWidth: { xs: 0, sm: "1px" },
-        // From tablets up, the top edge is drawn by the cap below.
-        borderTopWidth: { xs: "1px", sm: 0 },
-        borderRadius: { xs: 0, sm: `0 0 ${RADIUS.surface} ${RADIUS.surface}` },
-        // Unlike "hidden", "clip" lets the cap stick to the window.
+        borderRadius: { xs: 0, sm: RADIUS.surface },
+        // Unlike "hidden", "clip" lets the corners stick to the window.
         overflow: "clip",
-        overflowClipMargin: "1px",
       }}
     >
       <Box
         aria-hidden
+        sx={{ ...OUTLINE, top: 0, bottom: RADIUS.surface, overflow: "clip" }}
+      >
+        <Box
+          sx={{
+            height: "100%",
+            [STICKY]: {
+              ...stickTo(HEADER_HEIGHT.sm + BAR_HEIGHT),
+              height: RADIUS.surface,
+            },
+            "&::before": {
+              content: '""',
+              position: "absolute",
+              insetInline: 0,
+              top: 0,
+              // Longer than any window; the parent cuts it off.
+              height: "max(100%, 200vh)",
+              border: 1,
+              borderBottom: 0,
+              borderColor: "divider",
+              borderRadius: `${RADIUS.surface} ${RADIUS.surface} 0 0`,
+              // Paints the page colour outside the rounded corners.
+              boxShadow: (theme) =>
+                `0 0 0 ${RADIUS.surface} ${theme.palette.background.default}`,
+            },
+          }}
+        />
+      </Box>
+      <Box
+        aria-hidden
         sx={{
-          display: { xs: "none", sm: "block" },
-          height: RADIUS.surface,
-          mb: `-${RADIUS.surface}`,
-          mx: "-1px",
-          position: "relative",
-          zIndex: 2,
-          overflow: "hidden",
-          pointerEvents: "none",
-          [STICKY]: stickTo(HEADER_HEIGHT.sm + BAR_HEIGHT),
-          "&::before": {
-            content: '""',
-            position: "absolute",
-            inset: 0,
-            height: `calc(2 * ${RADIUS.surface})`,
-            border: 1,
-            borderColor: "divider",
-            borderRadius: RADIUS.surface,
-            // Paints the page colour outside the rounded corners.
-            boxShadow: (theme) =>
-              `0 0 0 ${RADIUS.surface} ${theme.palette.background.default}`,
-          },
+          ...OUTLINE,
+          bottom: 0,
+          // Overlaps the sides by 1px, or zoomed pages show a gap there.
+          height: `calc(${RADIUS.surface} + 1px)`,
+          border: 1,
+          borderTop: 0,
+          borderColor: "divider",
+          borderRadius: `0 0 ${RADIUS.surface} ${RADIUS.surface}`,
         }}
       />
-      {children}
+      {/* Rows have 16px above and below and 24px beside them. These 8px make
+          the gaps equal in the rounded corners. */}
+      <Box sx={{ py: { xs: 0, sm: 1 } }}>{children}</Box>
     </Box>
   );
 }

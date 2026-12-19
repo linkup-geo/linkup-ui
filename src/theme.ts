@@ -50,7 +50,8 @@ const theme = createTheme({
       primary: INK,
       secondary: "#4a635d",
     },
-    divider: alpha(INK, 0.12),
+    // 12% ink on white, but opaque: overlapping lines must not turn darker.
+    divider: "#e3e8e7",
     // One interaction colour for rows, menus and buttons.
     action: {
       hover: alpha(GREEN, 0.06),

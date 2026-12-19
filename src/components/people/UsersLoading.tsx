@@ -9,7 +9,7 @@ export default function UsersLoading({ cardCount }: { cardCount: number }) {
         alignItems: "center",
         gap: 1.5,
         px: { xs: 2, sm: 3 },
-        py: 1.5,
+        py: 2,
       }}
     >
       <Skeleton variant="circular" width={36} height={36} />
