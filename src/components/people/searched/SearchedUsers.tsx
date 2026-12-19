@@ -1,10 +1,11 @@
 import { PersonSearchOutlined } from "@mui/icons-material";
-import { Box, CircularProgress } from "@mui/material";
 import { useInfiniteQuery } from "@tanstack/react-query";
 import { useInView } from "react-intersection-observer";
 
 import { queryKeys } from "@/api/queryKeys";
 import { searchUsers } from "@/api/users";
+import RouteLoader from "@/components/common/RouteLoader";
+import Sheet from "@/components/common/Sheet";
 import StatusPage from "@/components/common/StatusPage";
 import { useDebounce } from "@/hooks/useDebounce";
 
@@ -38,7 +39,11 @@ export default function SearchedUsers({ query }: { query: string }) {
   });
 
   if (isPending || debouncedQuery !== trimmed)
-    return <UsersLoading cardCount={5} />;
+    return (
+      <Sheet>
+        <UsersLoading cardCount={5} />
+      </Sheet>
+    );
   if (isError) {
     return (
       <StatusPage
@@ -62,15 +67,13 @@ export default function SearchedUsers({ query }: { query: string }) {
 
   return (
     <>
-      {users.map((user) => (
-        <SearchedUserCard key={user.id} user={user} />
-      ))}
+      <Sheet>
+        {users.map((user) => (
+          <SearchedUserCard key={user.id} user={user} />
+        ))}
+      </Sheet>
       {hasNextPage && <div ref={loadMoreRef} />}
-      {isFetchingNextPage && (
-        <Box sx={{ display: "flex", justifyContent: "center", py: 2 }}>
-          <CircularProgress size={24} />
-        </Box>
-      )}
+      {isFetchingNextPage && <RouteLoader label="Loading more people" />}
     </>
   );
 }

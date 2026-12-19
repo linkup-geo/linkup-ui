@@ -2,6 +2,7 @@ import { Box } from "@mui/material";
 import { useMutation } from "@tanstack/react-query";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 
+import PageColumn from "@/components/common/PageColumn";
 import CurrentUserProfileCard from "@/components/profile/CurrentUserProfileCard";
 import ProfileSkeleton from "@/components/profile/ProfileSkeleton";
 import UserContent from "@/components/profile/UserContent";
@@ -24,29 +25,21 @@ function ProfilePage() {
   });
 
   return (
-    <Box
-      sx={{
-        width: "100%",
-        maxWidth: 650,
-        mx: "auto",
-        px: { xs: 0, sm: 2 },
-        py: 4,
-      }}
-    >
-      {user ? (
-        <>
-          <CurrentUserProfileCard
-            user={user}
-            onLogout={() => logout.mutate()}
-            isLoggingOut={logout.isPending}
-          />
-          <Box sx={{ mt: 3 }}>
-            <UserContent userId={user.id} />
-          </Box>
-        </>
-      ) : (
-        <ProfileSkeleton />
-      )}
-    </Box>
+    <>
+      <Box sx={{ pt: { xs: 0, sm: 3 } }}>
+        <PageColumn isSection>
+          {user ? (
+            <CurrentUserProfileCard
+              user={user}
+              onLogout={() => logout.mutate()}
+              isLoggingOut={logout.isPending}
+            />
+          ) : (
+            <ProfileSkeleton />
+          )}
+        </PageColumn>
+      </Box>
+      {user && <UserContent userId={user.id} />}
+    </>
   );
 }

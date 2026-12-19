@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 
 import { queryKeys } from "@/api/queryKeys";
 import { getRecommendedUsers } from "@/api/users";
+import Sheet from "@/components/common/Sheet";
 
 import UsersLoading from "../UsersLoading";
 import RecommendedUserCard from "./RecommendedUserCard";
@@ -21,11 +22,11 @@ export default function RecommendedUsers() {
   if (isError || users?.length === 0) return null;
 
   return (
-    <>
+    <Sheet>
       <Typography
-        variant="overline"
+        variant="body2"
         component="h2"
-        sx={{ display: "block", color: "text.secondary", px: 2, pt: 1 }}
+        sx={{ color: "text.secondary", px: { xs: 2, sm: 3 }, pt: 2, pb: 0.5 }}
       >
         Suggested for you
       </Typography>
@@ -36,6 +37,6 @@ export default function RecommendedUsers() {
           <RecommendedUserCard key={info.user.id} userInfo={info} />
         ))
       )}
-    </>
+    </Sheet>
   );
 }

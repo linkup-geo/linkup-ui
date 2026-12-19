@@ -1,19 +1,16 @@
-import {
-  Box,
-  CircularProgress,
-  List,
-  Typography,
-  useMediaQuery,
-  useTheme,
-} from "@mui/material";
+import { PlaceOutlined } from "@mui/icons-material";
+import { Box, Typography } from "@mui/material";
 import { useQuery } from "@tanstack/react-query";
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 
 import { getClusters } from "@/api/geo";
 import { queryKeys } from "@/api/queryKeys";
 import ClusterItem from "@/components/analytics/ClusterItem";
+import RouteLoader from "@/components/common/RouteLoader";
+import StatusPage from "@/components/common/StatusPage";
 import Heatmap from "@/components/maps/heatmap/Heatmap";
+import { HEADER_HEIGHT } from "@/theme";
 import type { Cluster } from "@/types/post";
 
 export const Route = createFileRoute("/analytics")({
@@ -22,93 +19,62 @@ export const Route = createFileRoute("/analytics")({
 });
 
 function Analytics() {
-  const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down("md"));
   const [selectedCluster, setSelectedCluster] = useState<Cluster | null>(null);
-  const navigate = useNavigate();
-
-  const { data: clusters, isLoading } = useQuery({
-    queryKey: queryKeys.clusters,
-    queryFn: getClusters,
-  });
-
-  const handleClusterClick = (cluster: Cluster) => {
-    setSelectedCluster(cluster);
-  };
+  const {
+    data: clusters,
+    isPending,
+    isError,
+  } = useQuery({ queryKey: queryKeys.clusters, queryFn: getClusters });
 
   return (
-    <Box>
-      <Box sx={{ display: "flex", flexDirection: { xs: "column", md: "row" } }}>
+    <Box sx={{ display: "flex", flexDirection: { xs: "column", md: "row" } }}>
+      {/* The map stays in view while the list scrolls. */}
+      <Box
+        sx={{
+          position: "sticky",
+          top: HEADER_HEIGHT,
+          zIndex: 1,
+          isolation: "isolate",
+          width: { xs: "100%", md: "60%" },
+          height: {
+            xs: "clamp(160px, 40dvh, 360px)",
+            md: `calc(100dvh - ${HEADER_HEIGHT.sm}px)`,
+          },
+        }}
+      >
         <Heatmap
-          style={{
-            height: isMobile ? "300px" : "calc(100vh - 65px)",
-            width: isMobile ? "100%" : "60%",
-            position: isMobile ? "relative" : "sticky",
-            top: isMobile ? 0 : "65px",
-            zIndex: 1,
-          }}
+          style={{ height: "100%", width: "100%" }}
           selectedCluster={selectedCluster}
         />
-        <Box
-          sx={{
-            mt: { xs: 2, md: 2 },
-            maxWidth: 800,
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
-            flexGrow: 1,
-            height: {
-              xs: "calc(100vh - 380px)",
-              md: "100%",
-            },
-          }}
-        >
-          <Typography
-            variant="h6"
-            gutterBottom
-            sx={{
-              textAlign: "center",
-              mb: { xs: 2, md: 4 },
-            }}
-          >
-            Clusters of Posts
-          </Typography>
+      </Box>
 
-          {isLoading ? (
-            <CircularProgress />
-          ) : !clusters || clusters.length === 0 ? (
-            <Typography>No cluster data available.</Typography>
-          ) : (
-            <List
-              sx={{
-                overflowY: "auto",
-                width: "100%",
-                px: 2,
-                flexGrow: 1,
-              }}
-            >
-              {clusters.map((cluster) => (
-                <ClusterItem
-                  key={cluster.id}
-                  cluster={cluster}
-                  onSelect={handleClusterClick}
-                  isSelected={cluster.id === selectedCluster?.id}
-                  onOpenLocations={(c) => {
-                    navigate({
-                      to: "/locations",
-                      search: {
-                        sort: "recent",
-                        latitude: c.latitude,
-                        longitude: c.longitude,
-                        radius: 20,
-                      },
-                    });
-                  }}
-                />
-              ))}
-            </List>
-          )}
-        </Box>
+      <Box sx={{ flex: 1, minWidth: 0, bgcolor: "background.paper" }}>
+        <Typography
+          variant="h2"
+          component="h1"
+          sx={{ px: { xs: 2, sm: 3 }, py: 2 }}
+        >
+          Popular places
+        </Typography>
+        {isPending ? (
+          <RouteLoader label="Loading places" />
+        ) : isError || clusters.length === 0 ? (
+          <StatusPage
+            icon={<PlaceOutlined />}
+            title={isError ? "Couldn't load the places" : "No places yet"}
+          />
+        ) : (
+          <Box component="ul" sx={{ listStyle: "none", p: 0, m: 0 }}>
+            {clusters.map((cluster) => (
+              <ClusterItem
+                key={cluster.id}
+                cluster={cluster}
+                isSelected={cluster.id === selectedCluster?.id}
+                onSelect={setSelectedCluster}
+              />
+            ))}
+          </Box>
+        )}
       </Box>
     </Box>
   );

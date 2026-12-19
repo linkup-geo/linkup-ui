@@ -76,6 +76,12 @@ function LocationPickerContent({
             location ? [location.latitude, location.longitude] : undefined
           }
           zoom={SMALL_ZOOM}
+          boxStyles={{
+            height: "clamp(200px, 50dvh, 480px)",
+            mb: 3,
+            borderRadius: 1,
+            overflow: "hidden",
+          }}
         />
         <TextField
           fullWidth

@@ -3,6 +3,7 @@ import { Marker, Popup, useMap } from "react-leaflet";
 
 import type { Cluster } from "@/types/post";
 import { defaultMarkerIcon } from "@/utils/defaultMarkerIcon";
+import { plural } from "@/utils/plural";
 
 export default function ClusterMarker({ cluster }: { cluster: Cluster }) {
   const map = useMap();
@@ -17,9 +18,9 @@ export default function ClusterMarker({ cluster }: { cluster: Cluster }) {
       icon={defaultMarkerIcon}
     >
       <Popup>
-        Cluster at
+        <strong>{cluster.name}</strong>
         <br />
-        Lat: {cluster.latitude.toFixed(4)}, Lon: {cluster.longitude.toFixed(4)}
+        {plural(cluster.count, "post")}
       </Popup>
     </Marker>
   );

@@ -1,5 +1,4 @@
 import { Box } from "@mui/material";
-import { Link } from "@tanstack/react-router";
 
 import UserAvatar from "@/components/auth/UserAvatar";
 import { RouterLink } from "@/components/common/RouterLinks";
@@ -12,21 +11,22 @@ export default function SearchedUserCard({ user }: { user: SearchedUser }) {
       sx={{
         display: "flex",
         alignItems: "center",
-        gap: 2,
-        px: 2,
-        py: 1.5,
+        gap: 1.5,
+        px: { xs: 2, sm: 3 },
+        py: 2,
         borderBottom: 1,
         borderColor: "divider",
+        "&:last-of-type": { borderBottom: 0 },
       }}
     >
-      <Link
+      <RouterLink
         to="/users/$userId"
         params={{ userId: user.id }}
         aria-hidden
         tabIndex={-1}
       >
-        <UserAvatar id={user.id} size={42} displayName={user.displayName} />
-      </Link>
+        <UserAvatar id={user.id} size={36} displayName={user.displayName} />
+      </RouterLink>
       <RouterLink
         to="/users/$userId"
         params={{ userId: user.id }}
@@ -34,9 +34,6 @@ export default function SearchedUserCard({ user }: { user: SearchedUser }) {
         noWrap
         sx={{
           flexGrow: 1,
-          fontWeight: 600,
-          color: "inherit",
-          textDecoration: "none",
         }}
       >
         {user.displayName}

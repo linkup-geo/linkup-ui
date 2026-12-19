@@ -19,6 +19,7 @@ import {
   RouterLink,
   RouterListItemButton,
 } from "@/components/common/RouterLinks";
+import { HEADER_HEIGHT } from "@/theme";
 
 import AuthButton from "./AuthButton";
 
@@ -55,10 +56,15 @@ export default function Header() {
         borderBottom: 1,
         borderColor: "divider",
         bgcolor: "background.paper",
+        color: "text.primary",
+        pt: "env(safe-area-inset-top)",
       }}
     >
       <Container maxWidth="lg">
-        <Toolbar disableGutters sx={{ justifyContent: "space-between" }}>
+        <Toolbar
+          disableGutters
+          sx={{ justifyContent: "space-between", minHeight: HEADER_HEIGHT }}
+        >
           <RouterLink
             to="/"
             aria-label="LinkUp home"
@@ -77,7 +83,7 @@ export default function Header() {
             sx={{
               display: { xs: "none", md: "flex" },
               alignItems: "center",
-              gap: 2,
+              gap: 1,
             }}
           >
             {NAV_ITEMS.map((item) => (
@@ -87,14 +93,7 @@ export default function Header() {
                 activeOptions={{ exact: item.exact, includeSearch: false }}
                 color="inherit"
                 sx={{
-                  fontWeight: 500,
-                  borderRadius: 0,
-                  borderBottom: 2,
-                  borderColor: "transparent",
-                  [ACTIVE]: {
-                    borderColor: "primary.main",
-                    color: "primary.main",
-                  },
+                  [ACTIVE]: { color: "primary.main" },
                 }}
               >
                 {item.label}
@@ -130,9 +129,8 @@ export default function Header() {
           component="nav"
           aria-label="Main"
           onClick={() => setDrawerOpen(false)}
-          sx={{ textAlign: "center" }}
         >
-          <Box sx={{ display: "flex", justifyContent: "center", p: 2 }}>
+          <Box sx={{ p: 2 }}>
             <Brand size={32} />
           </Box>
           <List>
@@ -142,7 +140,6 @@ export default function Header() {
                   to={item.to}
                   activeOptions={{ exact: item.exact, includeSearch: false }}
                   sx={{
-                    textAlign: "center",
                     [ACTIVE]: {
                       color: "primary.main",
                       bgcolor: "action.selected",

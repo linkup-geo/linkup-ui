@@ -1,4 +1,3 @@
-import { Send } from "@mui/icons-material";
 import { Box, Button } from "@mui/material";
 import { useNavigate } from "@tanstack/react-router";
 import React from "react";
@@ -31,7 +30,13 @@ export default function CreatePostActions({
         selectedImagesCount={selectedImages.length}
         handleImageSelect={handleImageSelect}
       />
-      <Box sx={{ display: "flex", justifyContent: "space-between", gap: 2 }}>
+      <Box
+        sx={{
+          display: "flex",
+          gap: 1,
+          "& > *": { flex: { xs: 1, sm: "none" } },
+        }}
+      >
         <Button
           variant="outlined"
           onClick={() => navigate({ to: "/", search: { sort: "recent" } })}
@@ -39,13 +44,8 @@ export default function CreatePostActions({
         >
           Cancel
         </Button>
-        <Button
-          type="submit"
-          variant="contained"
-          disabled={isPending}
-          startIcon={<Send />}
-        >
-          {isPending ? "Posting..." : "Post"}
+        <Button type="submit" variant="contained" disabled={isPending}>
+          {isPending ? "Posting…" : "Post"}
         </Button>
       </Box>
     </Box>

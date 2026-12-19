@@ -36,7 +36,7 @@ export default function CommentInput({ postId, user }: CommentInputProps) {
     <Box
       component="form"
       onSubmit={submit}
-      sx={{ display: "flex", gap: 1, alignItems: "flex-start", mb: 2 }}
+      sx={{ display: "flex", flex: 1, gap: 1.5, alignItems: "center" }}
     >
       <UserAvatar id={user.id} size={36} displayName={user.displayName} />
       <TextField
@@ -57,6 +57,7 @@ export default function CommentInput({ postId, user }: CommentInputProps) {
         slotProps={{ htmlInput: { "aria-label": "Write a comment" } }}
       />
       <IconButton
+        edge="end"
         type="submit"
         color="primary"
         aria-label="Send comment"

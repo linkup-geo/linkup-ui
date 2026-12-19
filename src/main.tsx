@@ -1,3 +1,4 @@
+import "@fontsource-variable/inter";
 import "./styles.css";
 
 import CssBaseline from "@mui/material/CssBaseline";

@@ -21,10 +21,8 @@ export default function AuthCard({
       }}
     >
       <Card sx={{ maxWidth: 420, width: "100%" }}>
-        <CardContent
-          sx={{ display: "flex", flexDirection: "column", gap: 2, p: 3 }}
-        >
-          <Typography variant="h4" component="h1" align="center">
+        <CardContent sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
+          <Typography variant="h1" align="center" sx={{ mb: 1 }}>
             {title}
           </Typography>
           {children}

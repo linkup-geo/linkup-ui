@@ -41,15 +41,16 @@ function CreatePostPage() {
       component="form"
       onSubmit={submit}
       noValidate
-      sx={{ mx: "auto", width: "100%", maxWidth: 600, py: { xs: 0, sm: 6 } }}
+      sx={{ mx: "auto", width: "100%", maxWidth: 640, py: { xs: 0, sm: 3 } }}
     >
-      <Card>
-        <CardContent sx={{ p: 3 }}>
-          <Typography
-            variant="h5"
-            component="h1"
-            sx={{ mb: 3, fontWeight: 600 }}
-          >
+      <Card
+        sx={{
+          borderRadius: { xs: 0, sm: 2 },
+          borderInlineWidth: { xs: 0, sm: "1px" },
+        }}
+      >
+        <CardContent>
+          <Typography variant="h2" component="h1" sx={{ mb: 2 }}>
             New post
           </Typography>
 
@@ -70,11 +71,11 @@ function CreatePostPage() {
           />
           <SelectLocationButton
             location={location}
-            setLocation={setLocation}
+            onRemove={() => setLocation(null)}
             setModalOpen={setModalOpen}
           />
 
-          <Divider sx={{ mb: 3 }} />
+          <Divider sx={{ my: 2 }} />
 
           <CreatePostActions
             selectedImages={selectedImages}

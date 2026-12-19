@@ -29,10 +29,10 @@ export default function StatusPage({
         py: 8,
       }}
     >
-      <Box sx={{ color: "text.disabled", "& svg": { fontSize: 56 } }}>
+      <Box sx={{ color: "text.disabled", "& svg": { fontSize: 48 } }}>
         {icon}
       </Box>
-      <Typography variant="h6" component="h1">
+      <Typography variant="h2" component="p">
         {title}
       </Typography>
       {description && (

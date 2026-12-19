@@ -68,8 +68,9 @@ function ForgotPasswordPage() {
           type="submit"
           fullWidth
           variant="contained"
+          size="large"
           loading={isPending}
-          sx={{ mt: 2, py: 1.2 }}
+          sx={{ mt: 2 }}
         >
           Send reset link
         </Button>

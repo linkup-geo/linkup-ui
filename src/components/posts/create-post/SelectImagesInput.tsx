@@ -23,9 +23,8 @@ export default function SelectImagesInput({
       component="label"
       startIcon={<PhotoCamera />}
       disabled={isMaxReached}
-      sx={{ textTransform: "none" }}
     >
-      {isMaxReached ? "Max images reached" : "Add Photos"}
+      {isMaxReached ? "Photo limit reached" : "Add photos"}
       <input
         type="file"
         style={{

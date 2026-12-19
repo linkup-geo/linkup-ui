@@ -10,7 +10,9 @@ export default function GoogleAuthButton() {
       fullWidth
       variant="outlined"
       startIcon={<GoogleIcon />}
-      sx={{ borderRadius: 2 }}
+      size="large"
+      color="inherit"
+      sx={{ borderColor: "divider" }}
     >
       Continue with Google
     </Button>

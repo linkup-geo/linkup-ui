@@ -1,10 +1,9 @@
-import { Box, Button, Card, CardContent, Divider } from "@mui/material";
+import { Button } from "@mui/material";
 
 import type { CurrentUser } from "@/types/user";
 
 import EmailVerificationCall from "./EmailVerificationCall";
-import FollowersInfo from "./FollowersInfo";
-import ProfileHeader from "./ProfileHeader";
+import ProfileCard from "./ProfileCard";
 
 type CurrentUserProfileCardProps = {
   user: CurrentUser;
@@ -18,37 +17,17 @@ export default function CurrentUserProfileCard({
   isLoggingOut,
 }: CurrentUserProfileCardProps) {
   return (
-    <Box sx={{ width: "100%" }}>
+    <>
       {!user.isVerified && <EmailVerificationCall />}
-      <Card>
-        <CardContent>
-          <Box
-            sx={{
-              display: "flex",
-              alignItems: { xs: "center", sm: "start" },
-              justifyContent: "space-between",
-              flexDirection: { xs: "column", sm: "row" },
-              gap: 3,
-            }}
-          >
-            <ProfileHeader user={user} />
-            <Button
-              variant="outlined"
-              size="small"
-              loading={isLoggingOut}
-              onClick={onLogout}
-              sx={{ width: { xs: "100%", sm: "auto" } }}
-            >
-              Log out
-            </Button>
-          </Box>
-          <Divider sx={{ my: 2 }} />
-          <FollowersInfo
-            followersCount={user.followersCount}
-            followingCount={user.followingCount}
-          />
-        </CardContent>
-      </Card>
-    </Box>
+      <ProfileCard
+        user={user}
+        email={user.email}
+        action={
+          <Button variant="outlined" loading={isLoggingOut} onClick={onLogout}>
+            Log out
+          </Button>
+        }
+      />
+    </>
   );
 }
