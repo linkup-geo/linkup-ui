@@ -2,6 +2,10 @@ import { isAxiosError } from "axios";
 
 import type { ProblemDetails } from "@/types/api";
 
+/** Whether the API says that the requested thing doesn't exist. */
+export const isMissing = (error: unknown) =>
+  isAxiosError(error) && error.response?.status === 404;
+
 /**
  * A message to show for a failed request. Validation errors list each field's
  * messages; other API errors use their ProblemDetails title.

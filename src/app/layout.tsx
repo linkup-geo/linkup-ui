@@ -15,6 +15,7 @@ import Providers from "./providers";
 export const metadata: Metadata = {
   title: { default: "LinkUp", template: "%s · LinkUp" },
   description: "LinkUp: share places and see what people post around you.",
+  openGraph: { siteName: "LinkUp", type: "website" },
   manifest: "/manifest.json",
   icons: {
     icon: [

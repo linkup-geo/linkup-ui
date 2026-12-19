@@ -20,9 +20,17 @@ export default function PostPhotos({
   // The API doesn't send photo sizes: hold a typical shape until one loads.
   const [isLoaded, setIsLoaded] = useState(false);
 
+  // A photo may have loaded before the page's scripts did. The check is on the
+  // row because PhotoView replaces the photo's own ref.
+  const checkLoaded = (row: HTMLElement | null) => {
+    const image = row?.querySelector("img");
+    if (image?.complete && image.naturalWidth) setIsLoaded(true);
+  };
+
   return (
     <PhotoProvider>
       <Box
+        ref={checkLoaded}
         sx={{
           display: "flex",
           gap: 0.5,

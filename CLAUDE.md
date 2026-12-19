@@ -56,6 +56,13 @@ src/utils       pure helpers (error messages, FormData builders, toasts, image U
   `common/RouterLinks.tsx`; addresses with parameters come from `src/utils/links.ts`.
 - A `page.tsx` or `loading.tsx` that renders MUI components itself needs `"use client"`: our styles hold
   functions, which can't be passed from server to client components.
+- Public pages arrive filled in: on a first load `page.tsx` or `layout.tsx` fetches with `src/server/api.ts` and
+  passes the data to the query cache through `ServerData`. Inside the app (`isFirstLoad()` is false) the
+  browser loads the data itself. The keys must match the ones the client hooks use.
+- `posts/[postId]` and `users/[userId]` load in `layout.tsx`, because `loading.tsx` would turn a 404 into a 200.
+  Their `loading.tsx` renders the real page component, so it opens at once from the cache.
+- The server's HTML must match the first browser render: no `window`, time zone or `Date.now()` in render
+  without `useStarted` (see `TimeAgo`).
 - Leaflet breaks on the server: load maps with `dynamic(..., { ssr: false })` or `lazy` after a click.
 - Every image, icon or font added to the app gets a row in `ASSETS.md` with its source and license.
   Only use assets with a clear permissive license.
