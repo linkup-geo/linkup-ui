@@ -31,16 +31,12 @@ const createQueryClient = () =>
   });
 
 type ProvidersProps = {
-  hasSession: boolean;
+  session: string | undefined;
   user: CurrentUser | null;
   children: ReactNode;
 };
 
-export default function Providers({
-  hasSession,
-  user,
-  children,
-}: ProvidersProps) {
+export default function Providers({ session, user, children }: ProvidersProps) {
   // Created per render tree: on the server, people must never share a cache.
   const [queryClient] = useState(() => {
     const client = createQueryClient();
@@ -55,7 +51,7 @@ export default function Providers({
     <QueryClientProvider client={queryClient}>
       <ThemeProvider theme={theme}>
         <CssBaseline />
-        <AuthProvider hasSession={hasSession}>{children}</AuthProvider>
+        <AuthProvider session={session}>{children}</AuthProvider>
         <Toaster position="bottom-center" />
       </ThemeProvider>
     </QueryClientProvider>

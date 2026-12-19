@@ -80,8 +80,8 @@ src/utils       pure helpers (error messages, FormData builders, toasts, image U
 - The browser calls only our own server: `app/api/[...path]` passes allowed paths on to the API
   (`src/server/apiProxy.ts`). Keep business logic out of it. Pages call the API directly (`src/server/api.ts`).
 - Tokens live in http-only cookies, so scripts never see one. The proxy turns the access cookie into a
-  bearer token, and tokens in the API's answers into cookies. `linkup_session=1` holds no secret: it only
-  says that this browser was logged in.
+  bearer token, and tokens in the API's answers into cookies. `linkup_session` holds no secret: it
+  says that this browser was logged in, and changes with every refresh so tabs notice each other's.
 - Writes need an `Origin` header of this site.
 - **Rendering a page never refreshes a token**: each refresh replaces it, and a page closed early would lose
   the new one. With an expired token the server renders for a visitor and the browser refreshes.

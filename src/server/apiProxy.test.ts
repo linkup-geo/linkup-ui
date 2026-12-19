@@ -105,7 +105,7 @@ describe("proxyToApi", () => {
     expect(await response.text()).toBe("");
     const [refresh, session, access] = response.headers.getSetCookie();
     expect(refresh).toMatch(/^linkup_refresh=r1;.*SameSite=Lax.*httponly/);
-    expect(session).toMatch(/^linkup_session=1; Expires=Sat, 26 Dec 2026/);
+    expect(session).toMatch(/^linkup_session=\d+; Expires=Sat, 26 Dec 2026/);
     expect(access).toMatch(/^linkup_access=h\..*Max-Age=88\d; HttpOnly/);
   });
 

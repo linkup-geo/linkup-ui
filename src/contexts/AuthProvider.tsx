@@ -29,15 +29,15 @@ export type AuthContextType = {
 const AuthContext = createContext<AuthContextType | null>(null);
 
 type AuthProviderProps = {
-  /** From the request's cookies, so the server and the browser agree. */
-  hasSession: boolean;
+  /** The session cookie the server saw, so it and the browser agree. */
+  session: string | undefined;
   children: ReactNode;
 };
 
-export function AuthProvider({ hasSession, children }: AuthProviderProps) {
+export function AuthProvider({ session, children }: AuthProviderProps) {
   const queryClient = useQueryClient();
   const router = useRouter();
-  const [isLoggedIn, setIsLoggedIn] = useState(hasSession);
+  const [isLoggedIn, setIsLoggedIn] = useState(!!session);
 
   const { data: user, isLoading: isUserLoading } = useQuery({
     queryKey: queryKeys.me,
@@ -57,14 +57,14 @@ export function AuthProvider({ hasSession, children }: AuthProviderProps) {
   // The access token had expired, so the server rendered the page for a
   // visitor. Refresh the session and load everything again as the user.
   useEffect(() => {
-    if (!hasSession || queryClient.getQueryData(queryKeys.me)) return;
-    refreshSession(performance.timeOrigin).then(
+    if (!session || queryClient.getQueryData(queryKeys.me)) return;
+    refreshSession(session).then(
       (isStillLoggedIn) => {
         if (isStillLoggedIn) queryClient.invalidateQueries();
       },
       () => {}, // Offline: the queries retry once the network is back.
     );
-  }, [hasSession, queryClient]);
+  }, [session, queryClient]);
 
   const logIn = useCallback(() => {
     setIsLoggedIn(true);

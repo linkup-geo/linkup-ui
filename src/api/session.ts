@@ -1,4 +1,3 @@
-const REFRESHED_AT = "linkup:refreshed-at";
 const LOCK = "linkup-refresh";
 
 const endListeners = new Set<() => void>();
@@ -11,6 +10,13 @@ export function onSessionEnd(listener: () => void) {
   };
 }
 
+/**
+ * The value of the readable session cookie, which the server changes with every
+ * refresh. Undefined for visitors.
+ */
+export const readSession = () =>
+  /(?:^|; )linkup_session=([^;]+)/.exec(document.cookie)?.[1];
+
 async function requestRefresh(): Promise<boolean> {
   const send = () => fetch("/api/auth/refresh-token", { method: "POST" });
   // The connection may have dropped after the token was replaced. The API
@@ -22,27 +28,13 @@ async function requestRefresh(): Promise<boolean> {
   throw new Error(`Refreshing the session failed: ${response.status}`);
 }
 
-function readLastRefresh() {
-  try {
-    return Number(localStorage.getItem(REFRESHED_AT));
-  } catch {
-    return 0; // Storage can be blocked; tabs then refresh one after another.
-  }
-}
+async function refreshOnce(usedSession: string | undefined) {
+  const session = readSession();
+  // A tab has refreshed after the request was sent.
+  if (session && session !== usedSession) return true;
 
-function rememberRefresh() {
-  try {
-    localStorage.setItem(REFRESHED_AT, String(Date.now()));
-  } catch {
-    // See above.
-  }
-}
-
-async function refreshOnce(since: number) {
-  if (readLastRefresh() >= since) return true;
-  const isLoggedIn = await requestRefresh();
-  if (isLoggedIn) rememberRefresh();
-  else endListeners.forEach((listener) => listener());
+  const isLoggedIn = !!session && (await requestRefresh());
+  if (!isLoggedIn) endListeners.forEach((listener) => listener());
   return isLoggedIn;
 }
 
@@ -53,17 +45,19 @@ let refreshing: Promise<boolean> | null = null;
  * the session is over; rejects when the server can't tell.
  *
  * Each refresh replaces the token, so there is one at a time across all tabs.
- * `since` is when the refused request was sent: if a tab has refreshed after
- * that, there is nothing left to do.
+ * `usedSession` is what `readSession` returned when the refused request was
+ * sent: if it has changed since, there is nothing left to do.
  */
-export function refreshSession(since: number): Promise<boolean> {
+export function refreshSession(
+  usedSession: string | undefined,
+): Promise<boolean> {
+  const refresh = () => refreshOnce(usedSession);
   // Without https (a phone on the local network) browsers have no locks.
-  refreshing ??= (
-    navigator.locks
-      ? navigator.locks.request(LOCK, () => refreshOnce(since))
-      : refreshOnce(since)
-  ).finally(() => {
-    refreshing = null;
-  }) as Promise<boolean>;
-  return refreshing;
+  const started: Promise<boolean> =
+    refreshing ??
+    (navigator.locks ? navigator.locks.request(LOCK, refresh) : refresh());
+  refreshing = started;
+  return started.finally(() => {
+    if (refreshing === started) refreshing = null;
+  });
 }

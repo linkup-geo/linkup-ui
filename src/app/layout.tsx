@@ -35,8 +35,8 @@ export default async function RootLayout({
 }: {
   children: ReactNode;
 }) {
-  const hasSession = (await cookies()).has(SESSION_COOKIE);
-  const user = hasSession ? await loadCurrentUser() : null;
+  const session = (await cookies()).get(SESSION_COOKIE)?.value;
+  const user = session ? await loadCurrentUser() : null;
 
   return (
     <html lang="en">
@@ -45,7 +45,7 @@ export default async function RootLayout({
       </head>
       <body>
         <AppRouterCacheProvider>
-          <Providers hasSession={hasSession} user={user}>
+          <Providers session={session} user={user}>
             <AppShell>{children}</AppShell>
           </Providers>
         </AppRouterCacheProvider>

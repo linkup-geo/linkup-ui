@@ -4,7 +4,10 @@ import "server-only";
 export const ACCESS_COOKIE = "linkup_access";
 /** The API's own cookie, limited to /api/auth. */
 export const REFRESH_COOKIE = "linkup_refresh";
-/** Holds no secret: it only says that this browser was logged in. */
+/**
+ * Holds no secret: it only says that this browser was logged in. Its value
+ * changes with every refresh, so tabs notice each other's.
+ */
 export const SESSION_COOKIE = "linkup_session";
 
 // Browsers refuse Secure cookies on plain http, which local development uses.
@@ -40,6 +43,9 @@ export function adoptApiCookie(cookie: string): string[] {
   const isSet = !cookie.startsWith(`${REFRESH_COOKIE}=;`);
   const expires = /expires=([^;]+)/i.exec(cookie)?.[1];
   return isSet && expires
-    ? [own, `${SESSION_COOKIE}=1; Expires=${expires}; ${ATTRIBUTES}`]
+    ? [
+        own,
+        `${SESSION_COOKIE}=${Date.now()}; Expires=${expires}; ${ATTRIBUTES}`,
+      ]
     : [own];
 }
