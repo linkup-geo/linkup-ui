@@ -1,5 +1,8 @@
 import "server-only";
 
+/** Tells the layout the nonce for our own inline script. */
+export const NONCE_HEADER = "x-nonce";
+
 const isDev = process.env.NODE_ENV === "development";
 
 /**

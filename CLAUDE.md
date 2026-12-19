@@ -61,6 +61,8 @@ src/utils       pure helpers (error messages, post payloads, toasts, image URLs)
   browser loads the data itself. The keys must match the ones the client hooks use.
 - `posts/[postId]` and `users/[userId]` load in `layout.tsx`, because `loading.tsx` would turn a 404 into a 200.
   Their `loading.tsx` renders the real page component, so it opens at once from the cache.
+- A reload starts from the top; going back keeps the place. A small inline script in `app/layout.tsx` does this,
+  because browsers restore the position before React runs.
 - The server's HTML must match the first browser render: no `window`, time zone or `Date.now()` in render
   without `useStarted` (see `TimeAgo`).
 - Leaflet breaks on the server: load maps with `dynamic(..., { ssr: false })` or `lazy` after a click.

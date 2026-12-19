@@ -1,6 +1,9 @@
 import { type NextRequest, NextResponse } from "next/server";
 
-import { contentSecurityPolicy } from "@/server/contentSecurityPolicy";
+import {
+  contentSecurityPolicy,
+  NONCE_HEADER,
+} from "@/server/contentSecurityPolicy";
 import { SESSION_COOKIE } from "@/server/sessionCookies";
 import { loginHref } from "@/utils/links";
 
@@ -18,9 +21,11 @@ export function proxy({ cookies, headers, nextUrl }: NextRequest) {
   }
 
   // Next.js reads the nonce from the request and puts it on its scripts.
-  const policy = contentSecurityPolicy(btoa(crypto.randomUUID()));
+  const nonce = btoa(crypto.randomUUID());
+  const policy = contentSecurityPolicy(nonce);
   const requestHeaders = new Headers(headers);
   requestHeaders.set(CSP, policy);
+  requestHeaders.set(NONCE_HEADER, nonce);
   const response = NextResponse.next({ request: { headers: requestHeaders } });
   response.headers.set(CSP, policy);
   return response;
