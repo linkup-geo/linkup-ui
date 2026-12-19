@@ -9,7 +9,10 @@ import { sizedImageUrl } from "@/utils/images";
 
 const MAX_HEIGHT = { xs: 400, sm: 480 };
 
-/** Photos open full size in a viewer; the feed loads small copies. */
+/** Large enough to zoom in, and far smaller than the original. */
+const viewerUrl = (photo: PostPhoto) => sizedImageUrl(photo.url, 2000);
+
+/** Photos open large in a viewer; the feed loads small copies. */
 export default function PostPhotos({
   photos,
   isPriority = false,
@@ -51,7 +54,7 @@ export default function PostPhotos({
         }}
       >
         {photos.map((photo, index) => (
-          <PhotoView key={photo.id} src={photo.url}>
+          <PhotoView key={photo.id} src={viewerUrl(photo)}>
             <Box
               component="img"
               src={sizedImageUrl(photo.url, single ? 800 : 400)}
