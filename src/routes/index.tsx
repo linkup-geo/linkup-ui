@@ -8,10 +8,16 @@ import AddNewPostButton from "@/components/posts/post-list/AddNewPostButton";
 import FilteringTabs from "@/components/posts/post-list/FilteringTabs";
 import PostFeed from "@/components/posts/post-list/PostFeed";
 import { useAuth } from "@/contexts/AuthProvider";
+import { postListQuery } from "@/hooks/usePostList";
 import { feedSearchSchema } from "@/schemas/searchSchemas";
 
 export const Route = createFileRoute("/")({
   validateSearch: feedSearchSchema,
+  loaderDeps: ({ search }) => ({ sort: search.sort }),
+  // Ask for the posts while the page's code is still loading, without waiting.
+  loader: ({ context, deps }) => {
+    void context.queryClient.prefetchInfiniteQuery(postListQuery(deps));
+  },
   component: FeedPage,
 });
 
