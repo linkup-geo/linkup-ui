@@ -1,12 +1,9 @@
 export const BAR_HEIGHT = 68;
 
-/** What stays of a hidden bar: a thin strip between the header and the sheet. */
-const HIDDEN_BAR_HEIGHT = 12;
-
 /** Where bars stick: not on phones, and not where height is scarce. */
 export const STICKY = "@media (min-width: 600px) and (min-height: 500px)";
 
-/** How far the bar is tucked under the header; the sheet's corners follow it. */
+/** How far the bar is tucked under the header; the sheet's line follows it. */
 const SHIFT_VARIABLE = "--sticky-bar-shift";
 
 /**
@@ -24,7 +21,7 @@ export const stickTo = (top: number) => ({
 export function setBarHidden(isHidden: boolean) {
   const { style } = document.documentElement;
   if (isHidden) {
-    style.setProperty(SHIFT_VARIABLE, `${BAR_HEIGHT - HIDDEN_BAR_HEIGHT}px`);
+    style.setProperty(SHIFT_VARIABLE, `${BAR_HEIGHT}px`);
   } else {
     style.removeProperty(SHIFT_VARIABLE);
   }
