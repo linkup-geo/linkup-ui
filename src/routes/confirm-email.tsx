@@ -2,16 +2,18 @@ import { Alert, Typography } from "@mui/material";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect } from "react";
+import { z } from "zod";
 
 import { confirmEmail } from "@/api/auth";
 import { queryKeys } from "@/api/queryKeys";
 import AuthCard from "@/components/auth/AuthCard";
 import { useAuth } from "@/contexts/AuthProvider";
-import { emailLinkSearchSchema } from "@/schemas/searchSchemas";
 import { extractApiErrorMessage } from "@/utils/extractErrorMessage";
 
 export const Route = createFileRoute("/confirm-email")({
-  validateSearch: emailLinkSearchSchema,
+  validateSearch: z.object({
+    verificationToken: z.string().optional().catch(undefined),
+  }),
   head: () => ({ meta: [{ title: "Confirm email · LinkUp" }] }),
   component: ConfirmEmailPage,
 });

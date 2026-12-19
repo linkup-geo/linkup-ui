@@ -78,15 +78,7 @@ src/utils       pure helpers (error messages, FormData builders, toasts, image U
 - The axios response interceptor refreshes once on a 401 and retries the request.
 - Route guards are `beforeLoad` in `_protected.tsx` / `_guest-only.tsx` and `throw redirect`. Login
   takes a `redirect` search param. The router is invalidated when the token is cleared.
-- `restoreSession` (`src/api/session.ts`) runs once per page load. A `localStorage` flag (no token)
-  says whether to wait for it: visitors see public pages at once, protected routes always wait.
-- A refresh that can't reach the server rejects; only a refusal (400, 401, 403) means "logged out".
 - Logging out clears the whole query cache so the next user sees none of the previous user's data.
-
-## PWA
-
-`vite-plugin-pwa` precaches the app shell only. Don't cache API responses (personal data) or map
-tiles (OpenStreetMap's tile policy forbids offline use). Updates wait for the user to press Reload.
 
 ## Commits
 

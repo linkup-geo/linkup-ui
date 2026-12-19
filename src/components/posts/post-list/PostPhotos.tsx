@@ -1,24 +1,14 @@
 import "react-photo-view/dist/react-photo-view.css";
 
 import { Box } from "@mui/material";
-import { useState } from "react";
 import { PhotoProvider, PhotoView } from "react-photo-view";
 
 import type { PostPhoto } from "@/types/post";
 import { sizedImageUrl } from "@/utils/images";
 
 /** Photos open full size in a viewer; the feed loads small copies. */
-export default function PostPhotos({
-  photos,
-  isPriority = false,
-}: {
-  photos: PostPhoto[];
-  /** Load the first photo right away: it is likely the first thing seen. */
-  isPriority?: boolean;
-}) {
+export default function PostPhotos({ photos }: { photos: PostPhoto[] }) {
   const single = photos.length === 1;
-  // The API doesn't send photo sizes: hold a typical shape until one loads.
-  const [isLoaded, setIsLoaded] = useState(false);
 
   return (
     <PhotoProvider>
@@ -41,19 +31,9 @@ export default function PostPhotos({
             <Box
               component="img"
               src={sizedImageUrl(photo.url, single ? 800 : 400)}
-              srcSet={(single ? [400, 800, 1200] : [250, 500])
-                .map((w) => `${sizedImageUrl(photo.url, w)} ${w}w`)
-                .join(", ")}
-              sizes={
-                single
-                  ? "(min-width: 640px) 542px, calc(100vw - 80px)"
-                  : "250px"
-              }
               alt={`Photo ${index + 1} of ${photos.length}`}
-              loading={isPriority && index === 0 ? "eager" : "lazy"}
-              fetchPriority={isPriority && index === 0 ? "high" : "auto"}
+              loading="lazy"
               decoding="async"
-              onLoad={() => setIsLoaded(true)}
               sx={{
                 flexShrink: 0,
                 display: "block",
@@ -62,7 +42,6 @@ export default function PostPhotos({
                 bgcolor: "action.hover",
                 ...(single
                   ? {
-                      ...(!isLoaded && { width: "100%", aspectRatio: "4 / 3" }),
                       maxWidth: "100%",
                       maxHeight: { xs: 400, sm: 480 },
                       objectFit: "contain",

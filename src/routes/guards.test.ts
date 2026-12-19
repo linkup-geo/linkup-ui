@@ -10,7 +10,7 @@ async function landOn(path: string, isLoggedIn: boolean) {
     history: createMemoryHistory({ initialEntries: [path] }),
     context: {
       queryClient: new QueryClient(),
-      auth: { isLoggedIn: () => isLoggedIn, sessionChecked: async () => {} },
+      auth: { isLoggedIn: () => isLoggedIn },
     },
   });
   await router.load();

@@ -24,10 +24,7 @@ apiClient.interceptors.response.use(undefined, async (error) => {
   }
 
   config._retried = true;
-  // If the refresh itself fails (offline), keep the session as it is.
-  const token = await refreshAccessToken().catch(() => {
-    throw error;
-  });
+  const token = await refreshAccessToken();
   setAccessToken(token);
   if (!token) throw error;
 
