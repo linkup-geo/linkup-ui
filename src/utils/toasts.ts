@@ -19,3 +19,7 @@ export function showSuccess(message: string) {
 export function showApiError(error: unknown, fallback: string) {
   toast.error(extractApiErrorMessage(error, fallback), { style });
 }
+
+export function showError(message: string) {
+  toast.error(message, { style });
+}

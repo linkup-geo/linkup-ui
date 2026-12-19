@@ -1,5 +1,6 @@
 import { isAxiosError } from "axios";
 
+import { PhotoUploadError } from "@/api/photos";
 import type { ProblemDetails } from "@/types/api";
 
 /** Whether the API says that the requested thing doesn't exist. */
@@ -14,6 +15,7 @@ export function extractApiErrorMessage(
   error: unknown,
   fallback = "Something went wrong",
 ): string {
+  if (error instanceof PhotoUploadError) return error.message;
   if (!isAxiosError(error)) return fallback;
 
   const body: unknown = error.response?.data;

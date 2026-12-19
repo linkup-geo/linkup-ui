@@ -7,6 +7,8 @@ import { PhotoProvider, PhotoView } from "react-photo-view";
 import type { PostPhoto } from "@/types/post";
 import { sizedImageUrl } from "@/utils/images";
 
+const MAX_HEIGHT = { xs: 400, sm: 480 };
+
 /** Photos open full size in a viewer; the feed loads small copies. */
 export default function PostPhotos({
   photos,
@@ -17,7 +19,11 @@ export default function PostPhotos({
   isPriority?: boolean;
 }) {
   const single = photos.length === 1;
-  // The API doesn't send photo sizes: hold a typical shape until one loads.
+  const knownRatio =
+    single && photos[0].width && photos[0].height
+      ? photos[0].width / photos[0].height
+      : null;
+  // Old photos have no size: hold a typical shape until one loads.
   const [isLoaded, setIsLoaded] = useState(false);
 
   // A photo may have loaded before the page's scripts did. The check is on the
@@ -70,9 +76,17 @@ export default function PostPhotos({
                 bgcolor: "action.hover",
                 ...(single
                   ? {
-                      ...(!isLoaded && { width: "100%", aspectRatio: "4 / 3" }),
+                      ...(knownRatio
+                        ? {
+                            width: {
+                              xs: `min(100%, ${MAX_HEIGHT.xs * knownRatio}px)`,
+                              sm: `min(100%, ${MAX_HEIGHT.sm * knownRatio}px)`,
+                            },
+                            aspectRatio: knownRatio,
+                          }
+                        : !isLoaded && { width: "100%", aspectRatio: "4 / 3" }),
                       maxWidth: "100%",
-                      maxHeight: { xs: 400, sm: 480 },
+                      maxHeight: MAX_HEIGHT,
                       objectFit: "contain",
                     }
                   : {

@@ -31,7 +31,7 @@ src/hooks       data hooks (TanStack Query): queries, mutations, optimistic upda
 src/contexts    AuthProvider (current user, logIn / logOut)
 src/types       types that mirror the API's DTOs
 src/schemas     zod schemas for forms and URL search params
-src/utils       pure helpers (error messages, FormData builders, toasts, image URLs)
+src/utils       pure helpers (error messages, post payloads, toasts, image URLs)
 ```
 
 ## Conventions
@@ -100,11 +100,23 @@ src/utils       pure helpers (error messages, FormData builders, toasts, image U
 - Logging out loads the page anew, so the next user sees none of the previous user's data.
 - Forms use `SubmitButton` and `method="post"`: a click before the scripts run must not put a password in the URL.
 
+## Photos
+
+Photos go from the browser straight to Cloudinary (`src/api/photos.ts`): the API signs a permit for each, and
+the post carries Cloudinary's signed receipts. Files never pass through our server. Photos upload when the
+post is sent, and a retry sends only the missing ones.
+
+## Security headers
+
+`src/proxy.ts` sends a Content-Security-Policy with a new nonce for every page
+(`src/server/contentSecurityPolicy.ts`). A new outside address for images or requests must be added there.
+Other headers are in `next.config.ts`.
+
 ## PWA
 
-The app can be installed (`public/manifest.json`) but has no offline mode. `public/sw.js` only removes the
-service worker of the old Vite app; keep it. Don't cache API responses (personal data) or map tiles
-(OpenStreetMap's tile policy forbids offline use).
+The app can be installed (`public/manifest.json`). `public/sw.js` only shows `public/offline.html` when a page
+is opened without a connection; change its cache name when that page changes. Don't cache API responses
+(personal data) or map tiles (OpenStreetMap's tile policy forbids offline use).
 
 ## Commits
 
