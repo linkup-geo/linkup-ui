@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import { getPublicPost } from "@/server/publicApi";
+import { loadPost } from "@/server/api";
 import { sizedImageUrl } from "@/utils/images";
 
 import PostPage from "./PostPage";
@@ -12,7 +12,7 @@ type Props = PageProps<"/posts/[postId]">;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { postId } = await params;
-  const post = await getPublicPost(postId);
+  const post = await loadPost(postId);
   if (!post) return { title: "Post" };
 
   const [photo] = post.photos;

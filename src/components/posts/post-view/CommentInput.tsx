@@ -35,6 +35,7 @@ export default function CommentInput({ postId, user }: CommentInputProps) {
   return (
     <Box
       component="form"
+      method="post"
       onSubmit={submit}
       sx={{ display: "flex", flex: 1, gap: 1.5, alignItems: "center" }}
     >

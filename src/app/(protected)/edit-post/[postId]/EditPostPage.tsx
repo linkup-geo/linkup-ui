@@ -71,7 +71,7 @@ function EditPostForm({ post }: { post: Post }) {
   );
 
   return (
-    <Box component="form" onSubmit={submit} noValidate>
+    <Box component="form" method="post" onSubmit={submit} noValidate>
       <Card
         sx={{
           borderRadius: { xs: 0, sm: 2 },

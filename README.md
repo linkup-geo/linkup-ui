@@ -37,11 +37,17 @@ npm install
 
 ### 3. Змінні оточення
 
-Скопіюйте `.env.example` у `.env` і вкажіть адресу API:
+Скопіюйте `.env.example` у `.env`:
 
 ```env
-NEXT_PUBLIC_API_URL=http://localhost:5000/api
+API_URL=http://localhost:5000
+API_PROXY_SECRET=
 ```
+
+- `API_URL` — адреса API. Її знає лише сервер застосунку: браузер звертається до API через нього.
+- `API_PROXY_SECRET` — спільний секрет із API (`UiServer:Secret`), щонайменше 32 символи. Без нього не працює вхід через Google, а обмеження спроб входу спільне для всіх користувачів. На production обов'язковий.
+
+Перед `npm start` на власному сервері має стояти reverse proxy з HTTPS, який сам додає адресу клієнта в `X-Forwarded-For`.
 
 ### 4. Розробка
 
@@ -49,7 +55,7 @@ NEXT_PUBLIC_API_URL=http://localhost:5000/api
 npm run dev
 ```
 
-Застосунок буде доступний за адресою `http://localhost:3000` (цю адресу API дозволяє в CORS за замовчуванням).
+Застосунок буде доступний за адресою `http://localhost:3000`.
 
 ## Скрипти
 
@@ -67,9 +73,9 @@ npm run dev
 
 ```
 src/
-  api/          клієнт axios, запити до API, ключі запитів (queryKeys.ts), токен доступу
+  api/          клієнт axios, запити до API, ключі запитів (queryKeys.ts), оновлення сесії
   app/          сторінки (App Router); (protected) — лише для авторизованих, (guest) — лише для гостей
-  server/       код, що виконується лише на сервері
+  server/       код, що виконується лише на сервері: проксі до API, cookie сесії
   components/   компоненти за функціями: posts, profile, people, maps, auth, common, ...
   hooks/        хуки даних (TanStack Query)
   contexts/     AuthProvider

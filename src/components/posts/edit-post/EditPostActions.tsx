@@ -2,6 +2,7 @@ import { Box, Button } from "@mui/material";
 import { useRouter } from "next/navigation";
 import type React from "react";
 
+import SubmitButton from "@/components/common/SubmitButton";
 import { MAX_IMAGES_COUNT } from "@/constants/posts";
 import { postHref } from "@/utils/links";
 
@@ -64,13 +65,9 @@ export default function EditPostActions({
         >
           Cancel
         </Button>
-        <Button
-          type="submit"
-          variant="contained"
-          disabled={isEditPending || isDeletePending}
-        >
+        <SubmitButton disabled={isEditPending || isDeletePending}>
           {isEditPending ? "Saving…" : "Save"}
-        </Button>
+        </SubmitButton>
       </Box>
     </Box>
   );

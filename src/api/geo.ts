@@ -17,7 +17,7 @@ export async function reverseGeocode({
     const { data } = await apiClient.get<string | null>("/geo/reverse", {
       params: { lat: latitude, lon: longitude },
     });
-    return data ?? "";
+    return data || "";
   } catch {
     return "";
   }

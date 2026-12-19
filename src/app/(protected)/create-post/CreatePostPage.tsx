@@ -35,6 +35,7 @@ export default function CreatePostPage() {
   return (
     <Box
       component="form"
+      method="post"
       onSubmit={submit}
       noValidate
       sx={{ mx: "auto", width: "100%", maxWidth: 640, py: { xs: 0, sm: 3 } }}
