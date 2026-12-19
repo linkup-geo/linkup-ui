@@ -1,10 +1,11 @@
-import { Box } from "@mui/material";
 import { queryOptions, useQuery } from "@tanstack/react-query";
 import { createFileRoute, Navigate } from "@tanstack/react-router";
 
 import { queryKeys } from "@/api/queryKeys";
 import { getUser } from "@/api/users";
+import BackBar from "@/components/common/BackBar";
 import NotFoundPage from "@/components/common/NotFoundPage";
+import PageColumn from "@/components/common/PageColumn";
 import ProfileSkeleton from "@/components/profile/ProfileSkeleton";
 import UserContent from "@/components/profile/UserContent";
 import UserProfileCard from "@/components/user/UserProfileCard";
@@ -46,25 +47,12 @@ function UserPage() {
   }
 
   return (
-    <Box
-      sx={{
-        width: "100%",
-        maxWidth: 650,
-        mx: "auto",
-        px: { xs: 0, sm: 2 },
-        py: 4,
-      }}
-    >
-      {user ? (
-        <>
-          <UserProfileCard user={user} />
-          <Box sx={{ mt: 3 }}>
-            <UserContent userId={user.id} />
-          </Box>
-        </>
-      ) : (
-        <ProfileSkeleton />
-      )}
-    </Box>
+    <>
+      <PageColumn isSection>
+        <BackBar title="Profile" />
+        {user ? <UserProfileCard user={user} /> : <ProfileSkeleton />}
+      </PageColumn>
+      {user && <UserContent key={user.id} userId={user.id} />}
+    </>
   );
 }

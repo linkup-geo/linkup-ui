@@ -55,7 +55,7 @@ export default function RegisterForm({
         render={({ field }) => (
           <TextField
             {...field}
-            label="Display Name"
+            label="Display name"
             fullWidth
             margin="normal"
             error={!!errors.displayName}
@@ -76,7 +76,7 @@ export default function RegisterForm({
       <PasswordField
         name="confirmPassword"
         control={control}
-        label="Confirm Password"
+        label="Confirm password"
         error={errors.confirmPassword}
         showPassword={showPassword}
         setShowPassword={setShowPassword}
@@ -86,8 +86,9 @@ export default function RegisterForm({
         type="submit"
         fullWidth
         variant="contained"
+        size="large"
         loading={isPending}
-        sx={{ mt: 2, py: 1.2, borderRadius: 2 }}
+        sx={{ mt: 2 }}
       >
         Create account
       </Button>

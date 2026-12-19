@@ -1,6 +1,9 @@
-import { Box, CircularProgress, Tab, Tabs } from "@mui/material";
+import { Box, Tab, Tabs } from "@mui/material";
 import { lazy, Suspense, useState } from "react";
 
+import PageColumn from "@/components/common/PageColumn";
+import RouteLoader from "@/components/common/RouteLoader";
+import StickyBar from "@/components/common/StickyBar";
 import PostFeed from "@/components/posts/post-list/PostFeed";
 
 // Leaflet is large; load it only when the map tab is opened.
@@ -10,37 +13,50 @@ const UserPostLocations = lazy(
 
 type UserTab = "posts" | "map";
 
-/** A user's posts and the map of where they posted. */
+/** A user's posts and the full-width map of where they posted. */
 export default function UserContent({ userId }: { userId: string }) {
   const [tab, setTab] = useState<UserTab>("posts");
 
-  return (
-    <Box sx={{ width: "100%" }}>
+  const tabs = (
+    <StickyBar>
       <Tabs
         value={tab}
         onChange={(_, value: UserTab) => setTab(value)}
-        sx={{ borderBottom: 1, borderColor: "divider", mb: 2 }}
+        aria-label="Profile content"
       >
         <Tab label="Posts" value="posts" />
         <Tab label="Map" value="map" />
       </Tabs>
+    </StickyBar>
+  );
 
-      {tab === "posts" ? (
-        <PostFeed
-          filters={{ sort: "recent", authorId: userId }}
-          emptyTitle="No posts yet"
-        />
-      ) : (
-        <Box sx={{ height: "min(70vh, 640px)" }}>
-          <Suspense
-            fallback={
-              <CircularProgress sx={{ display: "block", mx: "auto" }} />
-            }
-          >
+  if (tab === "map") {
+    return (
+      <>
+        {tabs}
+        <Box
+          sx={{
+            display: "flex",
+            flexDirection: "column",
+            height: "calc(100dvh - 132px)",
+            minHeight: 280,
+          }}
+        >
+          <Suspense fallback={<RouteLoader label="Loading the map" />}>
             <UserPostLocations userId={userId} />
           </Suspense>
         </Box>
-      )}
-    </Box>
+      </>
+    );
+  }
+
+  return (
+    <PageColumn>
+      {tabs}
+      <PostFeed
+        filters={{ sort: "recent", authorId: userId }}
+        emptyTitle="No posts yet"
+      />
+    </PageColumn>
   );
 }

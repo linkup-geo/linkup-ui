@@ -1,4 +1,4 @@
-import { createTheme } from "@mui/material/styles";
+import { alpha, createTheme } from "@mui/material/styles";
 
 declare module "@mui/material/styles" {
   interface Palette {
@@ -9,11 +9,24 @@ declare module "@mui/material/styles" {
   }
 }
 
+const GREEN = "#2e7d32";
+const INK = "#1a3c34";
+const FIELD_BORDER = "#7d948c";
+
+/**
+ * The only corner radii in the app. Surfaces hold content (feeds, cards,
+ * dialogs); controls sit inside them (buttons, fields, photos, menus).
+ */
+export const RADIUS = { surface: "24px", control: "12px", pill: "999px" };
+
+/** The header's height, for what sticks below it. */
+export const HEADER_HEIGHT = { xs: 56, sm: 64 };
+
 const theme = createTheme({
   palette: {
     mode: "light",
     primary: {
-      main: "#2e7d32",
+      main: GREEN,
       light: "#4caf50",
       dark: "#1b5e20",
       contrastText: "#ffffff",
@@ -34,147 +47,127 @@ const theme = createTheme({
       paper: "#ffffff",
     },
     text: {
-      primary: "#1a3c34",
+      primary: INK,
       secondary: "#4a635d",
     },
-    error: {
-      main: "#d32f2f",
+    divider: alpha(INK, 0.12),
+    // One interaction colour for rows, menus and buttons.
+    action: {
+      hover: alpha(GREEN, 0.06),
+      hoverOpacity: 0.06,
+      selected: alpha(GREEN, 0.12),
+      selectedOpacity: 0.12,
     },
-    warning: {
-      main: "#ff9800",
-    },
-    info: {
-      main: "#0288d1",
-    },
-    success: {
-      main: "#2e7d32",
-    },
+    error: { main: "#d32f2f" },
+    warning: { main: "#ff9800" },
+    info: { main: "#0288d1" },
+    success: { main: GREEN },
   },
+  shape: { borderRadius: 12 },
   typography: {
-    fontFamily: ["Inter", "Roboto", "Arial", "sans-serif"].join(","),
-    h1: {
-      fontSize: "2.25rem",
-      fontWeight: 700,
-      lineHeight: 1.2,
-      color: "#1a3c34",
-    },
-    h2: {
-      fontSize: "1.75rem",
-      fontWeight: 600,
-      lineHeight: 1.3,
-      color: "#1a3c34",
-    },
-    h3: {
-      fontSize: "1.25rem",
-      fontWeight: 600,
-    },
-    body1: {
-      fontSize: "1rem",
-      fontWeight: 400,
-      lineHeight: 1.5,
-    },
-    body2: {
-      fontSize: "0.875rem",
-      fontWeight: 400,
-      color: "#4a635d",
-    },
-    button: {
-      fontSize: "1rem",
-      fontWeight: 500,
-      textTransform: "none",
-    },
+    fontFamily: "'Inter Variable', Inter, Roboto, Arial, sans-serif",
+    h1: { fontSize: "1.5rem", fontWeight: 700, lineHeight: 1.3 },
+    h2: { fontSize: "1.125rem", fontWeight: 600, lineHeight: 1.4 },
+    h3: { fontSize: "1rem", fontWeight: 600, lineHeight: 1.4 },
+    subtitle1: { fontSize: "0.9375rem", fontWeight: 600, lineHeight: 1.4 },
+    body1: { fontSize: "0.9375rem", lineHeight: 1.45 },
+    body2: { fontSize: "0.875rem", lineHeight: 1.45 },
+    caption: { fontSize: "0.8125rem", lineHeight: 1.4 },
+    button: { fontSize: "0.9375rem", fontWeight: 600, textTransform: "none" },
   },
   components: {
-    MuiButton: {
+    MuiCssBaseline: {
       styleOverrides: {
-        root: {
-          borderRadius: 12,
-          textTransform: "none",
-          fontWeight: 500,
-          boxShadow: "none",
-          "&:hover": {
-            boxShadow: "0 2px 4px rgba(0, 0, 0, 0.1)",
-          },
+        "a:focus-visible": {
+          outline: `2px solid ${GREEN}`,
+          outlineOffset: 2,
         },
+      },
+    },
+    MuiButton: {
+      defaultProps: { disableElevation: true },
+      styleOverrides: {
+        root: { borderRadius: RADIUS.control, minHeight: 40 },
+        sizeSmall: { fontSize: "0.875rem", minHeight: 36 },
+        sizeLarge: { minHeight: 48 },
       },
     },
     MuiCard: {
+      defaultProps: { elevation: 0 },
       styleOverrides: {
         root: ({ theme }) => ({
-          boxShadow: "0 4px 12px rgba(0, 0, 0, 0.01)",
-          backgroundColor: "#ffffff",
           border: `1px solid ${theme.palette.divider}`,
+          borderRadius: RADIUS.surface,
         }),
       },
     },
-    MuiAppBar: {
+    MuiCardContent: {
       styleOverrides: {
-        root: {
-          backgroundColor: "#ffffff",
-          color: "#1a3c34",
-          boxShadow: "0 2px 4px rgba(0, 0, 0, 0.08)",
-        },
+        root: ({ theme }) => ({
+          padding: 24,
+          // MUI adds extra space below the last content; keep the sides even.
+          "&:last-child": { paddingBottom: 24 },
+          [theme.breakpoints.down("sm")]: {
+            padding: 16,
+            "&:last-child": { paddingBottom: 16 },
+          },
+        }),
       },
     },
-    MuiTextField: {
+    MuiDialog: {
+      styleOverrides: {
+        paper: ({ ownerState }) =>
+          ownerState.fullScreen ? {} : { borderRadius: RADIUS.surface },
+      },
+    },
+    MuiDialogActions: {
+      styleOverrides: { root: { padding: "8px 24px 24px" } },
+    },
+    MuiOutlinedInput: {
       styleOverrides: {
         root: {
-          "& .MuiOutlinedInput-root": {
-            borderRadius: 8,
-            "& fieldset": {
-              borderColor: "#c8e6c9",
-            },
-            "&:hover fieldset": {
-              borderColor: "#4caf50",
-            },
-            "&.Mui-focused fieldset": {
-              borderColor: "#2e7d32",
-            },
+          "&:not(.Mui-error, .Mui-disabled) .MuiOutlinedInput-notchedOutline": {
+            borderColor: FIELD_BORDER,
+          },
+          "&.Mui-focused:not(.Mui-error) .MuiOutlinedInput-notchedOutline": {
+            borderColor: GREEN,
           },
         },
       },
     },
     MuiTabs: {
       styleOverrides: {
-        root: {
-          marginTop: "1.5rem",
-          "& .MuiTabs-indicator": {
-            display: "none",
-          },
-        },
+        root: { minHeight: 0 },
+        indicator: { display: "none" },
+        list: { gap: 8 },
       },
     },
     MuiTab: {
       styleOverrides: {
-        root: {
-          border: "1px solid #e0e0e0",
-          borderRadius: "20px",
-          marginLeft: "4px",
-          marginRight: "4px",
-          minHeight: "auto",
-          padding: "4px 12px",
-          textTransform: "none",
-          fontWeight: 500,
-          fontSize: "0.9rem",
-          color: "#4a635d",
-          transition: "all 0.2s ease",
-          "&:hover": {
-            borderColor: "#2e7d32",
-            color: "#2e7d32",
+        root: ({ theme }) => ({
+          minHeight: 36,
+          minWidth: 88,
+          padding: "0 16px",
+          border: `1px solid ${theme.palette.divider}`,
+          borderRadius: RADIUS.pill,
+          fontSize: "0.875rem",
+          color: theme.palette.text.secondary,
+          backgroundColor: theme.palette.background.paper,
+          "@media (hover: hover)": {
+            "&:hover:not(.Mui-selected)": {
+              backgroundImage: `linear-gradient(${theme.palette.action.hover}, ${theme.palette.action.hover})`,
+            },
           },
           "&.Mui-selected": {
-            backgroundColor: "#2e7d32",
-            color: "#fff !important",
-            borderColor: "#2e7d32",
+            backgroundColor: GREEN,
+            borderColor: GREEN,
+            color: theme.palette.primary.contrastText,
           },
-        },
+          "@media (pointer: coarse)": { minHeight: 40 },
+        }),
       },
     },
   },
-  shape: {
-    borderRadius: 8,
-  },
-  spacing: 8,
 });
 
 export default theme;

@@ -1,8 +1,9 @@
 import { ArticleOutlined, CloudOffOutlined } from "@mui/icons-material";
-import { Box, Button, CircularProgress } from "@mui/material";
+import { Button } from "@mui/material";
 import type { ReactNode } from "react";
 import { useInView } from "react-intersection-observer";
 
+import RouteLoader from "@/components/common/RouteLoader";
 import StatusPage from "@/components/common/StatusPage";
 import { usePostList } from "@/hooks/usePostList";
 import type { PostListFilters } from "@/types/post";
@@ -67,11 +68,7 @@ export default function PostFeed({
     <>
       <PostsList posts={posts} />
       {hasNextPage && <div ref={loadMoreRef} />}
-      {isFetchingNextPage && (
-        <Box sx={{ display: "flex", justifyContent: "center", py: 2 }}>
-          <CircularProgress size={28} />
-        </Box>
-      )}
+      {isFetchingNextPage && <RouteLoader label="Loading more posts" />}
     </>
   );
 }

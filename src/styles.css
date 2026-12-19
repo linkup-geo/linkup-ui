@@ -4,3 +4,18 @@
   outline: none !important;
   box-shadow: none !important;
 }
+
+.leaflet-container {
+  font-family: inherit;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 12px;
+}
+
+/* Touch screens pinch to zoom; the buttons only take up space there. */
+@media (pointer: coarse) {
+  .leaflet-control-zoom {
+    display: none;
+  }
+}

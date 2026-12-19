@@ -1,7 +1,9 @@
-import { Box } from "@mui/material";
 import { createFileRoute } from "@tanstack/react-router";
 
+import BackBar from "@/components/common/BackBar";
 import NotFoundPage from "@/components/common/NotFoundPage";
+import PageColumn from "@/components/common/PageColumn";
+import Sheet from "@/components/common/Sheet";
 import PostCard from "@/components/posts/post-list/PostCard";
 import PostsLoading from "@/components/posts/post-list/PostsLoading";
 import PostCommentsSection from "@/components/posts/post-view/PostCommentsSection";
@@ -41,31 +43,16 @@ function PostPage() {
   }
 
   return (
-    <Box
-      sx={{
-        width: "100%",
-        maxWidth: 1200,
-        mx: "auto",
-        px: { xs: 0, sm: 2 },
-        py: { xs: 0, sm: 3 },
-        display: "grid",
-        gridTemplateColumns: { xs: "1fr", md: "minmax(0, 1fr) minmax(0, 1fr)" },
-        gap: { xs: 0, md: 4 },
-        alignItems: "start",
-      }}
-    >
-      <Box sx={{ position: { md: "sticky" }, top: { md: 88 } }}>
-        {post ? (
-          <PostCard
-            post={post}
-            linkToPost={false}
-            sx={{ borderRadius: { xs: 0, sm: 4 } }}
-          />
-        ) : (
-          <PostsLoading cardNumber={1} />
-        )}
-      </Box>
-      <PostCommentsSection postId={postId} />
-    </Box>
+    <PageColumn>
+      <BackBar title="Post" />
+      {post ? (
+        <Sheet>
+          <PostCard post={post} linkToPost={false} isFirst />
+          <PostCommentsSection postId={postId} />
+        </Sheet>
+      ) : (
+        <PostsLoading cardNumber={1} />
+      )}
+    </PageColumn>
   );
 }

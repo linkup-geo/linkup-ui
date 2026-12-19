@@ -36,7 +36,7 @@ function EditPostPage() {
 
   return (
     <Box
-      sx={{ mx: "auto", width: "100%", maxWidth: 600, py: { xs: 0, sm: 6 } }}
+      sx={{ mx: "auto", width: "100%", maxWidth: 640, py: { xs: 0, sm: 3 } }}
     >
       {isLoading ? (
         <PostsLoading cardNumber={1} />
@@ -77,13 +77,14 @@ function EditPostForm({ post }: { post: Post }) {
 
   return (
     <Box component="form" onSubmit={submit} noValidate>
-      <Card>
-        <CardContent sx={{ p: 3 }}>
-          <Typography
-            variant="h5"
-            component="h1"
-            sx={{ mb: 3, fontWeight: 600 }}
-          >
+      <Card
+        sx={{
+          borderRadius: { xs: 0, sm: 2 },
+          borderInlineWidth: { xs: 0, sm: "1px" },
+        }}
+      >
+        <CardContent>
+          <Typography variant="h2" component="h1" sx={{ mb: 2 }}>
             Edit post
           </Typography>
 
@@ -106,11 +107,14 @@ function EditPostForm({ post }: { post: Post }) {
           />
           <SelectLocationButton
             location={location}
-            setLocation={setLocation}
+            // The API can move a post but not clear its saved location.
+            onRemove={
+              post.latitude == null ? () => setLocation(null) : undefined
+            }
             setModalOpen={setLocationOpen}
           />
 
-          <Divider sx={{ mb: 3 }} />
+          <Divider sx={{ my: 2 }} />
 
           <EditPostActions
             postId={post.id}

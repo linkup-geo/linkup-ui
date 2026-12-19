@@ -1,4 +1,3 @@
-import { Delete, Save } from "@mui/icons-material";
 import { Box, Button } from "@mui/material";
 import { useNavigate } from "@tanstack/react-router";
 import type React from "react";
@@ -45,8 +44,8 @@ export default function EditPostActions({
       <Box
         sx={{
           display: "flex",
-          justifyContent: "space-between",
-          gap: { xs: 0.5, sm: 1 },
+          gap: 1,
+          "& > *": { flex: { xs: 1, sm: "none" } },
         }}
       >
         <Button
@@ -54,9 +53,8 @@ export default function EditPostActions({
           color="error"
           onClick={handleDeletePost}
           disabled={isDeletePending || isEditPending}
-          startIcon={<Delete />}
         >
-          {isDeletePending ? "Deleting..." : "Delete"}
+          {isDeletePending ? "Deleting…" : "Delete"}
         </Button>
         <Button
           variant="outlined"
@@ -69,9 +67,8 @@ export default function EditPostActions({
           type="submit"
           variant="contained"
           disabled={isEditPending || isDeletePending}
-          startIcon={<Save />}
         >
-          {isEditPending ? "Updating..." : "Update"}
+          {isEditPending ? "Saving…" : "Save"}
         </Button>
       </Box>
     </Box>

@@ -57,8 +57,9 @@ export default function LoginForm({ onSubmit, isPending }: LoginFormProps) {
         type="submit"
         fullWidth
         variant="contained"
+        size="large"
         loading={isPending}
-        sx={{ mt: 2, py: 1.2 }}
+        sx={{ mt: 2 }}
       >
         Log in
       </Button>
