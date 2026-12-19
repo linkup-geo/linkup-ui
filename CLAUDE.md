@@ -3,18 +3,17 @@
 Frontend of LinkUp, a geo-social network: a feed of posts with photos and a location, comments,
 likes, follows, people search, posts around a place, a heatmap and clusters, and user routes on a map.
 
-React 19 SPA with TypeScript 6 and Vite 8. TanStack Router (file routes, auto code splitting) and
-TanStack Query, MUI 9 (Emotion), react-hook-form + zod, axios, Leaflet / react-leaflet with
+Next.js 16 (App Router) with React 19 and TypeScript 6. TanStack Query, MUI 9 (Emotion), react-hook-form + zod, axios, Leaflet / react-leaflet with
 OpenStreetMap tiles. Tests: Vitest + Testing Library (jsdom).
 
 ## Commands
 
 ```bash
-npm run dev           # http://localhost:3000; needs VITE_API_URL (see .env.example)
+npm run dev           # http://localhost:3000; needs NEXT_PUBLIC_API_URL (see .env.example)
 npm run lint          # ESLint (flat config), also sorts imports with --fix
-npm run typecheck
+npm run typecheck     # generates the route types first
 npm test              # Vitest
-npm run build         # tsc --noEmit && vite build
+npm run build         # also checks types; npm start serves the result
 npm run format        # Prettier, default settings
 ```
 
@@ -24,7 +23,9 @@ Run `format:check`, `lint`, `typecheck`, `test` and `build` before pushing.
 
 ```
 src/api         axios client and interceptors, one module per API area, queryKeys.ts, token store
-src/routes      pages; _protected/ needs a login, _guest-only/ is for visitors. routeTree.gen.ts is generated
+src/app         pages: page.tsx (server: title, params) renders <Name>Page.tsx (client) next to it.
+                (protected)/ needs a login, (guest)/ is for visitors
+src/server      code that runs only on the server
 src/components  <feature>/ folders (posts, profile, people, maps, auth, ...) and common/ for generic UI
 src/hooks       data hooks (TanStack Query): queries, mutations, optimistic updates
 src/contexts    AuthProvider (session check, current user, logIn / logOut)
@@ -49,8 +50,13 @@ src/utils       pure helpers (error messages, FormData builders, toasts, image U
 - Types in `src/types` match the backend DTOs. Change them with the API, not around it.
 - Show API errors with `extractApiErrorMessage` (or `showApiError`). Errors are RFC 7807
   ProblemDetails; validation errors carry per-field messages in `errors`.
-- Search params are validated with zod schemas in `validateSearch`, with defaults and `.catch()`.
-- Page titles come from the route's `head`. Links use the typed wrappers in `common/RouterLinks.tsx`.
+- Read search params with `useSearch(schema)` (zod, with defaults and `.catch()`) and change them with
+  `replaceSearch`, which doesn't ask the server.
+- Page titles come from `metadata` / `generateMetadata` in `page.tsx`. Links use the wrappers in
+  `common/RouterLinks.tsx`; addresses with parameters come from `src/utils/links.ts`.
+- A `page.tsx` or `loading.tsx` that renders MUI components itself needs `"use client"`: our styles hold
+  functions, which can't be passed from server to client components.
+- Leaflet breaks on the server: load maps with `dynamic(..., { ssr: false })` or `lazy` after a click.
 - Every image, icon or font added to the app gets a row in `ASSETS.md` with its source and license.
   Only use assets with a clear permissive license.
 
@@ -76,17 +82,20 @@ src/utils       pure helpers (error messages, FormData builders, toasts, image U
 - `refreshAccessToken` (`src/api/refresh.ts`) shares one in-flight request between all callers and
   retries once on a 401, because another tab may have just rotated the cookie.
 - The axios response interceptor refreshes once on a 401 and retries the request.
-- Route guards are `beforeLoad` in `_protected.tsx` / `_guest-only.tsx` and `throw redirect`. Login
-  takes a `redirect` search param. The router is invalidated when the token is cleared.
+- Route guards are `RequireLogin` (the `(protected)` layout) and `GuestOnly` (each guest page). Login
+  takes a `redirect` search param; pass it through `internalHref`, which refuses other sites. After a
+  login `GuestOnly` navigates, so the page must not.
 - `restoreSession` (`src/api/session.ts`) runs once per page load. A `localStorage` flag (no token)
   says whether to wait for it: visitors see public pages at once, protected routes always wait.
 - A refresh that can't reach the server rejects; only a refusal (400, 401, 403) means "logged out".
-- Logging out clears the whole query cache so the next user sees none of the previous user's data.
+- Logging out loads the page anew, so the next user sees none of the previous user's data.
+- The server doesn't know who is asking yet, so its HTML holds only the splash screen.
 
 ## PWA
 
-`vite-plugin-pwa` precaches the app shell only. Don't cache API responses (personal data) or map
-tiles (OpenStreetMap's tile policy forbids offline use). Updates wait for the user to press Reload.
+The app can be installed (`public/manifest.json`) but has no offline mode. `public/sw.js` only removes the
+service worker of the old Vite app; keep it. Don't cache API responses (personal data) or map tiles
+(OpenStreetMap's tile policy forbids offline use).
 
 ## Commits
 

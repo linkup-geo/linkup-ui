@@ -35,6 +35,9 @@ export function hadSession(): boolean {
   }
 }
 
+/** For logging out, right before the page is loaded anew. */
+export const forgetSession = () => rememberSession(false);
+
 function rememberSession(isLoggedIn: boolean) {
   try {
     if (isLoggedIn) localStorage.setItem(SESSION_FLAG, "1");

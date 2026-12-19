@@ -8,6 +8,7 @@ import { useAuth } from "@/contexts/AuthProvider";
 import { useCommentLike } from "@/hooks/useComments";
 import { RADIUS } from "@/theme";
 import type { PostComment } from "@/types/post";
+import { userHref } from "@/utils/links";
 import { plural } from "@/utils/plural";
 import { shortTimeAgo } from "@/utils/shortTimeAgo";
 import { showApiError, showLoginRequired } from "@/utils/toasts";
@@ -17,13 +18,8 @@ export default function PostCommentCard({ comment }: { comment: PostComment }) {
   const like = useCommentLike(comment.postId);
   const isSaved = !comment.id.startsWith("temp-");
   const createdAt = new Date(comment.createdAt);
-  const author =
-    user?.id === comment.author.id
-      ? ({ to: "/profile" } as const)
-      : ({
-          to: "/users/$userId",
-          params: { userId: comment.author.id },
-        } as const);
+  const authorHref =
+    user?.id === comment.author.id ? "/profile" : userHref(comment.author.id);
 
   const handleLike = () => {
     if (!user) return showLoginRequired("Log in to like comments");
@@ -46,7 +42,7 @@ export default function PostCommentCard({ comment }: { comment: PostComment }) {
       }}
     >
       <RouterLink
-        {...author}
+        href={authorHref}
         aria-hidden
         tabIndex={-1}
         sx={{ alignSelf: "flex-start" }}
@@ -61,7 +57,7 @@ export default function PostCommentCard({ comment }: { comment: PostComment }) {
       <Box sx={{ flex: 1, minWidth: 0 }}>
         <Box sx={{ display: "flex", alignItems: "baseline", gap: 1 }}>
           <RouterLink
-            {...author}
+            href={authorHref}
             variant="subtitle1"
             noWrap
             sx={{ "&:hover": { textDecoration: "underline" } }}

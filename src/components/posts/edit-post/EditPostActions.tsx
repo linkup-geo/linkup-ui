@@ -1,8 +1,9 @@
 import { Box, Button } from "@mui/material";
-import { useNavigate } from "@tanstack/react-router";
+import { useRouter } from "next/navigation";
 import type React from "react";
 
 import { MAX_IMAGES_COUNT } from "@/constants/posts";
+import { postHref } from "@/utils/links";
 
 import SelectImagesInput from "../create-post/SelectImagesInput";
 
@@ -23,7 +24,7 @@ export default function EditPostActions({
   handleDeletePost,
   availableImagesCount,
 }: EditPostActionsProps) {
-  const navigate = useNavigate();
+  const router = useRouter();
 
   const totalImagesCount = MAX_IMAGES_COUNT - availableImagesCount;
 
@@ -58,7 +59,7 @@ export default function EditPostActions({
         </Button>
         <Button
           variant="outlined"
-          onClick={() => navigate({ to: "/posts/$postId", params: { postId } })}
+          onClick={() => router.push(postHref(postId))}
           disabled={isEditPending || isDeletePending}
         >
           Cancel

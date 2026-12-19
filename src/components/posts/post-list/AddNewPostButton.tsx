@@ -1,12 +1,12 @@
 import { Add } from "@mui/icons-material";
 import { Fab } from "@mui/material";
-import { Link } from "@tanstack/react-router";
+import Link from "next/link";
 
 export default function AddNewPostButton() {
   return (
     <Fab
       component={Link}
-      to="/create-post"
+      href="/create-post"
       color="primary"
       aria-label="Create a post"
       sx={{

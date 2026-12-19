@@ -1,21 +1,26 @@
+"use client";
+
 import { ArrowBack } from "@mui/icons-material";
 import { IconButton, Typography } from "@mui/material";
-import { useCanGoBack, useRouter } from "@tanstack/react-router";
+import { useRouter } from "next/navigation";
 
 import StickyBar from "./StickyBar";
+
+/** Whether the previous page in this tab's history belongs to the app. */
+const canGoBack = () =>
+  // Older browsers can't tell whose page it is.
+  (window.navigation as Navigation | undefined)?.canGoBack ??
+  window.history.length > 1;
 
 /** Goes back to the previous page, or to the feed for a directly opened link. */
 export default function BackBar({ title }: { title: string }) {
   const router = useRouter();
-  const canGoBack = useCanGoBack();
 
   return (
     <StickyBar>
       <IconButton
         aria-label="Back"
-        onClick={() =>
-          canGoBack ? router.history.back() : router.navigate({ to: "/" })
-        }
+        onClick={() => (canGoBack() ? router.back() : router.push("/"))}
         sx={{ ml: -1, color: "text.primary" }}
       >
         <ArrowBack />

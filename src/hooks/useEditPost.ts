@@ -1,6 +1,6 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { useNavigate } from "@tanstack/react-router";
+import { useRouter } from "next/navigation";
 import { type ChangeEvent, useState } from "react";
 import { useForm } from "react-hook-form";
 
@@ -9,12 +9,13 @@ import { queryKeys } from "@/api/queryKeys";
 import { MAX_IMAGES_COUNT } from "@/constants/posts";
 import { type PostFormValues, postSchema } from "@/schemas/postSchemas";
 import type { Post, PostLocation } from "@/types/post";
+import { postHref } from "@/utils/links";
 import { buildEditPostForm, postLocationOf } from "@/utils/postForm";
 import { showSuccess } from "@/utils/toasts";
 
 /** Edit form for a loaded post. Mount it once the post is available. */
 export default function useEditPost(post: Post) {
-  const navigate = useNavigate();
+  const router = useRouter();
   const queryClient = useQueryClient();
 
   const [selectedImages, setSelectedImages] = useState<File[]>([]);
@@ -45,7 +46,7 @@ export default function useEditPost(post: Post) {
     onSuccess: async () => {
       await refreshCaches();
       showSuccess("Post updated");
-      navigate({ to: "/posts/$postId", params: { postId: post.id } });
+      router.push(postHref(post.id));
     },
   });
 
@@ -55,7 +56,7 @@ export default function useEditPost(post: Post) {
       queryClient.removeQueries({ queryKey: queryKeys.post(post.id) });
       await queryClient.invalidateQueries({ queryKey: queryKeys.postLists });
       showSuccess("Post deleted");
-      navigate({ to: "/", search: { sort: "recent" } });
+      router.push("/");
     },
   });
 

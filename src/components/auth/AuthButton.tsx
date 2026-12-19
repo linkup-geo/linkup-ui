@@ -11,7 +11,7 @@ export default function AuthButton() {
 
   if (isLoggedIn) {
     return (
-      <RouterIconButton to="/profile" aria-label="Your profile">
+      <RouterIconButton href="/profile" aria-label="Your profile">
         {user && (
           <UserAvatar id={user.id} size={34} displayName={user.displayName} />
         )}
@@ -20,7 +20,7 @@ export default function AuthButton() {
   }
 
   return (
-    <RouterButton to="/login" color="inherit" sx={{ whiteSpace: "nowrap" }}>
+    <RouterButton href="/login" color="inherit" sx={{ whiteSpace: "nowrap" }}>
       Log in
     </RouterButton>
   );

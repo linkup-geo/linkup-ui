@@ -1,44 +1,17 @@
 import { Box, type SxProps, type Theme } from "@mui/material";
-import type { ReactNode } from "react";
-import { MapContainer } from "react-leaflet";
+import dynamic from "next/dynamic";
 
-import OsmTileLayer from "@/components/maps/OsmTileLayer";
-import { LOCATION_DEFAULT_COORDINATES } from "@/constants/posts";
-import type { Coordinates } from "@/types/post";
+import type { MapCanvasProps } from "./MapCanvas";
 
-import LocationMarker from "../create-post/LocationMarker";
-import MapUpdater from "./MapUpdater";
+// Leaflet only works in a browser. The box holds the map's place meanwhile.
+const MapCanvas = dynamic(() => import("./MapCanvas"), { ssr: false });
 
-export type MapProps = {
-  mapCenter?: [number, number];
-  handleSelect: (coordinates: Coordinates) => Promise<void>;
-  zoom: number;
-  mapStyles?: React.CSSProperties;
-  boxStyles?: SxProps<Theme>;
-  /** Extra map layers. */
-  children?: ReactNode;
-};
+type MapProps = MapCanvasProps & { boxStyles?: SxProps<Theme> };
 
-export default function Map({
-  mapCenter,
-  handleSelect,
-  zoom,
-  mapStyles = { height: "100%", width: "100%" },
-  boxStyles,
-  children,
-}: MapProps) {
+export default function Map({ boxStyles, ...props }: MapProps) {
   return (
     <Box sx={{ height: 400, isolation: "isolate", ...boxStyles }}>
-      <MapContainer
-        center={mapCenter ?? LOCATION_DEFAULT_COORDINATES}
-        zoom={zoom}
-        style={mapStyles}
-      >
-        <OsmTileLayer />
-        {mapCenter && <MapUpdater center={mapCenter} />}
-        <LocationMarker onSelect={handleSelect} position={mapCenter} />
-        {children}
-      </MapContainer>
+      <MapCanvas {...props} />
     </Box>
   );
 }

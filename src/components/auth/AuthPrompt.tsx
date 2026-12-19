@@ -1,19 +1,20 @@
 import { Typography } from "@mui/material";
+import type { Route } from "next";
 
 import { RouterLink } from "@/components/common/RouterLinks";
 
 type AuthPromptProps = {
   text?: string;
   linkText: string;
-  to: string;
+  href: Route;
 };
 
-export default function AuthPrompt({ text, linkText, to }: AuthPromptProps) {
+export default function AuthPrompt({ text, linkText, href }: AuthPromptProps) {
   return (
     <Typography variant="body2" align="center" sx={{ color: "text.secondary" }}>
       {text && `${text} `}
       <RouterLink
-        to={to}
+        href={href}
         sx={{
           color: "primary.main",
           fontWeight: 600,

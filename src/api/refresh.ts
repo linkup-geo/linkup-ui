@@ -4,7 +4,7 @@ const REFRESH_RETRY_DELAY_MS = 300;
 
 // A bare client: a failed refresh must not go through the 401 interceptor.
 const refreshClient = axios.create({
-  baseURL: import.meta.env.VITE_API_URL,
+  baseURL: process.env.NEXT_PUBLIC_API_URL,
   withCredentials: true,
 });
 

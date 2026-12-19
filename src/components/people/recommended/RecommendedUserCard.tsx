@@ -5,6 +5,7 @@ import UserAvatar from "@/components/auth/UserAvatar";
 import { RouterLink } from "@/components/common/RouterLinks";
 import FollowButton from "@/components/profile/FollowButton";
 import type { RecommendedUser } from "@/types/user";
+import { userHref } from "@/utils/links";
 import { plural } from "@/utils/plural";
 
 function reason({ followersCount, sameLocationsCount }: RecommendedUser) {
@@ -36,18 +37,12 @@ export default function RecommendedUserCard({
         "&:last-of-type": { borderBottom: 0 },
       }}
     >
-      <RouterLink
-        to="/users/$userId"
-        params={{ userId: user.id }}
-        aria-hidden
-        tabIndex={-1}
-      >
+      <RouterLink href={userHref(user.id)} aria-hidden tabIndex={-1}>
         <UserAvatar id={user.id} size={36} displayName={user.displayName} />
       </RouterLink>
       <Box sx={{ flexGrow: 1, minWidth: 0 }}>
         <RouterLink
-          to="/users/$userId"
-          params={{ userId: user.id }}
+          href={userHref(user.id)}
           variant="subtitle1"
           noWrap
           sx={{

@@ -1,6 +1,6 @@
 # LinkUp Client
 
-Клієнтська частина крос-платформної соціальної мережі **LinkUp**: односторінковий застосунок (SPA) з геолокаційними публікаціями, картами та аналітикою.
+Клієнтська частина крос-платформної соціальної мережі **LinkUp**: застосунок на Next.js з геолокаційними публікаціями, картами та аналітикою.
 
 Серверна частина — репозиторій `linkup-api` (див. `../linkup-api`).
 
@@ -15,8 +15,8 @@
 
 ## Технологічний стек
 
-- **React 19** + **TypeScript 6**, збірка **Vite 8**.
-- **TanStack Router** (маршрути з файлів, розділення коду) і **TanStack Query** (кеш і запити).
+- **Next.js 16** (App Router), **React 19** і **TypeScript 6**.
+- **TanStack Query** — кеш і запити.
 - **Material UI 9** (Emotion).
 - **react-hook-form** + **zod** — форми та валідація.
 - **Leaflet** / **React-Leaflet** + OpenStreetMap — карти.
@@ -26,7 +26,7 @@
 
 ### 1. Вимоги
 
-- [Node.js](https://nodejs.org/) 20.19+ або 22.12+ (вимога Vite 8)
+- [Node.js](https://nodejs.org/) 22.12+
 - запущений `linkup-api` (локально: `http://localhost:5000`)
 
 ### 2. Встановлення
@@ -40,7 +40,7 @@ npm install
 Скопіюйте `.env.example` у `.env` і вкажіть адресу API:
 
 ```env
-VITE_API_URL=http://localhost:5000/api
+NEXT_PUBLIC_API_URL=http://localhost:5000/api
 ```
 
 ### 4. Розробка
@@ -53,22 +53,23 @@ npm run dev
 
 ## Скрипти
 
-| Команда                           | Що робить                                     |
-| --------------------------------- | --------------------------------------------- |
-| `npm run dev`                     | сервер розробки                               |
-| `npm run build`                   | перевірка типів і production-збірка в `dist/` |
-| `npm run preview`                 | перегляд зібраної версії                      |
-| `npm run typecheck`               | перевірка типів                               |
-| `npm run lint`                    | ESLint                                        |
-| `npm run format` / `format:check` | Prettier: форматування / перевірка            |
-| `npm test`                        | тести Vitest                                  |
+| Команда                           | Що робить                           |
+| --------------------------------- | ----------------------------------- |
+| `npm run dev`                     | сервер розробки                     |
+| `npm run build`                   | перевірка типів і production-збірка |
+| `npm start`                       | запуск зібраної версії              |
+| `npm run typecheck`               | перевірка типів                     |
+| `npm run lint`                    | ESLint                              |
+| `npm run format` / `format:check` | Prettier: форматування / перевірка  |
+| `npm test`                        | тести Vitest                        |
 
 ## Структура
 
 ```
 src/
   api/          клієнт axios, запити до API, ключі запитів (queryKeys.ts), токен доступу
-  routes/       сторінки (TanStack Router); _protected — лише для авторизованих, _guest-only — лише для гостей
+  app/          сторінки (App Router); (protected) — лише для авторизованих, (guest) — лише для гостей
+  server/       код, що виконується лише на сервері
   components/   компоненти за функціями: posts, profile, people, maps, auth, common, ...
   hooks/        хуки даних (TanStack Query)
   contexts/     AuthProvider

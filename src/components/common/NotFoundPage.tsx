@@ -1,3 +1,5 @@
+"use client";
+
 import { ExploreOff } from "@mui/icons-material";
 
 import { RouterButton } from "@/components/common/RouterLinks";
@@ -17,7 +19,7 @@ export default function NotFoundPage({
       title={title}
       description={description}
       action={
-        <RouterButton to="/" variant="contained">
+        <RouterButton href="/" variant="contained">
           Go to the feed
         </RouterButton>
       }

@@ -1,18 +1,19 @@
 import { ChatBubbleOutlineOutlined } from "@mui/icons-material";
 import { Box, Skeleton, Typography } from "@mui/material";
-import { useLocation } from "@tanstack/react-router";
+import { usePathname } from "next/navigation";
 
 import { RouterButton } from "@/components/common/RouterLinks";
 import StatusPage from "@/components/common/StatusPage";
 import { useAuth } from "@/contexts/AuthProvider";
 import { useComments } from "@/hooks/useComments";
+import { loginHref } from "@/utils/links";
 
 import CommentInput from "./CommentInput";
 import PostCommentCard from "./PostCommentCard";
 
 export default function PostCommentsSection({ postId }: { postId: string }) {
   const { user } = useAuth();
-  const location = useLocation();
+  const pathname = usePathname();
   const { data: comments, isPending, isError } = useComments(postId);
 
   return (
@@ -37,8 +38,7 @@ export default function PostCommentsSection({ postId }: { postId: string }) {
               Log in to join the conversation.
             </Typography>
             <RouterButton
-              to="/login"
-              search={{ redirect: location.href }}
+              href={loginHref(pathname)}
               size="small"
               variant="contained"
               sx={{ flexShrink: 0 }}

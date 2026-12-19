@@ -1,6 +1,6 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { useNavigate } from "@tanstack/react-router";
+import { useRouter } from "next/navigation";
 import { type ChangeEvent, useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 
@@ -10,11 +10,12 @@ import { queryKeys } from "@/api/queryKeys";
 import { MAX_IMAGES_COUNT } from "@/constants/posts";
 import { type PostFormValues, postSchema } from "@/schemas/postSchemas";
 import type { PostLocation } from "@/types/post";
+import { postHref } from "@/utils/links";
 import { buildCreatePostForm } from "@/utils/postForm";
 import { showSuccess } from "@/utils/toasts";
 
 export default function useCreatePost() {
-  const navigate = useNavigate();
+  const router = useRouter();
   const queryClient = useQueryClient();
   const [selectedImages, setSelectedImages] = useState<File[]>([]);
   const [location, setLocation] = useState<PostLocation | null>(null);
@@ -29,7 +30,7 @@ export default function useCreatePost() {
     onSuccess: async (postId) => {
       await queryClient.invalidateQueries({ queryKey: queryKeys.postLists });
       showSuccess("Post published");
-      navigate({ to: "/posts/$postId", params: { postId } });
+      router.push(postHref(postId));
     },
   });
 
