@@ -54,6 +54,18 @@ src/utils       pure helpers (error messages, FormData builders, toasts, image U
 - Every image, icon or font added to the app gets a row in `ASSETS.md` with its source and license.
   Only use assets with a clear permissive license.
 
+## Design
+
+- Colours, type and radii live in `src/theme.ts`. Three radii only: `RADIUS.surface` (24 px: feeds,
+  cards, dialogs), `RADIUS.control` (12 px: buttons, fields, photos, menus), `RADIUS.pill` (filters).
+  In `sx`, `borderRadius: 1` is 12 px and `2` is 24 px.
+- Surfaces are flat: a 1 px `divider` border, no shadows. Spacing steps are 4, 8, 12, 16 and 24 px.
+- Hover is `action.hover` and selection is `action.selected`, on compact rows only (people, places,
+  menus), never on post cards, and only under `@media (hover: hover)`.
+- Pages use `PageColumn` (640 px). Lists sit in a `Sheet` after a `StickyBar`; on phones they run
+  edge to edge with square corners. Pages opened from a list start with a `BackBar`.
+- Check new UI from 320 px up, with a keyboard and with reduced motion.
+
 ## Auth
 
 - The access token lives in memory (`src/api/token.ts`); the refresh token is an http-only cookie
@@ -63,7 +75,15 @@ src/utils       pure helpers (error messages, FormData builders, toasts, image U
 - The axios response interceptor refreshes once on a 401 and retries the request.
 - Route guards are `beforeLoad` in `_protected.tsx` / `_guest-only.tsx` and `throw redirect`. Login
   takes a `redirect` search param. The router is invalidated when the token is cleared.
+- `restoreSession` (`src/api/session.ts`) runs once per page load. A `localStorage` flag (no token)
+  says whether to wait for it: visitors see public pages at once, protected routes always wait.
+- A refresh that can't reach the server rejects; only a refusal (400, 401, 403) means "logged out".
 - Logging out clears the whole query cache so the next user sees none of the previous user's data.
+
+## PWA
+
+`vite-plugin-pwa` precaches the app shell only. Don't cache API responses (personal data) or map
+tiles (OpenStreetMap's tile policy forbids offline use). Updates wait for the user to press Reload.
 
 ## Commits
 
