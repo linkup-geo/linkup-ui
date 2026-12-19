@@ -5,7 +5,7 @@ import { InputAdornment, TextField } from "@mui/material";
 import { startTransition, useEffect, useOptimistic, useRef } from "react";
 
 import PageColumn from "@/components/common/PageColumn";
-import StickyBar from "@/components/common/StickyBar";
+import TopBar from "@/components/common/TopBar";
 import RecommendedUsers from "@/components/people/recommended/RecommendedUsers";
 import SearchedUsers from "@/components/people/searched/SearchedUsers";
 import { replaceSearch, useSearch } from "@/hooks/useSearch";
@@ -30,7 +30,7 @@ export default function SearchPage() {
 
   return (
     <PageColumn>
-      <StickyBar>
+      <TopBar>
         <TextField
           type="search"
           size="small"
@@ -51,7 +51,7 @@ export default function SearchPage() {
             },
           }}
         />
-      </StickyBar>
+      </TopBar>
       {query.trim() ? <SearchedUsers query={query} /> : <RecommendedUsers />}
     </PageColumn>
   );

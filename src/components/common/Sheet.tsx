@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { RADIUS } from "@/theme";
 
 /**
- * A white surface for lists, placed right after a `StickyBar`. Its rounded top
+ * A white surface for lists, placed right after a `TopBar`. Its rounded top
  * scrolls away with the content. Edge to edge on phones.
  */
 export default function Sheet({ children }: { children: ReactNode }) {

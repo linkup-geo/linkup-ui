@@ -77,11 +77,10 @@ src/utils       pure helpers (error messages, post payloads, toasts, image URLs)
 - Surfaces are flat: a 1 px `divider` border, no shadows. Spacing steps are 4, 8, 12, 16 and 24 px.
 - Hover is `action.hover` and selection is `action.selected`, on compact rows only (people, places,
   menus), never on post cards, and only under `@media (hover: hover)`.
-- Pages use `PageColumn` (640 px). Lists sit in a `Sheet` after a `StickyBar`; on phones they run
+- Pages use `PageColumn` (640 px). Lists sit in a `Sheet` after a `TopBar`; on phones they run
   edge to edge with square corners. Pages opened from a list start with a `BackBar`.
-- A `Sheet`'s rounded top scrolls away. Once content scrolls under a `StickyBar`, the bar looks like a second row
-  of the header: white, with a line across the whole window.
-- Filters and tabs use `<StickyBar hideOnScroll>`; back buttons and search fields stay in view.
+- Filters, tabs, back buttons and search fields sit in a `TopBar`. It scrolls away with the page: only the header
+  stays in view.
 - Check new UI from 320 px up, with a keyboard and with reduced motion.
 
 ## Auth and the proxy
