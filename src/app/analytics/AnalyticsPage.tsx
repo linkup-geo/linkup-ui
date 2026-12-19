@@ -19,6 +19,9 @@ const Heatmap = dynamic(() => import("@/components/maps/heatmap/Heatmap"), {
   ssr: false,
 });
 
+// The header's bottom line adds a pixel to its height.
+const MAP_TOP = { xs: HEADER_HEIGHT.xs + 1, sm: HEADER_HEIGHT.sm + 1 };
+
 export default function AnalyticsPage() {
   const [selectedCluster, setSelectedCluster] = useState<Cluster | null>(null);
   const {
@@ -33,13 +36,13 @@ export default function AnalyticsPage() {
       <Box
         sx={{
           position: "sticky",
-          top: HEADER_HEIGHT,
+          top: MAP_TOP,
           zIndex: 1,
           isolation: "isolate",
           width: { xs: "100%", md: "60%" },
           height: {
             xs: "clamp(160px, 40dvh, 360px)",
-            md: `calc(100dvh - ${HEADER_HEIGHT.sm}px)`,
+            md: `calc(100dvh - ${MAP_TOP.sm}px - env(safe-area-inset-top))`,
           },
         }}
       >
