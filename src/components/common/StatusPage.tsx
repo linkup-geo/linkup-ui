@@ -6,6 +6,8 @@ type StatusPageProps = {
   title: string;
   description?: string;
   action?: ReactNode;
+  /** Fill the window, for use outside the page layout. */
+  fullScreen?: boolean;
 };
 
 /** A centered message for empty, not-found and error states. */
@@ -14,11 +16,13 @@ export default function StatusPage({
   title,
   description,
   action,
+  fullScreen = false,
 }: StatusPageProps) {
   return (
     <Box
       sx={{
         flexGrow: 1,
+        minHeight: fullScreen ? "100dvh" : undefined,
         display: "flex",
         flexDirection: "column",
         alignItems: "center",
@@ -29,10 +33,10 @@ export default function StatusPage({
         py: 8,
       }}
     >
-      <Box sx={{ color: "text.disabled", "& svg": { fontSize: 56 } }}>
+      <Box sx={{ color: "text.disabled", "& svg": { fontSize: 48 } }}>
         {icon}
       </Box>
-      <Typography variant="h6" component="h1">
+      <Typography variant="h2" component="p">
         {title}
       </Typography>
       {description && (

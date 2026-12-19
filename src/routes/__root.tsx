@@ -10,10 +10,15 @@ import { lazy, Suspense } from "react";
 import Header from "@/components/auth/Header";
 import ErrorPage from "@/components/common/ErrorPage";
 import NotFoundPage from "@/components/common/NotFoundPage";
+import OfflineNotice from "@/components/common/OfflineNotice";
 
 export type RouterContext = {
   queryClient: QueryClient;
-  auth: { isLoggedIn: () => boolean };
+  auth: {
+    isLoggedIn: () => boolean;
+    /** Resolves once we know whether there is a session. */
+    sessionChecked: () => Promise<unknown>;
+  };
 };
 
 // Loaded only in development, so devtools never reach the production bundle.
@@ -34,7 +39,7 @@ function RootLayout() {
       <HeadContent />
       <Box
         sx={{
-          minHeight: "100vh",
+          minHeight: "100dvh",
           display: "flex",
           flexDirection: "column",
           bgcolor: "background.default",
@@ -43,11 +48,18 @@ function RootLayout() {
         <Header />
         <Box
           component="main"
-          sx={{ flexGrow: 1, display: "flex", flexDirection: "column" }}
+          sx={{
+            flexGrow: 1,
+            display: "flex",
+            flexDirection: "column",
+            pl: "env(safe-area-inset-left)",
+            pr: "env(safe-area-inset-right)",
+          }}
         >
           <Outlet />
         </Box>
       </Box>
+      <OfflineNotice />
       <Suspense>
         <Devtools />
       </Suspense>

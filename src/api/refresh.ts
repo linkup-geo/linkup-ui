@@ -1,4 +1,4 @@
-import axios from "axios";
+import axios, { isAxiosError } from "axios";
 
 const REFRESH_RETRY_DELAY_MS = 300;
 
@@ -22,15 +22,20 @@ async function requestAccessToken(): Promise<string | null> {
       return request();
     });
     return response.data || null;
-  } catch {
-    return null;
+  } catch (error) {
+    // Only a refusal means "logged out"; being offline or rate limited doesn't.
+    const status = isAxiosError(error) ? error.response?.status : undefined;
+    if (status === 400 || status === 401 || status === 403) {
+      return null;
+    }
+    throw error;
   }
 }
 
 /**
  * A new access token from the refresh cookie, or null when the visitor isn't
- * logged in. The refresh token rotates on every use, so all callers share one
- * request.
+ * logged in. Rejects when the server can't tell (offline, error, rate limit).
+ * The refresh token rotates on every use, so all callers share one request.
  */
 export function refreshAccessToken(): Promise<string | null> {
   refreshing ??= requestAccessToken().finally(() => {
