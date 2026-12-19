@@ -3,7 +3,7 @@ export const BAR_HEIGHT = 68;
 /** Where bars stick: not on phones, and not where height is scarce. */
 export const STICKY = "@media (min-width: 600px) and (min-height: 500px)";
 
-/** How far the bar is tucked under the header; the sheet's line follows it. */
+/** How far the bar is tucked under the header. */
 const SHIFT_VARIABLE = "--sticky-bar-shift";
 
 /**

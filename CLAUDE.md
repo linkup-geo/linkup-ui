@@ -79,6 +79,8 @@ src/utils       pure helpers (error messages, post payloads, toasts, image URLs)
   menus), never on post cards, and only under `@media (hover: hover)`.
 - Pages use `PageColumn` (640 px). Lists sit in a `Sheet` after a `StickyBar`; on phones they run
   edge to edge with square corners. Pages opened from a list start with a `BackBar`.
+- A `Sheet`'s rounded top scrolls away. Once content scrolls under a `StickyBar`, the bar looks like a second row
+  of the header: white, with a line across the whole window.
 - Filters and tabs use `<StickyBar hideOnScroll>`; back buttons and search fields stay in view.
 - Check new UI from 320 px up, with a keyboard and with reduced motion.
 
