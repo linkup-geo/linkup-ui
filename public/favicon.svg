@@ -1,13 +1,1 @@
-<!-- "world-pin" from Tabler Icons (https://tabler.io/icons), MIT License, Copyright (c) 2020-2026 Paweł Kuna. See ASSETS.md. -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="7" fill="#2e7d32" />
-  <g transform="translate(4 4)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-  <path d="M20.972 11.291a9 9 0 1 0 -8.322 9.686" />
-  <path d="M3.6 9h16.8" />
-  <path d="M3.6 15h8.9" />
-  <path d="M11.5 3a17 17 0 0 0 0 18" />
-  <path d="M12.5 3a16.986 16.986 0 0 1 2.578 9.018" />
-  <path d="M21.121 20.121a3 3 0 1 0 -4.242 0c.418 .419 1.125 1.045 2.121 1.879c1.051 -.89 1.759 -1.516 2.121 -1.879" />
-  <path d="M19 18v.01" />
-  </g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><mask id="m"><path fill="#fff" d="M0 0h64v64H0z"/><path d="M47 60c-7-8-11.5-13-11.5-19.5a11.5 11.5 0 0 1 23 0C58.5 47 54 52 47 60z" stroke="#000" stroke-width="9"/></mask><g mask="url(#m)"><circle cx="29" cy="29" r="25" fill="#7cc9b5"/><g fill="none" stroke="#1a3c34" stroke-width="4.5"><ellipse cx="29" cy="29" rx="11" ry="25"/><path d="M4 29h50"/><circle cx="29" cy="29" r="25" stroke-width="5"/></g></g><path d="M47 60c-7-8-11.5-13-11.5-19.5a11.5 11.5 0 0 1 23 0C58.5 47 54 52 47 60z" fill="#f9b233" stroke="#1a3c34" stroke-width="3.5" stroke-linejoin="round"/><circle cx="47" cy="40.5" r="4" fill="#1a3c34"/></svg>
