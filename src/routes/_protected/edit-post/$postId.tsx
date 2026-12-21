@@ -13,6 +13,7 @@ import { useQuery } from "@tanstack/react-query";
 import { getPostById } from "@/api/posts";
 import PostsLoading from "@/components/posts/post-list/PostsLoading";
 import PostNotFound from "@/components/posts/post-list/PostNotFound";
+import { extractApiErrorMessage } from "@/utils/extractErrorMessage";
 
 export const Route = createFileRoute("/_protected/edit-post/$postId")({
   component: EditPostPage,
@@ -73,13 +74,13 @@ export default function EditPostPage() {
 
                 {isEditError && (
                   <Alert severity="error" sx={{ mb: 3 }}>
-                    Failed to update post. {editError?.response?.data ?? ""}
+                    Failed to update post. {extractApiErrorMessage(editError, "")}
                   </Alert>
                 )}
 
                 {isDeleteError && (
                   <Alert severity="error" sx={{ mb: 3 }}>
-                    Failed to update post. {deleteError?.response?.data ?? ""}
+                    Failed to delete post. {extractApiErrorMessage(deleteError, "")}
                   </Alert>
                 )}
 
