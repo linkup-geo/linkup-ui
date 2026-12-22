@@ -20,7 +20,7 @@ export default function AuthButton() {
   }
 
   return (
-    <RouterButton to="/login" variant="outlined" size="small">
+    <RouterButton to="/login" color="inherit" sx={{ whiteSpace: "nowrap" }}>
       Log in
     </RouterButton>
   );

@@ -35,7 +35,7 @@ export default function ContentField({
                 },
               },
             }}
-            sx={{ mb: 2 }}
+            sx={{ mb: 1 }}
           />
         );
       }}

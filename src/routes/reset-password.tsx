@@ -97,9 +97,10 @@ function ResetPasswordPage() {
           type="submit"
           fullWidth
           variant="contained"
+          size="large"
           loading={isPending}
           disabled={!token || isSuccess}
-          sx={{ mt: 2, py: 1.2 }}
+          sx={{ mt: 2 }}
         >
           Reset password
         </Button>

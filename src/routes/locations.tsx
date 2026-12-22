@@ -4,12 +4,18 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect } from "react";
 
 import { getDefaultLocation } from "@/api/geo";
+import PageColumn from "@/components/common/PageColumn";
 import StatusPage from "@/components/common/StatusPage";
 import Map from "@/components/posts/location/Map";
-import RadiusSelect from "@/components/posts/location/RadiusSelect";
+import RadiusCircle from "@/components/posts/location/RadiusCircle";
+import RadiusPicker from "@/components/posts/location/RadiusPicker";
 import FilteringTabs from "@/components/posts/post-list/FilteringTabs";
 import PostFeed from "@/components/posts/post-list/PostFeed";
-import { DEFAULT_RADIUS_KM, DEFAULT_ZOOM } from "@/constants/posts";
+import {
+  DEFAULT_RADIUS_KM,
+  DEFAULT_ZOOM,
+  RADIUS_OPTIONS_KM,
+} from "@/constants/posts";
 import { locationsSearchSchema } from "@/schemas/searchSchemas";
 
 export const Route = createFileRoute("/locations")({
@@ -56,35 +62,56 @@ function LocationsPage() {
           mapCenter={hasLocation ? [latitude, longitude] : undefined}
           handleSelect={async (point) => update(point)}
           zoom={DEFAULT_ZOOM}
-          boxStyles={{ height: { xs: 260, sm: 320 }, mb: 0 }}
-        />
-        <Box sx={{ position: "absolute", top: 10, right: 10, zIndex: 1000 }}>
-          <RadiusSelect
+          boxStyles={{ height: "clamp(220px, 45dvh, 440px)" }}
+        >
+          {hasLocation && (
+            <RadiusCircle center={[latitude, longitude]} radiusKm={radius} />
+          )}
+        </Map>
+        <Box
+          sx={{
+            position: "absolute",
+            top: 12,
+            right: { xs: 0, sm: 12 },
+            left: { xs: 0, sm: "auto" },
+            display: "flex",
+            justifyContent: "center",
+            pointerEvents: "none",
+            "& > *": { pointerEvents: "auto" },
+          }}
+        >
+          <RadiusPicker
             radius={radius}
             onChange={(next) => update({ radius: next })}
           />
         </Box>
       </Box>
 
-      <FilteringTabs sort={sort} setFilter={(next) => update({ sort: next })} />
-
-      <Box
-        sx={{ width: "100%", maxWidth: 650, mx: "auto", py: { xs: 2, sm: 4 } }}
-      >
+      <PageColumn>
+        <FilteringTabs
+          sort={sort}
+          setFilter={(next) => update({ sort: next })}
+        />
         {hasLocation ? (
           <PostFeed
             filters={{ sort, latitude, longitude, radius }}
             emptyTitle="No posts around here"
             emptyDescription="Try a bigger radius or another place on the map."
+            endTitle="That's everything around here"
+            endDescription={
+              radius < Math.max(...RADIUS_OPTIONS_KM)
+                ? "Try a bigger radius or another place on the map."
+                : "Try another place on the map."
+            }
           />
         ) : (
           <StatusPage
             icon={<TravelExploreOutlined />}
             title="Pick a place"
-            description="Click the map to see posts near that point."
+            description="Tap the map to see posts near that point."
           />
         )}
-      </Box>
+      </PageColumn>
     </>
   );
 }

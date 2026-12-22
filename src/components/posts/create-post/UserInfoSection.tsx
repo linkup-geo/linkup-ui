@@ -8,17 +8,10 @@ export default function UserInfoSection() {
   return (
     <>
       {user && (
-        <Box sx={{ display: "flex", alignItems: "center", gap: 2, mb: 3 }}>
-          <UserAvatar id={user.id} size={35} displayName={user.displayName} />
+        <Box sx={{ display: "flex", alignItems: "center", gap: 1.5, mb: 2 }}>
+          <UserAvatar id={user.id} size={36} displayName={user.displayName} />
           <Box>
-            <Typography
-              variant="subtitle1"
-              sx={{
-                fontWeight: 500,
-              }}
-            >
-              {user.displayName}
-            </Typography>
+            <Typography variant="subtitle1">{user.displayName}</Typography>
           </Box>
         </Box>
       )}

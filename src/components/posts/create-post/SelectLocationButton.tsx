@@ -1,48 +1,43 @@
-import CloseIcon from "@mui/icons-material/Close";
-import PlaceIcon from "@mui/icons-material/Place";
-import { Button } from "@mui/material";
+import { Close, PlaceOutlined } from "@mui/icons-material";
+import { Box, Button, IconButton } from "@mui/material";
 
 import type { PostLocation } from "@/types/post";
 
 type SelectLocationButtonProps = {
   location: PostLocation | null;
-  setLocation: React.Dispatch<React.SetStateAction<PostLocation | null>>;
-  setModalOpen: (value: React.SetStateAction<boolean>) => void;
+  /** Leave out when the location can't be removed. */
+  onRemove?: () => void;
+  setModalOpen: (value: boolean) => void;
 };
 
 export default function SelectLocationButton({
   location,
-  setLocation,
+  onRemove,
   setModalOpen,
 }: SelectLocationButtonProps) {
   return (
-    <Button
-      variant="outlined"
-      fullWidth
-      sx={{
-        my: 2,
-        justifyContent: "flex-start",
-        textTransform: "none",
-      }}
-      onClick={() => setModalOpen(true)}
-      endIcon={
-        location?.address && (
-          <CloseIcon
-            onClick={(e) => {
-              e.stopPropagation();
-              setLocation(null);
-            }}
-          />
-        )
-      }
-    >
-      {location?.address ? (
-        <>
-          <PlaceIcon sx={{ mr: 1 }} /> {location.address}
-        </>
-      ) : (
-        "Add location"
+    <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+      <Button
+        startIcon={<PlaceOutlined />}
+        onClick={() => setModalOpen(true)}
+        sx={{ minWidth: 0, justifyContent: "flex-start" }}
+      >
+        <Box
+          component="span"
+          sx={{
+            overflow: "hidden",
+            textOverflow: "ellipsis",
+            whiteSpace: "nowrap",
+          }}
+        >
+          {location ? location.address || "Place on the map" : "Add location"}
+        </Box>
+      </Button>
+      {location && onRemove && (
+        <IconButton aria-label="Remove location" onClick={onRemove}>
+          <Close fontSize="small" />
+        </IconButton>
       )}
-    </Button>
+    </Box>
   );
 }

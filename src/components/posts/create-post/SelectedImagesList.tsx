@@ -22,11 +22,11 @@ export default function SelectedImagesList({
   if (totalImages === 0) return null;
 
   return (
-    <Box sx={{ mb: 3 }}>
-      <Typography variant="subtitle2" sx={{ mb: 2 }}>
-        Images ({totalImages}/{MAX_IMAGES_COUNT})
+    <Box sx={{ mb: 2 }}>
+      <Typography variant="subtitle2" sx={{ mb: 1 }}>
+        Photos ({totalImages}/{MAX_IMAGES_COUNT})
       </Typography>
-      <Box sx={{ display: "flex", gap: 2, flexWrap: "wrap" }}>
+      <Box sx={{ display: "flex", gap: 1, flexWrap: "wrap" }}>
         {existingImages.map((photo, index) => (
           <Thumbnail
             key={photo.id}
@@ -76,8 +76,8 @@ function Thumbnail({ src, alt, onRemove }: ThumbnailProps) {
     <Box
       sx={{
         position: "relative",
-        width: 80,
-        height: 80,
+        width: 96,
+        height: 96,
         borderRadius: 1,
         overflow: "hidden",
         border: 1,

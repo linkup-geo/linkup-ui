@@ -1,12 +1,14 @@
 import { ArticleOutlined, CloudOffOutlined } from "@mui/icons-material";
-import { Box, Button, CircularProgress } from "@mui/material";
+import { Button } from "@mui/material";
 import type { ReactNode } from "react";
 import { useInView } from "react-intersection-observer";
 
+import RouteLoader from "@/components/common/RouteLoader";
 import StatusPage from "@/components/common/StatusPage";
 import { usePostList } from "@/hooks/usePostList";
 import type { PostListFilters } from "@/types/post";
 
+import FeedEnd from "./FeedEnd";
 import PostsList from "./PostsList";
 import PostsLoading from "./PostsLoading";
 
@@ -15,6 +17,9 @@ type PostFeedProps = {
   emptyTitle?: string;
   emptyDescription?: string;
   emptyAction?: ReactNode;
+  endTitle?: string;
+  endDescription?: string;
+  endAction?: ReactNode;
 };
 
 /** A post list that loads more as you scroll, with loading, empty and error states. */
@@ -23,8 +28,12 @@ export default function PostFeed({
   emptyTitle = "No posts here yet",
   emptyDescription,
   emptyAction,
+  endTitle = "No more posts",
+  endDescription,
+  endAction,
 }: PostFeedProps) {
   const {
+    data,
     posts,
     isPending,
     isError,
@@ -67,10 +76,14 @@ export default function PostFeed({
     <>
       <PostsList posts={posts} />
       {hasNextPage && <div ref={loadMoreRef} />}
-      {isFetchingNextPage && (
-        <Box sx={{ display: "flex", justifyContent: "center", py: 2 }}>
-          <CircularProgress size={28} />
-        </Box>
+      {isFetchingNextPage && <RouteLoader label="Loading more posts" />}
+      {/* A feed that fits on one page needs no finish line. */}
+      {!hasNextPage && data.pages.length > 1 && (
+        <FeedEnd
+          title={endTitle}
+          description={endDescription}
+          action={endAction}
+        />
       )}
     </>
   );

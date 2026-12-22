@@ -1,6 +1,4 @@
-import PersonAddIcon from "@mui/icons-material/PersonAdd";
-import PersonRemoveIcon from "@mui/icons-material/PersonRemove";
-import { Button, type ButtonProps } from "@mui/material";
+import { Button } from "@mui/material";
 
 import { useAuth } from "@/contexts/AuthProvider";
 import { useFollow } from "@/hooks/useFollow";
@@ -11,16 +9,15 @@ type FollowButtonProps = {
   isFollowed: boolean;
   /** Called after the server accepts the change. */
   onChange?: (isFollowed: boolean) => void;
-  showIcon?: boolean;
-} & Pick<ButtonProps, "size" | "sx">;
+  /** Filled, for a page's main action; lists use the quiet outline. */
+  prominent?: boolean;
+};
 
 export default function FollowButton({
   userId,
   isFollowed,
   onChange,
-  showIcon = false,
-  size = "small",
-  sx,
+  prominent = false,
 }: FollowButtonProps) {
   const { isLoggedIn } = useAuth();
   const follow = useFollow();
@@ -39,20 +36,15 @@ export default function FollowButton({
 
   return (
     <Button
-      variant={isFollowed ? "outlined" : "contained"}
-      size={size}
+      variant={prominent && !isFollowed ? "contained" : "outlined"}
+      size={prominent ? "medium" : "small"}
       disabled={follow.isPending}
       onClick={handleClick}
-      startIcon={
-        showIcon ? (
-          isFollowed ? (
-            <PersonRemoveIcon />
-          ) : (
-            <PersonAddIcon />
-          )
-        ) : undefined
-      }
-      sx={{ minWidth: 100, flexShrink: 0, ...sx }}
+      sx={{
+        minWidth: 104,
+        flexShrink: 0,
+        ...(isFollowed && { color: "text.secondary", borderColor: "divider" }),
+      }}
     >
       {isFollowed ? "Following" : "Follow"}
     </Button>

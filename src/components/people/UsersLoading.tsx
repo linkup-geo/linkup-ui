@@ -1,35 +1,23 @@
 import { Box, Skeleton } from "@mui/material";
 
-export default function UsersLoading({
-  cardCount = 10,
-}: {
-  cardCount?: number;
-}) {
-  return (
-    <Box sx={{ display: "flex", flexDirection: "column", gap: 1 }}>
-      {[...Array(cardCount)].map((_, i) => (
-        <Box
-          key={i}
-          sx={{
-            display: "flex",
-            alignItems: "center",
-            gap: 2,
-            px: 2,
-            py: 1.5,
-            borderBottom: "1px solid",
-            borderColor: "divider",
-          }}
-        >
-          <Skeleton variant="circular" width={42} height={42} />
-
-          <Box sx={{ flexGrow: 1 }}>
-            <Skeleton variant="text" width="60%" height={22} />
-            <Skeleton variant="text" width="40%" height={18} />
-          </Box>
-
-          <Skeleton variant="text" width={40} height={20} />
-        </Box>
-      ))}
+export default function UsersLoading({ cardCount }: { cardCount: number }) {
+  return Array.from({ length: cardCount }, (_, i) => (
+    <Box
+      key={i}
+      sx={{
+        display: "flex",
+        alignItems: "center",
+        gap: 1.5,
+        px: { xs: 2, sm: 3 },
+        py: 2,
+      }}
+    >
+      <Skeleton variant="circular" width={36} height={36} />
+      <Box sx={{ flex: 1 }}>
+        <Skeleton variant="text" width="40%" />
+        <Skeleton variant="text" width="25%" />
+      </Box>
+      <Skeleton variant="rounded" width={104} height={36} />
     </Box>
-  );
+  ));
 }

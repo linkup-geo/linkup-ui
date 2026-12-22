@@ -9,7 +9,12 @@ export default function AddNewPostButton() {
       to="/create-post"
       color="primary"
       aria-label="Create a post"
-      sx={{ position: "fixed", bottom: 24, right: 24 }}
+      sx={{
+        position: "fixed",
+        bottom: "calc(24px + env(safe-area-inset-bottom))",
+        right: "calc(24px + env(safe-area-inset-right))",
+        zIndex: 4,
+      }}
     >
       <Add />
     </Fab>

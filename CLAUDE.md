@@ -54,6 +54,21 @@ src/utils       pure helpers (error messages, FormData builders, toasts, image U
 - Every image, icon or font added to the app gets a row in `ASSETS.md` with its source and license.
   Only use assets with a clear permissive license.
 
+## Design
+
+- Colours, type and radii live in `src/theme.ts`. Three radii only: `RADIUS.surface` (24 px: feeds,
+  cards, dialogs), `RADIUS.control` (12 px: buttons, fields, photos, menus), `RADIUS.pill` (filters).
+  In `sx`, `borderRadius: 1` is 12 px and `2` is 24 px.
+- In a rounded corner, content sits 24 px from both edges (`Sheet` and cards handle this), so avatars
+  follow the curve. List rows use 16 px vertical and 24 px horizontal padding.
+- Surfaces are flat: a 1 px `divider` border, no shadows. Spacing steps are 4, 8, 12, 16 and 24 px.
+- Hover is `action.hover` and selection is `action.selected`, on compact rows only (people, places,
+  menus), never on post cards, and only under `@media (hover: hover)`.
+- Pages use `PageColumn` (640 px). Lists sit in a `Sheet` after a `StickyBar`; on phones they run
+  edge to edge with square corners. Pages opened from a list start with a `BackBar`.
+- Filters and tabs use `<StickyBar hideOnScroll>`; back buttons and search fields stay in view.
+- Check new UI from 320 px up, with a keyboard and with reduced motion.
+
 ## Auth
 
 - The access token lives in memory (`src/api/token.ts`); the refresh token is an http-only cookie

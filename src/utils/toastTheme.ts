@@ -1,10 +1,13 @@
 import type { Theme } from "@mui/material/styles";
 
+import { RADIUS } from "@/theme";
+
 export const getToastStyle = (theme: Theme) => ({
   background: theme.palette.toast.main,
   color: theme.palette.toast.contrastText,
   border: `1px solid ${theme.palette.toast.dark}`,
-  boxShadow: "0 4px 12px rgba(255, 193, 7, 0.25)",
+  boxShadow: "none",
+  borderRadius: RADIUS.control,
   fontFamily: theme.typography.fontFamily,
   fontSize: theme.typography.body2.fontSize,
   fontWeight: 500,

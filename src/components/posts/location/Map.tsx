@@ -1,4 +1,5 @@
 import { Box, type SxProps, type Theme } from "@mui/material";
+import type { ReactNode } from "react";
 import { MapContainer } from "react-leaflet";
 
 import OsmTileLayer from "@/components/maps/OsmTileLayer";
@@ -14,6 +15,8 @@ export type MapProps = {
   zoom: number;
   mapStyles?: React.CSSProperties;
   boxStyles?: SxProps<Theme>;
+  /** Extra map layers. */
+  children?: ReactNode;
 };
 
 export default function Map({
@@ -22,9 +25,10 @@ export default function Map({
   zoom,
   mapStyles = { height: "100%", width: "100%" },
   boxStyles,
+  children,
 }: MapProps) {
   return (
-    <Box sx={{ height: 400, mb: 2, ...boxStyles }}>
+    <Box sx={{ height: 400, isolation: "isolate", ...boxStyles }}>
       <MapContainer
         center={mapCenter ?? LOCATION_DEFAULT_COORDINATES}
         zoom={zoom}
@@ -32,7 +36,8 @@ export default function Map({
       >
         <OsmTileLayer />
         {mapCenter && <MapUpdater center={mapCenter} />}
-        {<LocationMarker onSelect={handleSelect} position={mapCenter} />}
+        <LocationMarker onSelect={handleSelect} position={mapCenter} />
+        {children}
       </MapContainer>
     </Box>
   );

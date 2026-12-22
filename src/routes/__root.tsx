@@ -34,7 +34,7 @@ function RootLayout() {
       <HeadContent />
       <Box
         sx={{
-          minHeight: "100vh",
+          minHeight: "100dvh",
           display: "flex",
           flexDirection: "column",
           bgcolor: "background.default",
@@ -43,7 +43,13 @@ function RootLayout() {
         <Header />
         <Box
           component="main"
-          sx={{ flexGrow: 1, display: "flex", flexDirection: "column" }}
+          sx={{
+            flexGrow: 1,
+            display: "flex",
+            flexDirection: "column",
+            pl: "env(safe-area-inset-left)",
+            pr: "env(safe-area-inset-right)",
+          }}
         >
           <Outlet />
         </Box>

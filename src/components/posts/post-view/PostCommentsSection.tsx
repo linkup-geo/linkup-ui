@@ -16,54 +16,50 @@ export default function PostCommentsSection({ postId }: { postId: string }) {
   const { data: comments, isPending, isError } = useComments(postId);
 
   return (
-    <Box
-      component="section"
-      aria-label="Comments"
-      sx={{ px: { xs: 2, sm: 0 }, pb: 4 }}
-    >
-      <Typography
-        variant="h6"
-        component="h2"
-        sx={{ mt: { xs: 2, md: 0 }, mb: 1 }}
+    <Box component="section" aria-label="Comments">
+      <Box
+        sx={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          gap: 2,
+          px: { xs: 2, sm: 3 },
+          py: 1.5,
+          borderTop: 1,
+          borderColor: "divider",
+        }}
       >
-        Comments
-      </Typography>
-
-      {user ? (
-        <CommentInput postId={postId} user={user} />
-      ) : (
-        <Box
-          sx={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            gap: 2,
-            p: 2,
-            mb: 2,
-            borderRadius: 2,
-            bgcolor: "action.hover",
-          }}
-        >
-          <Typography variant="body2">
-            Log in to join the conversation.
-          </Typography>
-          <RouterButton
-            to="/login"
-            search={{ redirect: location.href }}
-            size="small"
-            variant="contained"
-          >
-            Log in
-          </RouterButton>
-        </Box>
-      )}
+        {user ? (
+          <CommentInput postId={postId} user={user} />
+        ) : (
+          <>
+            <Typography variant="body2" sx={{ color: "text.secondary" }}>
+              Log in to join the conversation.
+            </Typography>
+            <RouterButton
+              to="/login"
+              search={{ redirect: location.href }}
+              size="small"
+              variant="contained"
+              sx={{ flexShrink: 0 }}
+            >
+              Log in
+            </RouterButton>
+          </>
+        )}
+      </Box>
 
       {isPending ? (
         Array.from({ length: 3 }, (_, i) => (
-          <Skeleton key={i} variant="rounded" height={64} sx={{ my: 1.5 }} />
+          <Skeleton
+            key={i}
+            variant="rounded"
+            height={44}
+            sx={{ mx: { xs: 2, sm: 3 }, my: 1.5 }}
+          />
         ))
       ) : isError ? (
-        <Typography sx={{ color: "error.main", py: 2 }}>
+        <Typography sx={{ color: "error.main", px: { xs: 2, sm: 3 }, pb: 2 }}>
           Couldn't load the comments.
         </Typography>
       ) : comments.length === 0 ? (

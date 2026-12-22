@@ -1,27 +1,22 @@
 import {
   ChatBubbleOutlineOutlined,
-  Edit,
+  EditOutlined,
   Favorite,
   FavoriteBorder,
   PlaceOutlined,
 } from "@mui/icons-material";
-import {
-  Box,
-  Card,
-  CardContent,
-  IconButton,
-  type SxProps,
-  type Theme,
-  Typography,
-} from "@mui/material";
-import { format, formatDistanceToNow } from "date-fns";
+import { Box, IconButton, Typography } from "@mui/material";
+import { format } from "date-fns";
 import { memo } from "react";
 
 import UserAvatar from "@/components/auth/UserAvatar";
 import { RouterIconButton, RouterLink } from "@/components/common/RouterLinks";
 import { useAuth } from "@/contexts/AuthProvider";
 import { usePostLike } from "@/hooks/usePostLike";
+import { RADIUS } from "@/theme";
 import type { Post } from "@/types/post";
+import { plural } from "@/utils/plural";
+import { shortTimeAgo } from "@/utils/shortTimeAgo";
 import { showApiError, showLoginRequired } from "@/utils/toasts";
 
 import PostPhotos from "./PostPhotos";
@@ -30,16 +25,34 @@ type PostCardProps = {
   post: Post;
   /** Make the whole card a link to the post page. */
   linkToPost?: boolean;
-  sx?: SxProps<Theme>;
+  /** The first card has no divider. */
+  isFirst?: boolean;
 };
 
 // Interactive parts sit above the card-wide link so they keep working.
 const ABOVE_LINK = { position: "relative", zIndex: 1 } as const;
 
-function PostCard({ post, linkToPost = true, sx }: PostCardProps) {
+const ELLIPSIS = {
+  overflow: "hidden",
+  textOverflow: "ellipsis",
+  whiteSpace: "nowrap",
+} as const;
+
+const ACTION = {
+  ...ABOVE_LINK,
+  gap: 0.75,
+  minWidth: 40,
+  height: 40,
+  px: 1,
+  borderRadius: RADIUS.pill,
+  typography: "caption",
+} as const;
+
+function PostCard({ post, linkToPost = true, isFirst = false }: PostCardProps) {
   const { user } = useAuth();
   const like = usePostLike();
   const isOwn = user?.id === post.author.id;
+  const createdAt = new Date(post.createdAt);
   const author = isOwn
     ? ({ to: "/profile" } as const)
     : ({ to: "/users/$userId", params: { userId: post.author.id } } as const);
@@ -53,12 +66,17 @@ function PostCard({ post, linkToPost = true, sx }: PostCardProps) {
   };
 
   return (
-    <Card
+    <Box
       component="article"
       sx={{
         position: "relative",
-        "&:hover": linkToPost ? { bgcolor: "action.hover" } : undefined,
-        ...sx,
+        display: "flex",
+        gap: 1.5,
+        px: { xs: 2, sm: 3 },
+        pt: 2,
+        pb: 1,
+        borderTop: isFirst ? 0 : 1,
+        borderColor: "divider",
       }}
     >
       {linkToPost && (
@@ -66,155 +84,127 @@ function PostCard({ post, linkToPost = true, sx }: PostCardProps) {
           to="/posts/$postId"
           params={{ postId: post.id }}
           aria-label={`Open post by ${post.author.displayName}`}
-          sx={{ position: "absolute", inset: 0 }}
+          sx={{
+            position: "absolute",
+            inset: 0,
+            "&:focus-visible": { outlineOffset: -4, borderRadius: 1 },
+          }}
         />
       )}
 
-      <CardContent
-        sx={{ display: "flex", gap: 1.5, px: { xs: 2, sm: 3 }, pb: 1 }}
+      <RouterLink
+        {...author}
+        aria-hidden
+        tabIndex={-1}
+        sx={{ ...ABOVE_LINK, alignSelf: "flex-start" }}
       >
-        <RouterLink {...author} aria-hidden tabIndex={-1} sx={ABOVE_LINK}>
-          <UserAvatar
-            id={post.author.id}
-            size={40}
-            displayName={post.author.displayName}
-          />
-        </RouterLink>
+        <UserAvatar
+          id={post.author.id}
+          size={36}
+          displayName={post.author.displayName}
+        />
+      </RouterLink>
 
-        <Box sx={{ flexGrow: 1, minWidth: 0 }}>
-          <Box
-            sx={{
-              display: "flex",
-              alignItems: "baseline",
-              gap: 0.75,
-              minWidth: 0,
-            }}
+      <Box sx={{ flex: 1, minWidth: 0 }}>
+        <Box sx={{ display: "flex", alignItems: "baseline", gap: 1 }}>
+          <RouterLink
+            {...author}
+            variant="subtitle1"
+            noWrap
+            sx={{ ...ABOVE_LINK, "&:hover": { textDecoration: "underline" } }}
           >
-            <RouterLink
-              {...author}
-              variant="subtitle2"
-              noWrap
-              sx={{
-                ...ABOVE_LINK,
-                fontWeight: 600,
-                color: "text.primary",
-                textDecoration: "none",
-                "&:hover": { textDecoration: "underline" },
-              }}
-            >
-              {post.author.displayName}
-            </RouterLink>
-            <Typography
-              component="time"
-              dateTime={post.createdAt}
-              title={format(new Date(post.createdAt), "PPpp")}
-              variant="caption"
-              sx={{ color: "text.secondary", flexShrink: 0 }}
-            >
-              {formatDistanceToNow(new Date(post.createdAt), {
-                addSuffix: true,
-              })}
-            </Typography>
-          </Box>
-
-          {post.address && post.latitude != null && post.longitude != null && (
-            <RouterLink
-              to="/locations"
-              search={{
-                latitude: post.latitude,
-                longitude: post.longitude,
-                radius: 0.1,
-              }}
-              variant="caption"
-              noWrap
-              sx={{
-                ...ABOVE_LINK,
-                display: "flex",
-                alignItems: "center",
-                gap: 0.25,
-                width: "fit-content",
-                maxWidth: "100%",
-                color: "text.secondary",
-                textDecoration: "none",
-                "&:hover": { color: "primary.main" },
-              }}
-            >
-              <PlaceOutlined sx={{ fontSize: 14 }} />
-              {post.address}
-            </RouterLink>
-          )}
-
+            {post.author.displayName}
+          </RouterLink>
           <Typography
-            variant="body2"
-            sx={{ mt: 0.75, whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}
+            component="time"
+            dateTime={post.createdAt}
+            title={format(createdAt, "PPpp")}
+            variant="caption"
+            sx={{ color: "text.secondary", flexShrink: 0 }}
           >
-            {post.content}
+            {shortTimeAgo(createdAt)}
           </Typography>
+        </Box>
 
-          {post.photos.length > 0 && (
-            <Box sx={{ ...ABOVE_LINK, mt: 1.5 }}>
-              <PostPhotos photos={post.photos} />
-            </Box>
-          )}
-
-          <Box
+        {post.address && post.latitude != null && post.longitude != null && (
+          <RouterLink
+            to="/locations"
+            search={{
+              latitude: post.latitude,
+              longitude: post.longitude,
+              radius: 0.1,
+            }}
+            variant="caption"
+            title={post.address}
             sx={{
+              ...ABOVE_LINK,
               display: "flex",
               alignItems: "center",
               gap: 0.5,
-              mt: 1,
-              ml: -1,
+              width: "fit-content",
+              maxWidth: "100%",
+              color: "text.secondary",
+              "&:hover": { textDecoration: "underline" },
             }}
           >
-            <IconButton
-              size="small"
-              onClick={handleLike}
-              color={post.isLikedByCurrentUser ? "error" : "default"}
-              aria-label={post.isLikedByCurrentUser ? "Unlike" : "Like"}
-              aria-pressed={post.isLikedByCurrentUser}
-              sx={ABOVE_LINK}
-            >
-              {post.isLikedByCurrentUser ? (
-                <Favorite fontSize="small" />
-              ) : (
-                <FavoriteBorder fontSize="small" />
-              )}
-            </IconButton>
-            <Typography
-              variant="caption"
-              sx={{ color: "text.secondary", minWidth: 16 }}
-            >
-              {post.reactionCount}
-            </Typography>
+            <PlaceOutlined sx={{ fontSize: 14, ml: "-2px" }} />
+            <Box component="span" sx={{ minWidth: 0, ...ELLIPSIS }}>
+              {post.address}
+            </Box>
+          </RouterLink>
+        )}
 
-            <RouterIconButton
-              to="/posts/$postId"
-              params={{ postId: post.id }}
-              size="small"
-              aria-label={`${post.commentCount} ${post.commentCount === 1 ? "comment" : "comments"}`}
-              sx={{ ...ABOVE_LINK, ml: 1 }}
-            >
-              <ChatBubbleOutlineOutlined fontSize="small" />
-            </RouterIconButton>
-            <Typography variant="caption" sx={{ color: "text.secondary" }}>
-              {post.commentCount}
-            </Typography>
+        <Typography
+          sx={{ mt: 0.5, whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}
+        >
+          {post.content}
+        </Typography>
 
-            {isOwn && (
-              <RouterIconButton
-                to="/edit-post/$postId"
-                params={{ postId: post.id }}
-                size="small"
-                aria-label="Edit post"
-                sx={{ ...ABOVE_LINK, ml: "auto" }}
-              >
-                <Edit fontSize="small" />
-              </RouterIconButton>
-            )}
+        {post.photos.length > 0 && (
+          <Box sx={{ ...ABOVE_LINK, mt: 1.5 }}>
+            <PostPhotos photos={post.photos} />
           </Box>
+        )}
+
+        <Box sx={{ display: "flex", alignItems: "center", mt: 0.5, ml: -1 }}>
+          <IconButton
+            onClick={handleLike}
+            color={post.isLikedByCurrentUser ? "error" : "default"}
+            aria-label={`${post.isLikedByCurrentUser ? "Unlike" : "Like"}, ${plural(post.reactionCount, "like")}`}
+            aria-pressed={post.isLikedByCurrentUser}
+            sx={ACTION}
+          >
+            {post.isLikedByCurrentUser ? (
+              <Favorite fontSize="small" />
+            ) : (
+              <FavoriteBorder fontSize="small" />
+            )}
+            {post.reactionCount}
+          </IconButton>
+
+          <RouterIconButton
+            to="/posts/$postId"
+            params={{ postId: post.id }}
+            aria-label={plural(post.commentCount, "comment")}
+            sx={ACTION}
+          >
+            <ChatBubbleOutlineOutlined fontSize="small" />
+            {post.commentCount}
+          </RouterIconButton>
+
+          {isOwn && (
+            <RouterIconButton
+              to="/edit-post/$postId"
+              params={{ postId: post.id }}
+              aria-label="Edit post"
+              sx={{ ...ACTION, ml: "auto", mr: -1 }}
+            >
+              <EditOutlined fontSize="small" />
+            </RouterIconButton>
+          )}
         </Box>
-      </CardContent>
-    </Card>
+      </Box>
+    </Box>
   );
 }
 

@@ -6,7 +6,12 @@ export default function EmailVerificationCall() {
   return (
     <Alert
       severity="warning"
-      sx={{ mb: 2, alignItems: "center" }}
+      sx={{
+        mt: { xs: 2, sm: 0 },
+        mb: 2,
+        mx: { xs: 2, sm: 0 },
+        alignItems: "center",
+      }}
       action={
         <RouterButton to="/verify-email" color="inherit" size="small">
           Verify
