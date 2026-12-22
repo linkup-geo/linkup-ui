@@ -1,72 +1,55 @@
-import GoogleAuthButton from "@/components/auth/GoogleAuthButton";
-import { useAuth } from "@/contexts/AuthProvider";
-import { Box, Card, CardContent, Typography, Alert, Divider } from "@mui/material";
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import ErrorOutlineIcon from "@mui/icons-material/ErrorOutline";
-import LoginForm from "@/components/auth/LoginForm";
-import AuthPrompt from "@/components/auth/AuthPrompt";
+import { Alert, Divider } from "@mui/material";
 import { useMutation } from "@tanstack/react-query";
+import { createFileRoute, useRouter } from "@tanstack/react-router";
+import { z } from "zod";
+
 import { login } from "@/api/auth";
-import Header from "@/components/auth/Header";
+import AuthCard from "@/components/auth/AuthCard";
+import AuthPrompt from "@/components/auth/AuthPrompt";
+import GoogleAuthButton from "@/components/auth/GoogleAuthButton";
+import LoginForm from "@/components/auth/LoginForm";
+import { useAuth } from "@/contexts/AuthProvider";
 import { extractApiErrorMessage } from "@/utils/extractErrorMessage";
-import { useEffect } from "react";
 
 export const Route = createFileRoute("/_guest-only/login")({
+  validateSearch: z.object({
+    redirect: z.string().optional().catch(undefined),
+  }),
+  head: () => ({ meta: [{ title: "Log in · LinkUp" }] }),
   component: LoginPage,
 });
 
 function LoginPage() {
-  const navigate = useNavigate();
-  const { token, setToken } = useAuth();
+  const { redirect } = Route.useSearch();
+  const router = useRouter();
+  const { logIn } = useAuth();
 
-  const {
-    mutate: handleLogin,
-    isError,
-    isPending,
-    error,
-  } = useMutation({
-    mutationFn: (payload: LoginPayload) => login(payload),
-    onSuccess: (data) => {
-      setToken(data);
-    },
-    onError: (error: any) => {
-      console.log(error);
+  const { mutate, isPending, isError, error } = useMutation({
+    mutationFn: login,
+    onSuccess: (accessToken) => {
+      logIn(accessToken);
+      // Only follow redirects within the app.
+      if (redirect?.startsWith("/")) router.history.push(redirect);
+      else router.navigate({ to: "/profile" });
     },
   });
 
-  useEffect(() => {
-    if (token) {
-      navigate({ to: "/profile" });
-    }
-  }, [token, navigate]);
-
   return (
-    <Box sx={{ minHeight: "100vh", display: "flex", flexDirection: "column", gap: 1 }}>
-      <Header />
-      <Box display="flex" justifyContent="center" alignItems="center" px={2} flexGrow={1}>
-        <Card sx={{ maxWidth: 400, width: "100%", p: 2 }}>
-          <CardContent>
-            <Typography variant="h2" align="center" gutterBottom>
-              Login
-            </Typography>
-
-            {isError && (
-              <Alert icon={<ErrorOutlineIcon fontSize="inherit" />} severity="error">
-                {extractApiErrorMessage(error, "Failed to login")}
-              </Alert>
-            )}
-
-            <GoogleAuthButton />
-
-            <Divider sx={{ my: 2 }}>or</Divider>
-
-            <LoginForm onSubmit={handleLogin} isPending={isPending} />
-
-            <AuthPrompt text="Don't have an account?" linkText="Register" to="/register" />
-            <AuthPrompt linkText="Forgot Password?" to="/forgot-password" />
-          </CardContent>
-        </Card>
-      </Box>
-    </Box>
+    <AuthCard title="Log in">
+      {isError && (
+        <Alert severity="error">
+          {extractApiErrorMessage(error, "Failed to log in")}
+        </Alert>
+      )}
+      <GoogleAuthButton />
+      <Divider>or</Divider>
+      <LoginForm onSubmit={mutate} isPending={isPending} />
+      <AuthPrompt
+        text="Don't have an account?"
+        linkText="Register"
+        to="/register"
+      />
+      <AuthPrompt linkText="Forgot your password?" to="/forgot-password" />
+    </AuthCard>
   );
 }

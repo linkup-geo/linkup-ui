@@ -1,8 +1,10 @@
-import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { registerSchema, type RegisterFormData } from "@/schemas/authSchemas";
-import { TextField, Button, Box } from "@mui/material";
+import { Box, Button, TextField } from "@mui/material";
 import { useState } from "react";
+import { Controller, useForm } from "react-hook-form";
+
+import { type RegisterFormData, registerSchema } from "@/schemas/authSchemas";
+
 import PasswordField from "./PasswordInput";
 
 type RegisterFormProps = {
@@ -10,7 +12,10 @@ type RegisterFormProps = {
   isPending: boolean;
 };
 
-export default function RegisterForm({ onSubmit, isPending }: RegisterFormProps) {
+export default function RegisterForm({
+  onSubmit,
+  isPending,
+}: RegisterFormProps) {
   const {
     handleSubmit,
     control,
@@ -77,8 +82,14 @@ export default function RegisterForm({ onSubmit, isPending }: RegisterFormProps)
         setShowPassword={setShowPassword}
       />
 
-      <Button type="submit" fullWidth variant="contained" disabled={isPending} sx={{ mt: 2, py: 1.2, borderRadius: 2 }}>
-        Register
+      <Button
+        type="submit"
+        fullWidth
+        variant="contained"
+        loading={isPending}
+        sx={{ mt: 2, py: 1.2, borderRadius: 2 }}
+      >
+        Create account
       </Button>
     </Box>
   );

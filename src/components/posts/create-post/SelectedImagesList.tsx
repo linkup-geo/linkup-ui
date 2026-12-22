@@ -1,7 +1,9 @@
-import { MAX_IMAGES_COUNT } from "@/constants/posts";
 import { Close } from "@mui/icons-material";
-import { Box, Typography, IconButton } from "@mui/material";
+import { Box, IconButton, Typography } from "@mui/material";
 import { useEffect, useState } from "react";
+
+import { MAX_IMAGES_COUNT } from "@/constants/posts";
+import type { PostPhoto } from "@/types/post";
 
 type SelectedImagesProps = {
   selectedImages: File[];
@@ -12,119 +14,97 @@ type SelectedImagesProps = {
 
 export default function SelectedImagesList({
   selectedImages,
-  existingImages,
+  existingImages = [],
   handleRemoveSelectedImage,
-  handleRemoveExistingImage = () => {},
+  handleRemoveExistingImage,
 }: SelectedImagesProps) {
-  const [localExistingImages, setLocalExistingImages] = useState<PostPhoto[] | undefined>(existingImages);
-  const totalImages = selectedImages.length + (localExistingImages?.length ?? 0);
-
-  useEffect(() => {
-    setLocalExistingImages(existingImages);
-  }, [existingImages]);
-
-  const onRemoveExistingImage = (publicId: string) => {
-    setLocalExistingImages((prev) => prev?.filter((image) => image.publicId != publicId));
-    handleRemoveExistingImage(publicId);
-  };
+  const totalImages = selectedImages.length + existingImages.length;
+  if (totalImages === 0) return null;
 
   return (
-    <>
-      {totalImages > 0 && (
-        <Box sx={{ mb: 3 }}>
-          <Typography variant="subtitle2" sx={{ mb: 2 }}>
-            Selected Images ({totalImages}/{MAX_IMAGES_COUNT})
-          </Typography>
-          <Box sx={{ display: "flex", gap: 2, flexWrap: "wrap" }}>
-            {/* Existing images */}
-            {localExistingImages &&
-              localExistingImages.map((postPhoto) => (
-                <Box
-                  key={postPhoto.id}
-                  sx={{
-                    position: "relative",
-                    width: 80,
-                    height: 80,
-                    borderRadius: 1,
-                    overflow: "hidden",
-                    border: "1px solid",
-                    borderColor: "divider",
-                  }}
-                >
-                  <Box
-                    component="img"
-                    src={postPhoto.url}
-                    alt={`Existing ${postPhoto.id}`}
-                    style={{
-                      width: "100%",
-                      height: "100%",
-                      objectFit: "cover",
-                    }}
-                  />
-                  <IconButton
-                    size="small"
-                    onClick={() => onRemoveExistingImage(postPhoto.publicId)}
-                    sx={{
-                      position: "absolute",
-                      top: 2,
-                      right: 2,
-                      bgcolor: "rgba(0, 0, 0, 0.6)",
-                      color: "white",
-                      "&:hover": {
-                        bgcolor: "rgba(0, 0, 0, 0.8)",
-                      },
-                    }}
-                  >
-                    <Close fontSize="small" />
-                  </IconButton>
-                </Box>
-              ))}
+    <Box sx={{ mb: 3 }}>
+      <Typography variant="subtitle2" sx={{ mb: 2 }}>
+        Images ({totalImages}/{MAX_IMAGES_COUNT})
+      </Typography>
+      <Box sx={{ display: "flex", gap: 2, flexWrap: "wrap" }}>
+        {existingImages.map((photo, index) => (
+          <Thumbnail
+            key={photo.id}
+            src={photo.url}
+            alt={`Photo ${index + 1}`}
+            onRemove={() => handleRemoveExistingImage?.(photo.publicId)}
+          />
+        ))}
+        {selectedImages.map((file, index) => (
+          <FileThumbnail
+            key={`${file.name}-${file.lastModified}-${index}`}
+            file={file}
+            alt={`New photo ${index + 1}`}
+            onRemove={() => handleRemoveSelectedImage(index)}
+          />
+        ))}
+      </Box>
+    </Box>
+  );
+}
 
-            {/* New selected images */}
-            {selectedImages.map((file, index) => (
-              <Box
-                key={`new-${index}`}
-                sx={{
-                  position: "relative",
-                  width: 80,
-                  height: 80,
-                  borderRadius: 1,
-                  overflow: "hidden",
-                  border: "1px solid",
-                  borderColor: "divider",
-                }}
-              >
-                <Box
-                  component="img"
-                  src={URL.createObjectURL(file)}
-                  alt={`Selected ${index + 1}`}
-                  style={{
-                    width: "100%",
-                    height: "100%",
-                    objectFit: "cover",
-                  }}
-                />
-                <IconButton
-                  size="small"
-                  onClick={() => handleRemoveSelectedImage(index)}
-                  sx={{
-                    position: "absolute",
-                    top: 2,
-                    right: 2,
-                    bgcolor: "rgba(0, 0, 0, 0.6)",
-                    color: "white",
-                    "&:hover": {
-                      bgcolor: "rgba(0, 0, 0, 0.8)",
-                    },
-                  }}
-                >
-                  <Close fontSize="small" />
-                </IconButton>
-              </Box>
-            ))}
-          </Box>
-        </Box>
-      )}
-    </>
+/** Previews a local file, releasing its object URL when it goes away. */
+function FileThumbnail({
+  file,
+  ...props
+}: { file: File } & Omit<ThumbnailProps, "src">) {
+  const [src, setSrc] = useState<string>();
+
+  useEffect(() => {
+    const url = URL.createObjectURL(file);
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- the URL must be created and revoked together
+    setSrc(url);
+    return () => URL.revokeObjectURL(url);
+  }, [file]);
+
+  return src ? <Thumbnail src={src} {...props} /> : null;
+}
+
+type ThumbnailProps = {
+  src: string;
+  alt: string;
+  onRemove: () => void;
+};
+
+function Thumbnail({ src, alt, onRemove }: ThumbnailProps) {
+  return (
+    <Box
+      sx={{
+        position: "relative",
+        width: 80,
+        height: 80,
+        borderRadius: 1,
+        overflow: "hidden",
+        border: 1,
+        borderColor: "divider",
+      }}
+    >
+      <Box
+        component="img"
+        src={src}
+        alt={alt}
+        sx={{ width: "100%", height: "100%", objectFit: "cover" }}
+      />
+      <IconButton
+        size="small"
+        aria-label={`Remove ${alt.toLowerCase()}`}
+        onClick={onRemove}
+        sx={{
+          position: "absolute",
+          top: 2,
+          right: 2,
+          bgcolor: "rgba(0, 0, 0, 0.6)",
+          color: "common.white",
+          "&:hover": { bgcolor: "rgba(0, 0, 0, 0.8)" },
+        }}
+      >
+        <Close fontSize="small" />
+      </IconButton>
+    </Box>
   );
 }

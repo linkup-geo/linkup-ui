@@ -1,106 +1,88 @@
-import { createContext, useContext, useEffect, useLayoutEffect, useState, type ReactNode } from "react";
-import type { InternalAxiosRequestConfig } from "axios";
-import { apiClient } from "@/api/clients";
-import { getCurrentUser, refreshToken } from "@/api/auth";
-import CircularProgress from "@mui/material/CircularProgress";
-import { useQuery } from "@tanstack/react-query";
-import Box from "@mui/material/Box";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import {
+  createContext,
+  type ReactNode,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+  useSyncExternalStore,
+} from "react";
+
+import { getCurrentUser, logout as logoutRequest } from "@/api/auth";
+import { queryKeys } from "@/api/queryKeys";
+import { refreshAccessToken } from "@/api/refresh";
+import {
+  getAccessToken,
+  setAccessToken,
+  subscribeToAccessToken,
+} from "@/api/token";
+import SplashScreen from "@/components/common/SplashScreen";
+import type { CurrentUser } from "@/types/user";
 
 export type AuthContextType = {
-  user: User | undefined;
-  token: string | null;
+  user: CurrentUser | undefined;
+  isLoggedIn: boolean;
   isUserLoading: boolean;
-  checkedAuth: boolean;
-  setToken: React.Dispatch<React.SetStateAction<string | null>>;
+  /** Stores the access token returned by login, register or a refresh. */
+  logIn: (accessToken: string) => void;
+  logOut: () => Promise<void>;
 };
-
-interface CustomAxiosRequestConfig extends InternalAxiosRequestConfig {
-  _retry?: boolean;
-}
 
 const AuthContext = createContext<AuthContextType | null>(null);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const [token, setToken] = useState<string | null>(null);
-  const [checkedAuth, setCheckedAuth] = useState(false);
+  const queryClient = useQueryClient();
+  const [checkedSession, setCheckedSession] = useState(false);
+  const token = useSyncExternalStore(subscribeToAccessToken, getAccessToken);
 
+  // Restore the session from the refresh cookie before rendering the app.
   useEffect(() => {
-    const refresh = async () => {
-      const { success, data: accessToken } = await refreshToken();
-      if (success && accessToken) {
-        setToken(accessToken);
-      }
-      setCheckedAuth(true);
-    };
-
-    refresh();
+    refreshAccessToken().then((accessToken) => {
+      setAccessToken(accessToken);
+      setCheckedSession(true);
+    });
   }, []);
 
   const { data: user, isLoading: isUserLoading } = useQuery({
-    queryKey: ["me", token],
+    queryKey: queryKeys.me,
     queryFn: getCurrentUser,
     enabled: !!token,
-    retry: false,
   });
 
-  useLayoutEffect(() => {
-    const authInterceptor = apiClient.interceptors.request.use(
-      (config: CustomAxiosRequestConfig): InternalAxiosRequestConfig => {
-        if (!config._retry && token) config.headers.Authorization = `Bearer ${token}`;
-
-        return config;
-      }
-    );
-    return () => apiClient.interceptors.request.eject(authInterceptor);
-  }, [token]);
-
-  useLayoutEffect(() => {
-    const refreshInterceptor = apiClient.interceptors.response.use(
-      (response) => response,
-      async (error) => {
-        const originalRequest = error.config;
-
-        if (originalRequest.url?.includes("/auth/refresh-token")) {
-          return Promise.reject(error);
-        }
-
-        if (error.response?.status === 401 && !originalRequest._retry) {
-          originalRequest._retry = true;
-
-          const { success, data: accessToken } = await refreshToken();
-          if (success && accessToken) {
-            setToken(accessToken);
-            originalRequest.headers.Authorization = `Bearer ${accessToken}`;
-            return apiClient(originalRequest);
-          } else {
-            setToken(null);
-          }
-        }
-
-        return Promise.reject(error);
-      }
-    );
-
-    return () => apiClient.interceptors.response.eject(refreshInterceptor);
-  }, []);
-
-  if (!checkedAuth) {
-    return (
-      <Box sx={{ display: "flex", justifyContent: "center", alignItems: "center", height: "50vh" }}>
-        <CircularProgress />
-      </Box>
-    );
-  }
-
-  return (
-    <AuthContext.Provider value={{ user, setToken, token, isUserLoading, checkedAuth }}>
-      {children}
-    </AuthContext.Provider>
+  const logIn = useCallback(
+    (accessToken: string) => {
+      setAccessToken(accessToken);
+      // Data loaded while logged out (likes, follows) is now stale.
+      queryClient.invalidateQueries();
+    },
+    [queryClient],
   );
+
+  const logOut = useCallback(async () => {
+    try {
+      await logoutRequest();
+    } finally {
+      setAccessToken(null);
+      // Nothing of the previous user's data may stay in the cache.
+      queryClient.clear();
+    }
+  }, [queryClient]);
+
+  const value = useMemo(
+    () => ({ user, isLoggedIn: !!token, isUserLoading, logIn, logOut }),
+    [user, token, isUserLoading, logIn, logOut],
+  );
+
+  if (!checkedSession) return <SplashScreen />;
+
+  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
 
+// eslint-disable-next-line react-refresh/only-export-components -- the hook belongs with its provider
 export function useAuth() {
-  const ctx = useContext(AuthContext);
-  if (!ctx) throw new Error("useAuth must be used inside AuthProvider");
-  return ctx;
+  const context = useContext(AuthContext);
+  if (!context) throw new Error("useAuth must be used inside AuthProvider");
+  return context;
 }

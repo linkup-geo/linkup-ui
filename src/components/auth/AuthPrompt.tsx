@@ -1,5 +1,6 @@
-import { Box, Typography } from "@mui/material";
-import { Link } from "@tanstack/react-router";
+import { Typography } from "@mui/material";
+
+import { RouterLink } from "@/components/common/RouterLinks";
 
 type AuthPromptProps = {
   text?: string;
@@ -11,8 +12,7 @@ export default function AuthPrompt({ text, linkText, to }: AuthPromptProps) {
   return (
     <Typography variant="body2" align="center" sx={{ mt: 2 }}>
       {text && `${text} `}
-      <Box
-        component={Link}
+      <RouterLink
         to={to}
         sx={{
           color: "primary.main",
@@ -23,7 +23,7 @@ export default function AuthPrompt({ text, linkText, to }: AuthPromptProps) {
         }}
       >
         {linkText}
-      </Box>
+      </RouterLink>
     </Typography>
   );
 }

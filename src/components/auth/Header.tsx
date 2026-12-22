@@ -1,156 +1,160 @@
-import { useState } from "react";
+import { Menu as MenuIcon } from "@mui/icons-material";
 import {
   AppBar,
-  Toolbar,
-  Typography,
-  Button,
-  IconButton,
   Box,
+  Container,
   Drawer,
+  IconButton,
   List,
   ListItem,
-  ListItemButton,
   ListItemText,
-  Container,
-  useMediaQuery,
-  useTheme,
+  Toolbar,
+  Typography,
 } from "@mui/material";
-import { Menu as MenuIcon } from "@mui/icons-material";
-import { Link } from "@tanstack/react-router";
-import internet from "@/assets/internet.svg";
+import { useState } from "react";
+
+import logo from "@/assets/logo.svg";
+import {
+  RouterButton,
+  RouterLink,
+  RouterListItemButton,
+} from "@/components/common/RouterLinks";
+
 import AuthButton from "./AuthButton";
 
-type HeaderProps = {
-  currentPage?: string;
-};
+const NAV_ITEMS = [
+  { label: "Home", to: "/", exact: true },
+  { label: "Locations", to: "/locations", exact: false },
+  { label: "Search", to: "/search", exact: false },
+  { label: "Analytics", to: "/analytics", exact: false },
+] as const;
 
-export default function Header({ currentPage }: HeaderProps) {
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down("md"));
+// TanStack Router marks the link of the current page with data-status="active".
+const ACTIVE = '&[data-status="active"]';
 
-  const handleDrawerToggle = () => {
-    setMobileOpen(!mobileOpen);
-  };
-
-  const navItems = [
-    { label: "Home", href: "/" },
-    { label: "Locations", href: "/locations" },
-    { label: "Search", href: "/search" },
-    { label: "Analytics", href: "/analytics" },
-  ];
-
-  const drawer = (
-    <Box onClick={handleDrawerToggle} sx={{ textAlign: "center" }}>
-      <Box
-        sx={{
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          p: 2,
-          userSelect: "none",
-        }}
-      >
-        <Box component="img" src={internet} height="35px" mr={1} />
-        <Typography variant="h6" component="div">
-          LinkUp
-        </Typography>
-      </Box>
-      <List>
-        {navItems.map((item) => (
-          <ListItem key={item.label} disablePadding>
-            <ListItemButton
-              component={Link}
-              to={item.href}
-              sx={{ textAlign: "center" }}
-              selected={currentPage?.toLowerCase() === item.label.toLowerCase()}
-            >
-              <ListItemText primary={item.label} />
-            </ListItemButton>
-          </ListItem>
-        ))}
-      </List>
+function Brand({ size }: { size: number }) {
+  return (
+    <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+      <Box component="img" src={logo} alt="" sx={{ height: size }} />
+      <Typography variant="h6" component="span" sx={{ fontWeight: 700 }}>
+        LinkUp
+      </Typography>
     </Box>
   );
+}
+
+export default function Header() {
+  const [drawerOpen, setDrawerOpen] = useState(false);
 
   return (
-    <AppBar position="sticky" color="default" elevation={0} sx={{ borderBottom: 1, borderColor: "divider" }}>
+    <AppBar
+      position="sticky"
+      color="default"
+      elevation={0}
+      sx={{
+        borderBottom: 1,
+        borderColor: "divider",
+        bgcolor: "background.paper",
+      }}
+    >
       <Container maxWidth="lg">
-        <Toolbar disableGutters sx={{ display: "flex", justifyContent: "space-between" }}>
-          <Box sx={{ display: "flex", alignItems: "center" }}>
-            <Link
-              to={"/"}
-              search={{ sort: "recent" }}
-              style={{
-                display: "flex",
-                alignItems: "center",
-                textDecoration: "none",
-                color: "inherit",
-                userSelect: "none",
-              }}
-            >
-              <Box component="img" src={internet} height="40px" mr={1} />
-              <Typography variant="h6" component="div" sx={{ fontWeight: 700, display: "flex", alignItems: "center" }}>
-                LinkUp
-              </Typography>
-            </Link>
-          </Box>
+        <Toolbar disableGutters sx={{ justifyContent: "space-between" }}>
+          <RouterLink
+            to="/"
+            aria-label="LinkUp home"
+            sx={{
+              color: "inherit",
+              textDecoration: "none",
+              userSelect: "none",
+            }}
+          >
+            <Brand size={36} />
+          </RouterLink>
 
-          {/* Desktop navigation */}
-          <Box sx={{ display: { xs: "none", md: "flex" }, gap: 3 }}>
-            {navItems.map((item) => (
-              <Button
-                key={item.label}
-                component={Link}
-                to={item.href}
+          <Box
+            component="nav"
+            aria-label="Main"
+            sx={{
+              display: { xs: "none", md: "flex" },
+              alignItems: "center",
+              gap: 2,
+            }}
+          >
+            {NAV_ITEMS.map((item) => (
+              <RouterButton
+                key={item.to}
+                to={item.to}
+                activeOptions={{ exact: item.exact, includeSearch: false }}
                 color="inherit"
                 sx={{
                   fontWeight: 500,
-                  fontSize: 14,
-                  borderBottom: currentPage?.toLowerCase() === item.label.toLowerCase() ? 2 : 0,
-                  borderColor: "primary.main",
                   borderRadius: 0,
-                  pb: 0.5,
+                  borderBottom: 2,
+                  borderColor: "transparent",
+                  [ACTIVE]: {
+                    borderColor: "primary.main",
+                    color: "primary.main",
+                  },
                 }}
               >
                 {item.label}
-              </Button>
+              </RouterButton>
             ))}
             <AuthButton />
           </Box>
 
-          {/* Mobile menu button */}
-          {isMobile && (
-            <Box sx={{ display: "flex" }}>
-              <AuthButton />
-              <IconButton
-                color="inherit"
-                aria-label="open drawer"
-                edge="end"
-                onClick={handleDrawerToggle}
-                sx={{ ml: 1, display: { md: "none" } }}
-              >
-                <MenuIcon />
-              </IconButton>
-            </Box>
-          )}
+          <Box
+            sx={{ display: { xs: "flex", md: "none" }, alignItems: "center" }}
+          >
+            <AuthButton />
+            <IconButton
+              color="inherit"
+              aria-label="Open menu"
+              edge="end"
+              onClick={() => setDrawerOpen(true)}
+              sx={{ ml: 1 }}
+            >
+              <MenuIcon />
+            </IconButton>
+          </Box>
         </Toolbar>
       </Container>
 
-      {/* Mobile drawer */}
       <Drawer
-        variant="temporary"
-        open={mobileOpen}
-        onClose={handleDrawerToggle}
-        ModalProps={{
-          keepMounted: true,
-        }}
-        sx={{
-          display: { xs: "block", md: "none" },
-          "& .MuiDrawer-paper": { boxSizing: "border-box", width: 240 },
-        }}
+        anchor="right"
+        open={drawerOpen}
+        onClose={() => setDrawerOpen(false)}
+        sx={{ display: { md: "none" }, "& .MuiDrawer-paper": { width: 240 } }}
       >
-        {drawer}
+        <Box
+          component="nav"
+          aria-label="Main"
+          onClick={() => setDrawerOpen(false)}
+          sx={{ textAlign: "center" }}
+        >
+          <Box sx={{ display: "flex", justifyContent: "center", p: 2 }}>
+            <Brand size={32} />
+          </Box>
+          <List>
+            {NAV_ITEMS.map((item) => (
+              <ListItem key={item.to} disablePadding>
+                <RouterListItemButton
+                  to={item.to}
+                  activeOptions={{ exact: item.exact, includeSearch: false }}
+                  sx={{
+                    textAlign: "center",
+                    [ACTIVE]: {
+                      color: "primary.main",
+                      bgcolor: "action.selected",
+                    },
+                  }}
+                >
+                  <ListItemText primary={item.label} />
+                </RouterListItemButton>
+              </ListItem>
+            ))}
+          </List>
+        </Box>
       </Drawer>
     </AppBar>
   );

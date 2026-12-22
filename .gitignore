@@ -8,3 +8,5 @@ count.txt
 .nitro
 .tanstack
 .vscode
+# Playwright MCP output
+.playwright-mcp/

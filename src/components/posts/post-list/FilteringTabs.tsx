@@ -1,9 +1,11 @@
-import { useAuth } from "@/contexts/AuthProvider";
 import { Tab, Tabs } from "@mui/material";
 
+import { useAuth } from "@/contexts/AuthProvider";
+import type { PostSort } from "@/types/post";
+
 type FilteringTabsProps = {
-  sort: PostSortType;
-  setFilter: (newFilter: PostSortType) => void;
+  sort: PostSort;
+  setFilter: (newFilter: PostSort) => void;
 };
 
 export default function FilteringTabs({ sort, setFilter }: FilteringTabsProps) {

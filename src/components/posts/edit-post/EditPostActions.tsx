@@ -1,11 +1,14 @@
-import { Save, Delete } from "@mui/icons-material";
+import { Delete, Save } from "@mui/icons-material";
 import { Box, Button } from "@mui/material";
-import type React from "react";
-import SelectImagesInput from "../create-post/SelectImagesInput";
 import { useNavigate } from "@tanstack/react-router";
+import type React from "react";
+
 import { MAX_IMAGES_COUNT } from "@/constants/posts";
 
+import SelectImagesInput from "../create-post/SelectImagesInput";
+
 type EditPostActionsProps = {
+  postId: string;
   isEditPending: boolean;
   isDeletePending: boolean;
   handleImageSelect: (event: React.ChangeEvent<HTMLInputElement>) => void;
@@ -14,6 +17,7 @@ type EditPostActionsProps = {
 };
 
 export default function EditPostActions({
+  postId,
   isEditPending,
   isDeletePending,
   handleImageSelect,
@@ -33,9 +37,18 @@ export default function EditPostActions({
         gap: 2,
       }}
     >
-      <SelectImagesInput selectedImagesCount={totalImagesCount} handleImageSelect={handleImageSelect} />
+      <SelectImagesInput
+        selectedImagesCount={totalImagesCount}
+        handleImageSelect={handleImageSelect}
+      />
 
-      <Box sx={{ display: "flex", justifyContent: "space-between", gap: { xs: 0.5, sm: 1 } }}>
+      <Box
+        sx={{
+          display: "flex",
+          justifyContent: "space-between",
+          gap: { xs: 0.5, sm: 1 },
+        }}
+      >
         <Button
           variant="outlined"
           color="error"
@@ -47,12 +60,17 @@ export default function EditPostActions({
         </Button>
         <Button
           variant="outlined"
-          onClick={() => navigate({ to: "/", search: { sort: "recent" } })}
+          onClick={() => navigate({ to: "/posts/$postId", params: { postId } })}
           disabled={isEditPending || isDeletePending}
         >
           Cancel
         </Button>
-        <Button type="submit" variant="contained" disabled={isEditPending || isDeletePending} startIcon={<Save />}>
+        <Button
+          type="submit"
+          variant="contained"
+          disabled={isEditPending || isDeletePending}
+          startIcon={<Save />}
+        >
           {isEditPending ? "Updating..." : "Update"}
         </Button>
       </Box>

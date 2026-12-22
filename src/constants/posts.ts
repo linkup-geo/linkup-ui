@@ -14,3 +14,7 @@ export const DEFAULT_ZOOM = 5;
 export const SMALL_ZOOM = 4;
 
 export const HEATMAP_ZOOM = 3;
+
+/** Search radius presets for posts near a point, in kilometres. */
+export const RADIUS_OPTIONS_KM = [0.1, 1, 5, 10, 20];
+export const DEFAULT_RADIUS_KM = 20;

@@ -63,13 +63,13 @@ export const registerSchema = z
     path: ["confirmPassword"],
   });
 
-export const loginShema = z.object({
+export const loginSchema = z.object({
   email: emailSchema,
   password: z.string().min(1, "Password is required"),
 });
 
 export type RegisterFormData = z.infer<typeof registerSchema>;
-export type LoginFormData = z.infer<typeof loginShema>;
+export type LoginFormData = z.infer<typeof loginSchema>;
 export type VerifyEmailSchemaType = z.infer<typeof verifyEmailSchema>;
 
 export const forgotPasswordSchema = z.object({

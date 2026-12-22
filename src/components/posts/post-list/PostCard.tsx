@@ -1,169 +1,221 @@
-import UserAvatar from "@/components/auth/UserAvatar";
-import { Favorite, Comment, Edit, FavoriteBorder } from "@mui/icons-material";
 import {
+  ChatBubbleOutlineOutlined,
+  Edit,
+  Favorite,
+  FavoriteBorder,
+  PlaceOutlined,
+} from "@mui/icons-material";
+import {
+  Box,
   Card,
   CardContent,
-  Box,
-  Typography,
   IconButton,
   type SxProps,
   type Theme,
-  useTheme,
-  useMediaQuery,
+  Typography,
 } from "@mui/material";
-import { formatDistanceToNow } from "date-fns";
-import PostPhotos from "./PostPhotos";
+import { format, formatDistanceToNow } from "date-fns";
 import { memo } from "react";
-import { Link, useRouter } from "@tanstack/react-router";
+
+import UserAvatar from "@/components/auth/UserAvatar";
+import { RouterIconButton, RouterLink } from "@/components/common/RouterLinks";
 import { useAuth } from "@/contexts/AuthProvider";
+import { usePostLike } from "@/hooks/usePostLike";
+import type { Post } from "@/types/post";
+import { showApiError, showLoginRequired } from "@/utils/toasts";
+
+import PostPhotos from "./PostPhotos";
 
 type PostCardProps = {
   post: Post;
-  handleLike: (postId: string, isLikedByCurrentUser: boolean) => void;
+  /** Make the whole card a link to the post page. */
+  linkToPost?: boolean;
   sx?: SxProps<Theme>;
 };
 
-const PostCard = memo(function PostCard({ post, handleLike, sx }: PostCardProps) {
-  const { user } = useAuth();
-  const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down("md"));
-  const router = useRouter();
+// Interactive parts sit above the card-wide link so they keep working.
+const ABOVE_LINK = { position: "relative", zIndex: 1 } as const;
 
-  const handleCardClick = (e: React.MouseEvent) => {
-    if (window.getSelection()?.toString()) return;
-    const target = e.target as HTMLElement;
-    // Don't navigate if a click was on element marked as no-nav
-    if (target.closest(".no-nav")) return;
-    router.navigate({
-      to: "/posts/$postId",
-      params: { postId: post.id },
-    });
+function PostCard({ post, linkToPost = true, sx }: PostCardProps) {
+  const { user } = useAuth();
+  const like = usePostLike();
+  const isOwn = user?.id === post.author.id;
+  const author = isOwn
+    ? ({ to: "/profile" } as const)
+    : ({ to: "/users/$userId", params: { userId: post.author.id } } as const);
+
+  const handleLike = () => {
+    if (!user) return showLoginRequired("Log in to like posts");
+    like.mutate(
+      { postId: post.id, isLiked: !post.isLikedByCurrentUser },
+      { onError: (error) => showApiError(error, "Couldn't save your like") },
+    );
   };
 
   return (
-    <Card sx={{ cursor: "pointer", ...sx }} onClick={handleCardClick}>
-      <CardContent sx={{ display: "flex", alignItems: "flex-start", gap: 1, pt: 2, pb: 0, px: isMobile ? 1.5 : 3 }}>
-        <Box sx={{ display: "flex", alignItems: "center", mt: 0.3 }}>
-          <Link
-            className="no-nav"
-            to={user?.id === post.author.id ? "/profile" : "/users/$userId"}
-            params={user?.id === post.author.id ? undefined : { userId: post.author.id }}
-            onClick={(e) => e.stopPropagation()}
-          >
-            <UserAvatar
-              id={post.author.id ?? "unknown"}
-              size={36}
-              displayName={post.author?.displayName ?? "Unknown User"}
-            />
-          </Link>
-        </Box>
-
-        <Box sx={{ flexGrow: 1, minWidth: 0, overflow: "hidden" }}>
-          <Box sx={{ mb: 0.5 }}>
-            <Typography variant="subtitle2" fontWeight={600} noWrap>
-              <Link
-                className="no-nav"
-                to={user?.id === post.author.id ? "/profile" : "/users/$userId"}
-                params={user?.id === post.author.id ? undefined : { userId: post.author.id }}
-                onClick={(e) => e.stopPropagation()}
-              >
-                {post.author?.displayName || "Unknown User"}
-              </Link>
-
-              <Typography component="span" variant="caption" color={theme.palette.text.secondary} sx={{ ml: 0.5 }}>
-                • {formatDistanceToNow(new Date(post.createdAt), { addSuffix: true })}
-              </Typography>
-            </Typography>
-
-            {post.address && post.latitude && post.longitude && (
-              <Box sx={{ display: "flex", alignItems: "center" }}>
-                <Typography
-                  variant="caption"
-                  color={theme.palette.text.secondary}
-                  textOverflow="ellipsis"
-                  overflow="hidden"
-                  noWrap
-                >
-                  <Link
-                    className="no-nav"
-                    onClick={(e) => e.stopPropagation()}
-                    to="/locations"
-                    search={{
-                      latitude: +post.latitude,
-                      longitude: +post.longitude,
-                      radius: 0.1,
-                      sort: "recent",
-                    }}
-                  >
-                    {post.address}
-                  </Link>
-                </Typography>
-              </Box>
-            )}
-          </Box>
-
-          <Typography variant="body2" sx={{ color: "black" }}>
-            {post.content}
-          </Typography>
-        </Box>
-      </CardContent>
-
-      <PostPhotos photos={post.photos} />
+    <Card
+      component="article"
+      sx={{
+        position: "relative",
+        "&:hover": linkToPost ? { bgcolor: "action.hover" } : undefined,
+        ...sx,
+      }}
+    >
+      {linkToPost && (
+        <RouterLink
+          to="/posts/$postId"
+          params={{ postId: post.id }}
+          aria-label={`Open post by ${post.author.displayName}`}
+          sx={{ position: "absolute", inset: 0 }}
+        />
+      )}
 
       <CardContent
-        sx={{
-          "&&": {
-            display: "flex",
-            alignItems: "flex-start",
-            gap: 1,
-            padding: "0 4px 10px 60px",
-          },
-        }}
+        sx={{ display: "flex", gap: 1.5, px: { xs: 2, sm: 3 }, pb: 1 }}
       >
-        <Box
-          sx={{ display: "flex", alignItems: "center", gap: 1, pt: 1 }}
-          className="no-nav"
-          onClick={(e) => e.stopPropagation()}
-        >
-          <IconButton
-            onClick={(e) => {
-              e.stopPropagation();
-              handleLike(post.id, !!post.isLikedByCurrentUser);
-            }}
-            color={post.isLikedByCurrentUser ? "error" : "default"}
-            size="small"
-          >
-            {post.isLikedByCurrentUser ? <Favorite fontSize="small" /> : <FavoriteBorder fontSize="small" />}
-          </IconButton>
+        <RouterLink {...author} aria-hidden tabIndex={-1} sx={ABOVE_LINK}>
+          <UserAvatar
+            id={post.author.id}
+            size={40}
+            displayName={post.author.displayName}
+          />
+        </RouterLink>
 
-          <Typography variant="caption" color={theme.palette.text.secondary}>
-            {post.reactionCount || 0}
+        <Box sx={{ flexGrow: 1, minWidth: 0 }}>
+          <Box
+            sx={{
+              display: "flex",
+              alignItems: "baseline",
+              gap: 0.75,
+              minWidth: 0,
+            }}
+          >
+            <RouterLink
+              {...author}
+              variant="subtitle2"
+              noWrap
+              sx={{
+                ...ABOVE_LINK,
+                fontWeight: 600,
+                color: "text.primary",
+                textDecoration: "none",
+                "&:hover": { textDecoration: "underline" },
+              }}
+            >
+              {post.author.displayName}
+            </RouterLink>
+            <Typography
+              component="time"
+              dateTime={post.createdAt}
+              title={format(new Date(post.createdAt), "PPpp")}
+              variant="caption"
+              sx={{ color: "text.secondary", flexShrink: 0 }}
+            >
+              {formatDistanceToNow(new Date(post.createdAt), {
+                addSuffix: true,
+              })}
+            </Typography>
+          </Box>
+
+          {post.address && post.latitude != null && post.longitude != null && (
+            <RouterLink
+              to="/locations"
+              search={{
+                latitude: post.latitude,
+                longitude: post.longitude,
+                radius: 0.1,
+              }}
+              variant="caption"
+              noWrap
+              sx={{
+                ...ABOVE_LINK,
+                display: "flex",
+                alignItems: "center",
+                gap: 0.25,
+                width: "fit-content",
+                maxWidth: "100%",
+                color: "text.secondary",
+                textDecoration: "none",
+                "&:hover": { color: "primary.main" },
+              }}
+            >
+              <PlaceOutlined sx={{ fontSize: 14 }} />
+              {post.address}
+            </RouterLink>
+          )}
+
+          <Typography
+            variant="body2"
+            sx={{ mt: 0.75, whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}
+          >
+            {post.content}
           </Typography>
 
-          <Link onClick={(e) => e.stopPropagation()} to="/posts/$postId" params={{ postId: post.id }}>
-            <IconButton color="default" size="small">
-              <Comment fontSize="small" />
-            </IconButton>
-            <Typography variant="caption" color={theme.palette.text.secondary}>
-              {post.commentCount || 0}
-            </Typography>
-          </Link>
-          {user?.id === post.author.id && (
-            <Link
-              className="no-nav"
-              to="/edit-post/$postId"
-              params={{ postId: post.id }}
-              onClick={(e) => e.stopPropagation()}
-            >
-              <IconButton color="default" size="small">
-                <Edit fontSize="small" />
-              </IconButton>
-            </Link>
+          {post.photos.length > 0 && (
+            <Box sx={{ ...ABOVE_LINK, mt: 1.5 }}>
+              <PostPhotos photos={post.photos} />
+            </Box>
           )}
+
+          <Box
+            sx={{
+              display: "flex",
+              alignItems: "center",
+              gap: 0.5,
+              mt: 1,
+              ml: -1,
+            }}
+          >
+            <IconButton
+              size="small"
+              onClick={handleLike}
+              color={post.isLikedByCurrentUser ? "error" : "default"}
+              aria-label={post.isLikedByCurrentUser ? "Unlike" : "Like"}
+              aria-pressed={post.isLikedByCurrentUser}
+              sx={ABOVE_LINK}
+            >
+              {post.isLikedByCurrentUser ? (
+                <Favorite fontSize="small" />
+              ) : (
+                <FavoriteBorder fontSize="small" />
+              )}
+            </IconButton>
+            <Typography
+              variant="caption"
+              sx={{ color: "text.secondary", minWidth: 16 }}
+            >
+              {post.reactionCount}
+            </Typography>
+
+            <RouterIconButton
+              to="/posts/$postId"
+              params={{ postId: post.id }}
+              size="small"
+              aria-label={`${post.commentCount} ${post.commentCount === 1 ? "comment" : "comments"}`}
+              sx={{ ...ABOVE_LINK, ml: 1 }}
+            >
+              <ChatBubbleOutlineOutlined fontSize="small" />
+            </RouterIconButton>
+            <Typography variant="caption" sx={{ color: "text.secondary" }}>
+              {post.commentCount}
+            </Typography>
+
+            {isOwn && (
+              <RouterIconButton
+                to="/edit-post/$postId"
+                params={{ postId: post.id }}
+                size="small"
+                aria-label="Edit post"
+                sx={{ ...ABOVE_LINK, ml: "auto" }}
+              >
+                <Edit fontSize="small" />
+              </RouterIconButton>
+            )}
+          </Box>
         </Box>
       </CardContent>
     </Card>
   );
-});
+}
 
-export default PostCard;
+export default memo(PostCard);

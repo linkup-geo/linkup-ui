@@ -1,35 +1,43 @@
-import { getPostClusters } from "@/api/posts";
-import Header from "@/components/auth/Header";
-import Heatmap from "@/components/maps/heatmap/Heatmap";
-import ClusterItem from "@/components/analytics/ClusterItem";
-import { Box, Typography, List, CircularProgress, useTheme, useMediaQuery } from "@mui/material";
+import {
+  Box,
+  CircularProgress,
+  List,
+  Typography,
+  useMediaQuery,
+  useTheme,
+} from "@mui/material";
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 
+import { getClusters } from "@/api/geo";
+import { queryKeys } from "@/api/queryKeys";
+import ClusterItem from "@/components/analytics/ClusterItem";
+import Heatmap from "@/components/maps/heatmap/Heatmap";
+import type { Cluster } from "@/types/post";
+
 export const Route = createFileRoute("/analytics")({
+  head: () => ({ meta: [{ title: "Analytics · LinkUp" }] }),
   component: Analytics,
 });
 
 function Analytics() {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("md"));
-  const [selectedCluster, setSelectedCluster] = useState<ClusterType | null>(null);
+  const [selectedCluster, setSelectedCluster] = useState<Cluster | null>(null);
   const navigate = useNavigate();
 
   const { data: clusters, isLoading } = useQuery({
-    queryKey: ["clusters"],
-    queryFn: getPostClusters,
+    queryKey: queryKeys.clusters,
+    queryFn: getClusters,
   });
 
-  const handleClusterClick = (cluster: ClusterType) => {
+  const handleClusterClick = (cluster: Cluster) => {
     setSelectedCluster(cluster);
   };
 
   return (
-    <Box sx={{ minHeight: "100vh" }}>
-      <Header currentPage="Analytics" />
-
+    <Box>
       <Box sx={{ display: "flex", flexDirection: { xs: "column", md: "row" } }}>
         <Heatmap
           style={{
@@ -55,7 +63,14 @@ function Analytics() {
             },
           }}
         >
-          <Typography textAlign="center" variant="h6" sx={{ mb: { xs: 2, md: 4 } }} gutterBottom>
+          <Typography
+            variant="h6"
+            gutterBottom
+            sx={{
+              textAlign: "center",
+              mb: { xs: 2, md: 4 },
+            }}
+          >
             Clusters of Posts
           </Typography>
 
@@ -81,7 +96,12 @@ function Analytics() {
                   onOpenLocations={(c) => {
                     navigate({
                       to: "/locations",
-                      search: { sort: "recent", latitude: c.latitude, longitude: c.longitude, radius: 20 },
+                      search: {
+                        sort: "recent",
+                        latitude: c.latitude,
+                        longitude: c.longitude,
+                        radius: 20,
+                      },
                     });
                   }}
                 />

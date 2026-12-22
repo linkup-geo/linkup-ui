@@ -1,22 +1,19 @@
-import { Alert, Button } from "@mui/material";
+import { Alert } from "@mui/material";
 
-export default function EmailVerificationCall({ handleVerifyEmail }: { handleVerifyEmail: VoidFunction }) {
+import { RouterButton } from "@/components/common/RouterLinks";
+
+export default function EmailVerificationCall() {
   return (
     <Alert
       severity="warning"
-      sx={{
-        mb: 3,
-        "& .MuiAlert-action": {
-          padding: 0,
-        },
-      }}
+      sx={{ mb: 2, alignItems: "center" }}
       action={
-        <Button color="inherit" size="small" onClick={handleVerifyEmail} sx={{ fontWeight: "bold" }}>
+        <RouterButton to="/verify-email" color="inherit" size="small">
           Verify
-        </Button>
+        </RouterButton>
       }
     >
-      Verify your email to access all features of our app.
+      Verify your email to use every feature of LinkUp.
     </Alert>
   );
 }
