@@ -12,6 +12,7 @@ import { RouterLink } from "@/components/common/RouterLinks";
 import StatusPage from "@/components/common/StatusPage";
 import OsmTileLayer from "@/components/maps/OsmTileLayer";
 import { defaultMarkerIcon } from "@/utils/defaultMarkerIcon";
+import { postHref } from "@/utils/links";
 
 /** The user's posts on a map, joined in the order they were posted. */
 export default function UserPostLocations({ userId }: { userId: string }) {
@@ -68,8 +69,7 @@ export default function UserPostLocations({ userId }: { userId: string }) {
             {format(new Date(location.createdAt), "d MMM yyyy, HH:mm")}
             <br />
             <RouterLink
-              to="/posts/$postId"
-              params={{ postId: location.postId }}
+              href={postHref(location.postId)}
               sx={{ color: "primary.main", fontWeight: 600 }}
             >
               Open post

@@ -1,3 +1,5 @@
+"use client";
+
 import { CloudOffOutlined } from "@mui/icons-material";
 import { Button } from "@mui/material";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -16,6 +18,7 @@ import { getCurrentUser, logout as logoutRequest } from "@/api/auth";
 import { queryKeys } from "@/api/queryKeys";
 import { restoreSession } from "@/api/session";
 import {
+  forgetSession,
   getAccessToken,
   hadSession,
   setAccessToken,
@@ -23,6 +26,7 @@ import {
 } from "@/api/token";
 import SplashScreen from "@/components/common/SplashScreen";
 import StatusPage from "@/components/common/StatusPage";
+import { useStarted } from "@/hooks/useStarted";
 import type { CurrentUser } from "@/types/user";
 
 export type AuthContextType = {
@@ -38,7 +42,12 @@ const AuthContext = createContext<AuthContextType | null>(null);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const queryClient = useQueryClient();
-  const token = useSyncExternalStore(subscribeToAccessToken, getAccessToken);
+  const token = useSyncExternalStore(
+    subscribeToAccessToken,
+    getAccessToken,
+    () => null,
+  );
+  const isStarted = useStarted();
   // Visitors see the app right away; a returning user waits for their session.
   const [session, setSession] = useState<"checking" | "ready" | "unreachable">(
     () => (hadSession() ? "checking" : "ready"),
@@ -75,21 +84,20 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   );
 
   const logOut = useCallback(async () => {
-    try {
-      await logoutRequest();
-    } finally {
-      setAccessToken(null);
-      // Nothing of the previous user's data may stay in the cache.
-      queryClient.clear();
-    }
-  }, [queryClient]);
+    await logoutRequest();
+    forgetSession();
+    // A fresh page: nothing of the previous user's data stays in memory.
+    // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- on purpose, see above
+    window.location.assign("/");
+  }, []);
 
   const value = useMemo(
     () => ({ user, isLoggedIn: !!token, isUserLoading, logIn, logOut }),
     [user, token, isUserLoading, logIn, logOut],
   );
 
-  if (session === "checking") return <SplashScreen />;
+  // The server can't know who is asking, so its HTML always holds the splash.
+  if (!isStarted || session === "checking") return <SplashScreen />;
   if (session === "unreachable") {
     return (
       <StatusPage

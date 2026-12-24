@@ -52,4 +52,4 @@ export async function resetPassword(
 }
 
 export const googleLoginUrl = () =>
-  `${import.meta.env.VITE_API_URL}/auth/login/google?returnUrl=${encodeURIComponent(window.location.origin)}`;
+  `${process.env.NEXT_PUBLIC_API_URL}/auth/login/google?returnUrl=${encodeURIComponent(window.location.origin)}`;

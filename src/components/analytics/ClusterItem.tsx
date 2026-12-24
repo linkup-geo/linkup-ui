@@ -3,6 +3,7 @@ import { Box, ButtonBase, Typography } from "@mui/material";
 import { RouterButton } from "@/components/common/RouterLinks";
 import { DEFAULT_RADIUS_KM } from "@/constants/posts";
 import type { Cluster } from "@/types/post";
+import { locationsHref } from "@/utils/links";
 import { plural } from "@/utils/plural";
 
 type ClusterItemProps = {
@@ -61,12 +62,7 @@ export default function ClusterItem({
         </Box>
       </ButtonBase>
       <RouterButton
-        to="/locations"
-        search={{
-          latitude: cluster.latitude,
-          longitude: cluster.longitude,
-          radius: DEFAULT_RADIUS_KM,
-        }}
+        href={locationsHref(cluster, DEFAULT_RADIUS_KM)}
         size="small"
         sx={{ flexShrink: 0, color: "text.primary" }}
       >

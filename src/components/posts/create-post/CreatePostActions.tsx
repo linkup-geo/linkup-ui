@@ -1,5 +1,5 @@
 import { Box, Button } from "@mui/material";
-import { useNavigate } from "@tanstack/react-router";
+import { useRouter } from "next/navigation";
 import React from "react";
 
 import SelectImagesInput from "./SelectImagesInput";
@@ -15,7 +15,7 @@ export default function CreatePostActions({
   handleImageSelect,
   selectedImages,
 }: CreatePostActionsProps) {
-  const navigate = useNavigate();
+  const router = useRouter();
 
   return (
     <Box
@@ -39,7 +39,7 @@ export default function CreatePostActions({
       >
         <Button
           variant="outlined"
-          onClick={() => navigate({ to: "/", search: { sort: "recent" } })}
+          onClick={() => router.push("/")}
           disabled={isPending}
         >
           Cancel

@@ -15,6 +15,7 @@ import { useAuth } from "@/contexts/AuthProvider";
 import { usePostLike } from "@/hooks/usePostLike";
 import { RADIUS } from "@/theme";
 import type { Post } from "@/types/post";
+import { editPostHref, locationsHref, postHref, userHref } from "@/utils/links";
 import { plural } from "@/utils/plural";
 import { shortTimeAgo } from "@/utils/shortTimeAgo";
 import { showApiError, showLoginRequired } from "@/utils/toasts";
@@ -28,6 +29,9 @@ type PostCardProps = {
   /** The first card has no divider, and its photo loads with priority. */
   isFirst?: boolean;
 };
+
+/** Posts from practically the same spot. */
+const PLACE_RADIUS_KM = 0.1;
 
 // Interactive parts sit above the card-wide link so they keep working.
 const ABOVE_LINK = { position: "relative", zIndex: 1 } as const;
@@ -53,9 +57,7 @@ function PostCard({ post, linkToPost = true, isFirst = false }: PostCardProps) {
   const like = usePostLike();
   const isOwn = user?.id === post.author.id;
   const createdAt = new Date(post.createdAt);
-  const author = isOwn
-    ? ({ to: "/profile" } as const)
-    : ({ to: "/users/$userId", params: { userId: post.author.id } } as const);
+  const authorHref = isOwn ? "/profile" : userHref(post.author.id);
 
   const handleLike = () => {
     if (!user) return showLoginRequired("Log in to like posts");
@@ -81,8 +83,7 @@ function PostCard({ post, linkToPost = true, isFirst = false }: PostCardProps) {
     >
       {linkToPost && (
         <RouterLink
-          to="/posts/$postId"
-          params={{ postId: post.id }}
+          href={postHref(post.id)}
           aria-label={`Open post by ${post.author.displayName}`}
           sx={{
             position: "absolute",
@@ -93,7 +94,7 @@ function PostCard({ post, linkToPost = true, isFirst = false }: PostCardProps) {
       )}
 
       <RouterLink
-        {...author}
+        href={authorHref}
         aria-hidden
         tabIndex={-1}
         sx={{ ...ABOVE_LINK, alignSelf: "flex-start" }}
@@ -108,7 +109,7 @@ function PostCard({ post, linkToPost = true, isFirst = false }: PostCardProps) {
       <Box sx={{ flex: 1, minWidth: 0 }}>
         <Box sx={{ display: "flex", alignItems: "baseline", gap: 1 }}>
           <RouterLink
-            {...author}
+            href={authorHref}
             variant="subtitle1"
             noWrap
             sx={{ ...ABOVE_LINK, "&:hover": { textDecoration: "underline" } }}
@@ -128,12 +129,10 @@ function PostCard({ post, linkToPost = true, isFirst = false }: PostCardProps) {
 
         {post.address && post.latitude != null && post.longitude != null && (
           <RouterLink
-            to="/locations"
-            search={{
-              latitude: post.latitude,
-              longitude: post.longitude,
-              radius: 0.1,
-            }}
+            href={locationsHref(
+              { latitude: post.latitude, longitude: post.longitude },
+              PLACE_RADIUS_KM,
+            )}
             variant="caption"
             title={post.address}
             sx={{
@@ -183,8 +182,7 @@ function PostCard({ post, linkToPost = true, isFirst = false }: PostCardProps) {
           </IconButton>
 
           <RouterIconButton
-            to="/posts/$postId"
-            params={{ postId: post.id }}
+            href={postHref(post.id)}
             aria-label={plural(post.commentCount, "comment")}
             sx={ACTION}
           >
@@ -194,8 +192,7 @@ function PostCard({ post, linkToPost = true, isFirst = false }: PostCardProps) {
 
           {isOwn && (
             <RouterIconButton
-              to="/edit-post/$postId"
-              params={{ postId: post.id }}
+              href={editPostHref(post.id)}
               aria-label="Edit post"
               sx={{ ...ACTION, ml: "auto", mr: -1 }}
             >

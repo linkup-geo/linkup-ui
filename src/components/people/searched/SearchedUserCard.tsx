@@ -4,6 +4,7 @@ import UserAvatar from "@/components/auth/UserAvatar";
 import { RouterLink } from "@/components/common/RouterLinks";
 import FollowButton from "@/components/profile/FollowButton";
 import type { SearchedUser } from "@/types/user";
+import { userHref } from "@/utils/links";
 
 export default function SearchedUserCard({ user }: { user: SearchedUser }) {
   return (
@@ -19,17 +20,11 @@ export default function SearchedUserCard({ user }: { user: SearchedUser }) {
         "&:last-of-type": { borderBottom: 0 },
       }}
     >
-      <RouterLink
-        to="/users/$userId"
-        params={{ userId: user.id }}
-        aria-hidden
-        tabIndex={-1}
-      >
+      <RouterLink href={userHref(user.id)} aria-hidden tabIndex={-1}>
         <UserAvatar id={user.id} size={36} displayName={user.displayName} />
       </RouterLink>
       <RouterLink
-        to="/users/$userId"
-        params={{ userId: user.id }}
+        href={userHref(user.id)}
         variant="subtitle1"
         noWrap
         sx={{

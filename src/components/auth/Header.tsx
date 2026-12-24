@@ -11,6 +11,7 @@ import {
   Toolbar,
   Typography,
 } from "@mui/material";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
 
 import logo from "@/assets/logo.svg";
@@ -24,19 +25,18 @@ import { HEADER_HEIGHT } from "@/theme";
 import AuthButton from "./AuthButton";
 
 const NAV_ITEMS = [
-  { label: "Home", to: "/", exact: true },
-  { label: "Locations", to: "/locations", exact: false },
-  { label: "Search", to: "/search", exact: false },
-  { label: "Analytics", to: "/analytics", exact: false },
+  { label: "Home", href: "/" },
+  { label: "Locations", href: "/locations" },
+  { label: "Search", href: "/search" },
+  { label: "Analytics", href: "/analytics" },
 ] as const;
 
-// TanStack Router marks the link of the current page with data-status="active".
-const ACTIVE = '&[data-status="active"]';
+const ACTIVE = '&[aria-current="page"]';
 
 function Brand({ size }: { size: number }) {
   return (
     <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-      <Box component="img" src={logo} alt="" sx={{ height: size }} />
+      <Box component="img" src={logo.src} alt="" sx={{ height: size }} />
       <Typography variant="h6" component="span" sx={{ fontWeight: 700 }}>
         LinkUp
       </Typography>
@@ -45,6 +45,7 @@ function Brand({ size }: { size: number }) {
 }
 
 export default function Header() {
+  const pathname = usePathname();
   const [drawerOpen, setDrawerOpen] = useState(false);
 
   return (
@@ -66,7 +67,7 @@ export default function Header() {
           sx={{ justifyContent: "space-between", minHeight: HEADER_HEIGHT }}
         >
           <RouterLink
-            to="/"
+            href="/"
             aria-label="LinkUp home"
             sx={{
               color: "inherit",
@@ -88,9 +89,9 @@ export default function Header() {
           >
             {NAV_ITEMS.map((item) => (
               <RouterButton
-                key={item.to}
-                to={item.to}
-                activeOptions={{ exact: item.exact, includeSearch: false }}
+                key={item.href}
+                href={item.href}
+                aria-current={pathname === item.href ? "page" : undefined}
                 color="inherit"
                 sx={{
                   [ACTIVE]: { color: "primary.main" },
@@ -135,10 +136,10 @@ export default function Header() {
           </Box>
           <List>
             {NAV_ITEMS.map((item) => (
-              <ListItem key={item.to} disablePadding>
+              <ListItem key={item.href} disablePadding>
                 <RouterListItemButton
-                  to={item.to}
-                  activeOptions={{ exact: item.exact, includeSearch: false }}
+                  href={item.href}
+                  aria-current={pathname === item.href ? "page" : undefined}
                   sx={{
                     [ACTIVE]: {
                       color: "primary.main",

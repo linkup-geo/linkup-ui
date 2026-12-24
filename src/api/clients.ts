@@ -4,7 +4,7 @@ import { refreshAccessToken } from "./refresh";
 import { getAccessToken, setAccessToken } from "./token";
 
 export const apiClient = axios.create({
-  baseURL: import.meta.env.VITE_API_URL,
+  baseURL: process.env.NEXT_PUBLIC_API_URL,
   withCredentials: true,
 });
 

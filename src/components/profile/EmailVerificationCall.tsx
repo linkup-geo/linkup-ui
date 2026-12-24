@@ -13,7 +13,7 @@ export default function EmailVerificationCall() {
         alignItems: "center",
       }}
       action={
-        <RouterButton to="/verify-email" color="inherit" size="small">
+        <RouterButton href="/verify-email" color="inherit" size="small">
           Verify
         </RouterButton>
       }

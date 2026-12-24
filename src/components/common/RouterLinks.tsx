@@ -1,7 +1,4 @@
-/**
- * MUI components that navigate with TanStack Router, with typed `to`, `params`
- * and `search`.
- */
+/** MUI components that navigate with Next.js. */
 import {
   Button,
   type ButtonProps,
@@ -12,22 +9,25 @@ import {
   ListItemButton,
   type ListItemButtonProps,
 } from "@mui/material";
-import { createLink } from "@tanstack/react-router";
+import type { Route } from "next";
+import NextLink from "next/link";
 
-export const RouterLink = createLink((props: LinkProps) => (
-  <Link underline="none" color="inherit" {...props} />
-));
+type To<Props> = Omit<Props, "href"> & { href: Route };
 
-export const RouterButton = createLink((props: ButtonProps) => (
-  <Button component="a" {...props} />
-));
+export function RouterLink(props: To<LinkProps>) {
+  return (
+    <Link component={NextLink} underline="none" color="inherit" {...props} />
+  );
+}
 
-export const RouterIconButton = createLink((props: IconButtonProps) => (
-  <IconButton component="a" {...props} />
-));
+export function RouterButton(props: To<ButtonProps>) {
+  return <Button component={NextLink} {...props} />;
+}
 
-export const RouterListItemButton = createLink(
-  (props: ListItemButtonProps<"a">) => (
-    <ListItemButton component="a" {...props} />
-  ),
-);
+export function RouterIconButton(props: To<IconButtonProps>) {
+  return <IconButton component={NextLink} {...props} />;
+}
+
+export function RouterListItemButton(props: To<ListItemButtonProps>) {
+  return <ListItemButton component={NextLink} {...props} />;
+}

@@ -1,12 +1,12 @@
 node_modules
 .DS_Store
+.next
 dist
-dist-ssr
+next-env.d.ts
+*.tsbuildinfo
 *.local
 count.txt
 .env
-.nitro
-.tanstack
 .vscode
 # Playwright MCP output
 .playwright-mcp/
