@@ -1,12 +1,12 @@
 import GoogleIcon from "@mui/icons-material/Google";
 import { Button } from "@mui/material";
 
-import { googleLoginUrl } from "@/api/auth";
+import { GOOGLE_LOGIN_URL } from "@/api/auth";
 
 export default function GoogleAuthButton() {
   return (
     <Button
-      href={googleLoginUrl()}
+      href={GOOGLE_LOGIN_URL}
       fullWidth
       variant="outlined"
       startIcon={<GoogleIcon />}

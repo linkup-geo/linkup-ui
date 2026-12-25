@@ -1,7 +1,7 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Alert, Box, Button } from "@mui/material";
+import { Alert, Box } from "@mui/material";
 import { useMutation } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -10,6 +10,7 @@ import { useForm } from "react-hook-form";
 import { resetPassword } from "@/api/auth";
 import AuthCard from "@/components/auth/AuthCard";
 import PasswordField from "@/components/auth/PasswordInput";
+import SubmitButton from "@/components/common/SubmitButton";
 import { replaceSearch, useSearch } from "@/hooks/useSearch";
 import {
   resetPasswordSchema,
@@ -68,7 +69,12 @@ export default function ResetPasswordPage() {
         </Alert>
       )}
 
-      <Box component="form" onSubmit={handleSubmit(onSubmit)} noValidate>
+      <Box
+        component="form"
+        method="post"
+        onSubmit={handleSubmit(onSubmit)}
+        noValidate
+      >
         <PasswordField
           name="password"
           control={control}
@@ -85,17 +91,15 @@ export default function ResetPasswordPage() {
           showPassword={showPassword}
           setShowPassword={setShowPassword}
         />
-        <Button
-          type="submit"
+        <SubmitButton
           fullWidth
-          variant="contained"
           size="large"
           loading={isPending}
           disabled={!token || isSuccess}
           sx={{ mt: 2 }}
         >
           Reset password
-        </Button>
+        </SubmitButton>
       </Box>
     </AuthCard>
   );

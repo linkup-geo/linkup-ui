@@ -11,8 +11,10 @@ import { isAxiosError } from "axios";
 import { type ReactNode, useEffect, useState } from "react";
 import { Toaster } from "react-hot-toast";
 
+import { queryKeys } from "@/api/queryKeys";
 import { AuthProvider } from "@/contexts/AuthProvider";
 import theme from "@/theme";
+import type { CurrentUser } from "@/types/user";
 
 const createQueryClient = () =>
   new QueryClient({
@@ -28,9 +30,19 @@ const createQueryClient = () =>
     },
   });
 
-export default function Providers({ children }: { children: ReactNode }) {
+type ProvidersProps = {
+  session: string | undefined;
+  user: CurrentUser | null;
+  children: ReactNode;
+};
+
+export default function Providers({ session, user, children }: ProvidersProps) {
   // Created per render tree: on the server, people must never share a cache.
-  const [queryClient] = useState(createQueryClient);
+  const [queryClient] = useState(() => {
+    const client = createQueryClient();
+    if (user) client.setQueryData(queryKeys.me, user);
+    return client;
+  });
 
   // Queries pause while offline instead of failing.
   useEffect(() => onlineManager.setOnline(navigator.onLine), []);
@@ -39,7 +51,7 @@ export default function Providers({ children }: { children: ReactNode }) {
     <QueryClientProvider client={queryClient}>
       <ThemeProvider theme={theme}>
         <CssBaseline />
-        <AuthProvider>{children}</AuthProvider>
+        <AuthProvider session={session}>{children}</AuthProvider>
         <Toaster position="bottom-center" />
       </ThemeProvider>
     </QueryClientProvider>

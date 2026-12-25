@@ -1,8 +1,9 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Box, Button, TextField } from "@mui/material";
+import { Box, TextField } from "@mui/material";
 import { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 
+import SubmitButton from "@/components/common/SubmitButton";
 import { type LoginFormData, loginSchema } from "@/schemas/authSchemas";
 
 import PasswordField from "./PasswordInput";
@@ -28,7 +29,12 @@ export default function LoginForm({ onSubmit, isPending }: LoginFormProps) {
   const [showPassword, setShowPassword] = useState(false);
 
   return (
-    <Box component="form" onSubmit={handleSubmit(onSubmit)} noValidate>
+    <Box
+      component="form"
+      method="post"
+      onSubmit={handleSubmit(onSubmit)}
+      noValidate
+    >
       <Controller
         name="email"
         control={control}
@@ -53,16 +59,9 @@ export default function LoginForm({ onSubmit, isPending }: LoginFormProps) {
         setShowPassword={setShowPassword}
       />
 
-      <Button
-        type="submit"
-        fullWidth
-        variant="contained"
-        size="large"
-        loading={isPending}
-        sx={{ mt: 2 }}
-      >
+      <SubmitButton fullWidth size="large" loading={isPending} sx={{ mt: 2 }}>
         Log in
-      </Button>
+      </SubmitButton>
     </Box>
   );
 }

@@ -2,7 +2,7 @@
 
 import { Search } from "@mui/icons-material";
 import { InputAdornment, TextField } from "@mui/material";
-import { startTransition, useOptimistic } from "react";
+import { startTransition, useEffect, useOptimistic, useRef } from "react";
 
 import PageColumn from "@/components/common/PageColumn";
 import StickyBar from "@/components/common/StickyBar";
@@ -15,6 +15,12 @@ export default function SearchPage() {
   const { query } = useSearch(userSearchSchema);
   // The URL updates a moment later; the field must show each key at once.
   const [text, setText] = useOptimistic(query);
+
+  // On a touch screen this would open the keyboard over the page.
+  const field = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    if (window.matchMedia("(hover: hover)").matches) field.current?.focus();
+  }, []);
 
   const search = (next: string) =>
     startTransition(() => {
@@ -29,8 +35,7 @@ export default function SearchPage() {
           type="search"
           size="small"
           fullWidth
-          // On a touch screen this would open the keyboard over the page.
-          autoFocus={window.matchMedia("(hover: hover)").matches}
+          inputRef={field}
           placeholder="Search people by name"
           value={text}
           onChange={(event) => search(event.target.value)}

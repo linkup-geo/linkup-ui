@@ -9,7 +9,7 @@ OpenStreetMap tiles. Tests: Vitest + Testing Library (jsdom).
 ## Commands
 
 ```bash
-npm run dev           # http://localhost:3000; needs NEXT_PUBLIC_API_URL (see .env.example)
+npm run dev           # http://localhost:3000; needs API_URL (see .env.example)
 npm run lint          # ESLint (flat config), also sorts imports with --fix
 npm run typecheck     # generates the route types first
 npm test              # Vitest
@@ -22,13 +22,13 @@ Run `format:check`, `lint`, `typecheck`, `test` and `build` before pushing.
 ## Layout
 
 ```
-src/api         axios client and interceptors, one module per API area, queryKeys.ts, token store
+src/api         axios client and interceptors, one module per API area, queryKeys.ts, session refresh
 src/app         pages: page.tsx (server: title, params) renders <Name>Page.tsx (client) next to it.
                 (protected)/ needs a login, (guest)/ is for visitors
 src/server      code that runs only on the server
 src/components  <feature>/ folders (posts, profile, people, maps, auth, ...) and common/ for generic UI
 src/hooks       data hooks (TanStack Query): queries, mutations, optimistic updates
-src/contexts    AuthProvider (session check, current user, logIn / logOut)
+src/contexts    AuthProvider (current user, logIn / logOut)
 src/types       types that mirror the API's DTOs
 src/schemas     zod schemas for forms and URL search params
 src/utils       pure helpers (error messages, FormData builders, toasts, image URLs)
@@ -75,21 +75,23 @@ src/utils       pure helpers (error messages, FormData builders, toasts, image U
 - Filters and tabs use `<StickyBar hideOnScroll>`; back buttons and search fields stay in view.
 - Check new UI from 320 px up, with a keyboard and with reduced motion.
 
-## Auth
+## Auth and the proxy
 
-- The access token lives in memory (`src/api/token.ts`); the refresh token is an http-only cookie
-  that rotates on every use.
-- `refreshAccessToken` (`src/api/refresh.ts`) shares one in-flight request between all callers and
-  retries once on a 401, because another tab may have just rotated the cookie.
-- The axios response interceptor refreshes once on a 401 and retries the request.
-- Route guards are `RequireLogin` (the `(protected)` layout) and `GuestOnly` (each guest page). Login
-  takes a `redirect` search param; pass it through `internalHref`, which refuses other sites. After a
-  login `GuestOnly` navigates, so the page must not.
-- `restoreSession` (`src/api/session.ts`) runs once per page load. A `localStorage` flag (no token)
-  says whether to wait for it: visitors see public pages at once, protected routes always wait.
-- A refresh that can't reach the server rejects; only a refusal (400, 401, 403) means "logged out".
+- The browser calls only our own server: `app/api/[...path]` passes allowed paths on to the API
+  (`src/server/apiProxy.ts`). Keep business logic out of it. Pages call the API directly (`src/server/api.ts`).
+- Tokens live in http-only cookies, so scripts never see one. The proxy turns the access cookie into a
+  bearer token, and tokens in the API's answers into cookies. `linkup_session` holds no secret: it
+  says that this browser was logged in, and changes with every refresh so tabs notice each other's.
+- Writes need an `Origin` header of this site.
+- **Rendering a page never refreshes a token**: each refresh replaces it, and a page closed early would lose
+  the new one. With an expired token the server renders for a visitor and the browser refreshes.
+- `refreshSession` (`src/api/session.ts`) runs one refresh at a time across all tabs. The axios interceptor
+  calls it on a 401 and repeats the request once. Only a 401 means "logged out"; being offline doesn't.
+- Logged-in pages are guarded by `src/proxy.ts` (before rendering) and `RequireLogin` (when a session ends
+  on the page), guest pages by `GuestOnly`. Login takes a `redirect` search param; pass it through
+  `internalHref`, which refuses other sites. After a login `GuestOnly` navigates, so the page must not.
 - Logging out loads the page anew, so the next user sees none of the previous user's data.
-- The server doesn't know who is asking yet, so its HTML holds only the splash screen.
+- Forms use `SubmitButton` and `method="post"`: a click before the scripts run must not put a password in the URL.
 
 ## PWA
 
@@ -105,4 +107,4 @@ Commit messages are a single subject line with no body. Put the explanations in 
 
 The API is `linkup-api`, checked out next to this repo as `../linkup-api`. Its latest branch is the
 source of truth for routes, parameter names and response shapes (`../linkup-api/CLAUDE.md`). Locally
-it runs on `http://localhost:5000` and allows `http://localhost:3000` in CORS.
+it runs on `http://localhost:5000`. Its `UiServer:Secret` must equal our `API_PROXY_SECRET`.

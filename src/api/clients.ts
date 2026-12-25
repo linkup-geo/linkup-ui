@@ -1,36 +1,34 @@
 import axios, { type InternalAxiosRequestConfig } from "axios";
 
-import { refreshAccessToken } from "./refresh";
-import { getAccessToken, setAccessToken } from "./token";
+import { readSession, refreshSession } from "./session";
 
-export const apiClient = axios.create({
-  baseURL: process.env.NEXT_PUBLIC_API_URL,
-  withCredentials: true,
-});
+/** Talks to the API through our own server, which adds the access token. */
+export const apiClient = axios.create({ baseURL: "/api" });
 
-type RetriableConfig = InternalAxiosRequestConfig & { _retried?: boolean };
+type Config = InternalAxiosRequestConfig & {
+  _session?: string;
+  _retried?: boolean;
+};
 
-apiClient.interceptors.request.use((config) => {
-  const token = getAccessToken();
-  if (token) config.headers.Authorization = `Bearer ${token}`;
+apiClient.interceptors.request.use((config: Config) => {
+  config._session = readSession();
   return config;
 });
 
-// On a 401, get a new access token once and repeat the request with it.
+// On a 401, refresh the session once and repeat the request.
 apiClient.interceptors.response.use(undefined, async (error) => {
-  const config = error.config as RetriableConfig | undefined;
-  if (error.response?.status !== 401 || !config || config._retried) {
+  const config = error.config as Config | undefined;
+  // Here a 401 means a wrong password, not an old token.
+  const isLogin = config?.url === "/auth/login";
+  if (error.response?.status !== 401 || !config || config._retried || isLogin) {
     throw error;
   }
 
   config._retried = true;
   // If the refresh itself fails (offline), keep the session as it is.
-  const token = await refreshAccessToken().catch(() => {
+  const isLoggedIn = await refreshSession(config._session).catch(() => {
     throw error;
   });
-  setAccessToken(token);
-  if (!token) throw error;
-
-  config.headers.Authorization = `Bearer ${token}`;
+  if (!isLoggedIn) throw error;
   return apiClient(config);
 });

@@ -2,6 +2,8 @@ import { Box, Button } from "@mui/material";
 import { useRouter } from "next/navigation";
 import React from "react";
 
+import SubmitButton from "@/components/common/SubmitButton";
+
 import SelectImagesInput from "./SelectImagesInput";
 
 type CreatePostActionsProps = {
@@ -44,9 +46,9 @@ export default function CreatePostActions({
         >
           Cancel
         </Button>
-        <Button type="submit" variant="contained" disabled={isPending}>
+        <SubmitButton disabled={isPending}>
           {isPending ? "Posting…" : "Post"}
-        </Button>
+        </SubmitButton>
       </Box>
     </Box>
   );

@@ -3,9 +3,12 @@ import "@/styles.css";
 
 import { AppRouterCacheProvider } from "@mui/material-nextjs/v16-appRouter";
 import type { Metadata, Viewport } from "next";
+import { cookies } from "next/headers";
 import type { ReactNode } from "react";
 
 import AppShell from "@/components/common/AppShell";
+import { loadCurrentUser } from "@/server/api";
+import { SESSION_COOKIE } from "@/server/sessionCookies";
 
 import Providers from "./providers";
 
@@ -27,20 +30,22 @@ export const viewport: Viewport = {
   themeColor: "#ffffff",
 };
 
-export default function RootLayout({ children }: { children: ReactNode }) {
+export default async function RootLayout({
+  children,
+}: {
+  children: ReactNode;
+}) {
+  const session = (await cookies()).get(SESSION_COOKIE)?.value;
+  const user = session ? await loadCurrentUser() : null;
+
   return (
     <html lang="en">
       <head>
-        <link
-          rel="preconnect"
-          href={process.env.NEXT_PUBLIC_API_URL}
-          crossOrigin="use-credentials"
-        />
         <link rel="preconnect" href="https://res.cloudinary.com" />
       </head>
       <body>
         <AppRouterCacheProvider>
-          <Providers>
+          <Providers session={session} user={user}>
             <AppShell>{children}</AppShell>
           </Providers>
         </AppRouterCacheProvider>

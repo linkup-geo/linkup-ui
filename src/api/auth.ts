@@ -2,16 +2,12 @@ import type { CurrentUser, LoginPayload, RegisterPayload } from "@/types/user";
 
 import { apiClient } from "./clients";
 
-/** Returns an access token. */
-export async function login(payload: LoginPayload): Promise<string> {
-  const { data } = await apiClient.post<string>("/auth/login", payload);
-  return data;
+export async function login(payload: LoginPayload): Promise<void> {
+  await apiClient.post("/auth/login", payload);
 }
 
-/** Returns an access token. */
-export async function register(payload: RegisterPayload): Promise<string> {
-  const { data } = await apiClient.post<string>("/auth/register", payload);
-  return data;
+export async function register(payload: RegisterPayload): Promise<void> {
+  await apiClient.post("/auth/register", payload);
 }
 
 export async function logout(): Promise<void> {
@@ -51,5 +47,5 @@ export async function resetPassword(
   });
 }
 
-export const googleLoginUrl = () =>
-  `${process.env.NEXT_PUBLIC_API_URL}/auth/login/google?returnUrl=${encodeURIComponent(window.location.origin)}`;
+/** Comes back to the feed; the API sends people to its `Client:Url`. */
+export const GOOGLE_LOGIN_URL = "/api/auth/login/google";
