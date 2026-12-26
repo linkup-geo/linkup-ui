@@ -32,7 +32,7 @@ const createQueryClient = () =>
 
 type ProvidersProps = {
   session: string | undefined;
-  user: CurrentUser | null;
+  user: CurrentUser | null | undefined;
   children: ReactNode;
 };
 

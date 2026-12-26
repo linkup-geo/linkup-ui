@@ -1,23 +1,21 @@
 import { Favorite, FavoriteBorder } from "@mui/icons-material";
 import { Box, IconButton, Typography } from "@mui/material";
-import { format } from "date-fns";
 
 import UserAvatar from "@/components/auth/UserAvatar";
 import { RouterLink } from "@/components/common/RouterLinks";
+import TimeAgo from "@/components/common/TimeAgo";
 import { useAuth } from "@/contexts/AuthProvider";
 import { useCommentLike } from "@/hooks/useComments";
 import { RADIUS } from "@/theme";
 import type { PostComment } from "@/types/post";
 import { userHref } from "@/utils/links";
 import { plural } from "@/utils/plural";
-import { shortTimeAgo } from "@/utils/shortTimeAgo";
 import { showApiError, showLoginRequired } from "@/utils/toasts";
 
 export default function PostCommentCard({ comment }: { comment: PostComment }) {
   const { user } = useAuth();
   const like = useCommentLike(comment.postId);
   const isSaved = !comment.id.startsWith("temp-");
-  const createdAt = new Date(comment.createdAt);
   const authorHref =
     user?.id === comment.author.id ? "/profile" : userHref(comment.author.id);
 
@@ -64,15 +62,7 @@ export default function PostCommentCard({ comment }: { comment: PostComment }) {
           >
             {comment.author.displayName}
           </RouterLink>
-          <Typography
-            component="time"
-            dateTime={comment.createdAt}
-            title={format(createdAt, "PPpp")}
-            variant="caption"
-            sx={{ color: "text.secondary", flexShrink: 0 }}
-          >
-            {shortTimeAgo(createdAt)}
-          </Typography>
+          <TimeAgo date={comment.createdAt} />
         </Box>
         <Typography sx={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>
           {comment.content}

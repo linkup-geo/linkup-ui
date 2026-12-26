@@ -31,7 +31,7 @@ src/hooks       data hooks (TanStack Query): queries, mutations, optimistic upda
 src/contexts    AuthProvider (current user, logIn / logOut)
 src/types       types that mirror the API's DTOs
 src/schemas     zod schemas for forms and URL search params
-src/utils       pure helpers (error messages, FormData builders, toasts, image URLs)
+src/utils       pure helpers (error messages, post payloads, toasts, image URLs)
 ```
 
 ## Conventions
@@ -56,6 +56,15 @@ src/utils       pure helpers (error messages, FormData builders, toasts, image U
   `common/RouterLinks.tsx`; addresses with parameters come from `src/utils/links.ts`.
 - A `page.tsx` or `loading.tsx` that renders MUI components itself needs `"use client"`: our styles hold
   functions, which can't be passed from server to client components.
+- Public pages arrive filled in: on a first load `page.tsx` or `layout.tsx` fetches with `src/server/api.ts` and
+  passes the data to the query cache through `ServerData`. Inside the app (`isFirstLoad()` is false) the
+  browser loads the data itself. The keys must match the ones the client hooks use.
+- `posts/[postId]` and `users/[userId]` load in `layout.tsx`, because `loading.tsx` would turn a 404 into a 200.
+  Their `loading.tsx` renders the real page component, so it opens at once from the cache.
+- A reload starts from the top; going back keeps the place. A small inline script in `app/layout.tsx` does this,
+  because browsers restore the position before React runs.
+- The server's HTML must match the first browser render: no `window`, time zone or `Date.now()` in render
+  without `useStarted` (see `TimeAgo`).
 - Leaflet breaks on the server: load maps with `dynamic(..., { ssr: false })` or `lazy` after a click.
 - Every image, icon or font added to the app gets a row in `ASSETS.md` with its source and license.
   Only use assets with a clear permissive license.
@@ -70,9 +79,10 @@ src/utils       pure helpers (error messages, FormData builders, toasts, image U
 - Surfaces are flat: a 1 px `divider` border, no shadows. Spacing steps are 4, 8, 12, 16 and 24 px.
 - Hover is `action.hover` and selection is `action.selected`, on compact rows only (people, places,
   menus), never on post cards, and only under `@media (hover: hover)`.
-- Pages use `PageColumn` (640 px). Lists sit in a `Sheet` after a `StickyBar`; on phones they run
+- Pages use `PageColumn` (640 px). Lists sit in a `Sheet` after a `TopBar`; on phones they run
   edge to edge with square corners. Pages opened from a list start with a `BackBar`.
-- Filters and tabs use `<StickyBar hideOnScroll>`; back buttons and search fields stay in view.
+- Filters, tabs, back buttons and search fields sit in a `TopBar`. It scrolls away with the page: only the header
+  stays in view.
 - Check new UI from 320 px up, with a keyboard and with reduced motion.
 
 ## Auth and the proxy
@@ -93,11 +103,23 @@ src/utils       pure helpers (error messages, FormData builders, toasts, image U
 - Logging out loads the page anew, so the next user sees none of the previous user's data.
 - Forms use `SubmitButton` and `method="post"`: a click before the scripts run must not put a password in the URL.
 
+## Photos
+
+Photos go from the browser straight to Cloudinary (`src/api/photos.ts`): the API signs a permit for each, and
+the post carries Cloudinary's signed receipts. Files never pass through our server. Photos upload when the
+post is sent, and a retry sends only the missing ones.
+
+## Security headers
+
+`src/proxy.ts` sends a Content-Security-Policy with a new nonce for every page
+(`src/server/contentSecurityPolicy.ts`). A new outside address for images or requests must be added there.
+Other headers are in `next.config.ts`.
+
 ## PWA
 
-The app can be installed (`public/manifest.json`) but has no offline mode. `public/sw.js` only removes the
-service worker of the old Vite app; keep it. Don't cache API responses (personal data) or map tiles
-(OpenStreetMap's tile policy forbids offline use).
+The app can be installed (`public/manifest.json`). `public/sw.js` only shows `public/offline.html` when a page
+is opened without a connection; change its cache name when that page changes. Don't cache API responses
+(personal data) or map tiles (OpenStreetMap's tile policy forbids offline use).
 
 ## Commits
 

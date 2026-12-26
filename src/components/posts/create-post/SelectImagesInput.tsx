@@ -3,6 +3,7 @@ import { Button } from "@mui/material";
 import type React from "react";
 
 import { MAX_IMAGES_COUNT } from "@/constants/posts";
+import { PHOTO_TYPES } from "@/utils/photoFiles";
 
 type SelectImagesInputProps = {
   selectedImagesCount: number;
@@ -36,7 +37,7 @@ export default function SelectImagesInput({
           height: "100%",
         }}
         multiple
-        accept="image/*"
+        accept={PHOTO_TYPES}
         onChange={handleImageSelect}
         disabled={isMaxReached}
       />

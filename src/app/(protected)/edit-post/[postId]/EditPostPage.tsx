@@ -26,14 +26,14 @@ import type { Post } from "@/types/post";
 import { extractApiErrorMessage } from "@/utils/extractErrorMessage";
 
 export default function EditPostPage({ postId }: { postId: string }) {
-  const { user } = useAuth();
+  const { user, isUserLoading } = useAuth();
   const { data: post, isLoading } = usePost(postId);
 
   return (
     <Box
       sx={{ mx: "auto", width: "100%", maxWidth: 640, py: { xs: 0, sm: 3 } }}
     >
-      {isLoading ? (
+      {isLoading || isUserLoading ? (
         <PostsLoading cardNumber={1} />
       ) : !post || post.author.id !== user?.id ? (
         <NotFoundPage

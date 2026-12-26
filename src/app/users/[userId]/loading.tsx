@@ -1,15 +1,11 @@
 "use client";
 
-import BackBar from "@/components/common/BackBar";
-import PageColumn from "@/components/common/PageColumn";
-import ProfileSkeleton from "@/components/profile/ProfileSkeleton";
+import { useParams } from "next/navigation";
 
-/** Preloaded with the links to a profile, so it opens at once. */
+import UserPage from "./UserPage";
+
+/** Preloaded with the links to a profile, so it opens and loads at once. */
 export default function Loading() {
-  return (
-    <PageColumn isSection>
-      <BackBar title="Profile" />
-      <ProfileSkeleton />
-    </PageColumn>
-  );
+  const { userId } = useParams<{ userId: string }>();
+  return <UserPage userId={userId} />;
 }
