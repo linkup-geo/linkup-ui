@@ -3,7 +3,7 @@ import { lazy, Suspense, useState } from "react";
 
 import PageColumn from "@/components/common/PageColumn";
 import RouteLoader from "@/components/common/RouteLoader";
-import StickyBar from "@/components/common/StickyBar";
+import TopBar from "@/components/common/TopBar";
 import PostFeed from "@/components/posts/post-list/PostFeed";
 
 // Leaflet is large; load it only when the map tab is opened.
@@ -18,7 +18,7 @@ export default function UserContent({ userId }: { userId: string }) {
   const [tab, setTab] = useState<UserTab>("posts");
 
   const tabs = (
-    <StickyBar hideOnScroll>
+    <TopBar>
       <Tabs
         value={tab}
         onChange={(_, value: UserTab) => setTab(value)}
@@ -27,7 +27,7 @@ export default function UserContent({ userId }: { userId: string }) {
         <Tab label="Posts" value="posts" />
         <Tab label="Map" value="map" />
       </Tabs>
-    </StickyBar>
+    </TopBar>
   );
 
   if (tab === "map") {

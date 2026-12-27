@@ -2,7 +2,7 @@
 
 import { Box } from "@mui/material";
 import dynamic from "next/dynamic";
-import type { ReactNode } from "react";
+import { type ReactNode, useEffect } from "react";
 
 import Header from "@/components/auth/Header";
 
@@ -16,6 +16,11 @@ const Devtools =
 
 /** The header and the page under it. */
 export default function AppShell({ children }: { children: ReactNode }) {
+  // Only for the offline page, so a browser without it loses nothing.
+  useEffect(() => {
+    navigator.serviceWorker?.register("/sw.js").catch(() => {});
+  }, []);
+
   return (
     <>
       <Box

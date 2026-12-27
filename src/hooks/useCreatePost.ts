@@ -5,13 +5,15 @@ import { type ChangeEvent, useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 
 import { reverseGeocode } from "@/api/geo";
+import { uploadPhotos } from "@/api/photos";
 import { createPost } from "@/api/posts";
 import { queryKeys } from "@/api/queryKeys";
 import { MAX_IMAGES_COUNT } from "@/constants/posts";
 import { type PostFormValues, postSchema } from "@/schemas/postSchemas";
 import type { PostLocation } from "@/types/post";
 import { postHref } from "@/utils/links";
-import { buildCreatePostForm } from "@/utils/postForm";
+import { keepUsablePhotos } from "@/utils/photoFiles";
+import { buildCreatePost } from "@/utils/postPayload";
 import { showSuccess } from "@/utils/toasts";
 
 export default function useCreatePost() {
@@ -26,7 +28,10 @@ export default function useCreatePost() {
   });
 
   const mutation = useMutation({
-    mutationFn: createPost,
+    mutationFn: async ({ content }: PostFormValues) => {
+      const photos = await uploadPhotos(selectedImages);
+      return createPost(buildCreatePost(content, location, photos));
+    },
     onSuccess: async (postId) => {
       await queryClient.invalidateQueries({ queryKey: queryKeys.postLists });
       showSuccess("Post published");
@@ -44,7 +49,7 @@ export default function useCreatePost() {
   }, []);
 
   const handleImageSelect = (event: ChangeEvent<HTMLInputElement>) => {
-    const files = Array.from(event.target.files ?? []);
+    const files = keepUsablePhotos(Array.from(event.target.files ?? []));
     setSelectedImages((prev) => [...prev, ...files].slice(0, MAX_IMAGES_COUNT));
     event.target.value = "";
   };
@@ -52,9 +57,7 @@ export default function useCreatePost() {
   const handleRemoveImage = (index: number) =>
     setSelectedImages((prev) => prev.filter((_, i) => i !== index));
 
-  const submit = form.handleSubmit(({ content }) =>
-    mutation.mutate(buildCreatePostForm(content, location, selectedImages)),
-  );
+  const submit = form.handleSubmit((values) => mutation.mutate(values));
 
   return {
     form,

@@ -4,13 +4,15 @@ import { useRouter } from "next/navigation";
 import { type ChangeEvent, useState } from "react";
 import { useForm } from "react-hook-form";
 
+import { uploadPhotos } from "@/api/photos";
 import { deletePost, updatePost } from "@/api/posts";
 import { queryKeys } from "@/api/queryKeys";
 import { MAX_IMAGES_COUNT } from "@/constants/posts";
 import { type PostFormValues, postSchema } from "@/schemas/postSchemas";
 import type { Post, PostLocation } from "@/types/post";
 import { postHref } from "@/utils/links";
-import { buildEditPostForm, postLocationOf } from "@/utils/postForm";
+import { keepUsablePhotos } from "@/utils/photoFiles";
+import { buildEditPost, postLocationOf } from "@/utils/postPayload";
 import { showSuccess } from "@/utils/toasts";
 
 /** Edit form for a loaded post. Mount it once the post is available. */
@@ -42,7 +44,13 @@ export default function useEditPost(post: Post) {
     ]);
 
   const editMutation = useMutation({
-    mutationFn: (form: FormData) => updatePost(post.id, form),
+    mutationFn: async ({ content }: PostFormValues) => {
+      const photos = await uploadPhotos(selectedImages);
+      await updatePost(
+        post.id,
+        buildEditPost(post, content, location, photos, deletedImages),
+      );
+    },
     onSuccess: async () => {
       await refreshCaches();
       showSuccess("Post updated");
@@ -61,7 +69,7 @@ export default function useEditPost(post: Post) {
   });
 
   const handleImageSelect = (event: ChangeEvent<HTMLInputElement>) => {
-    const files = Array.from(event.target.files ?? []);
+    const files = keepUsablePhotos(Array.from(event.target.files ?? []));
     setSelectedImages((prev) => [
       ...prev,
       ...files.slice(0, availableImagesCount),
@@ -75,11 +83,7 @@ export default function useEditPost(post: Post) {
   const handleRemoveExistingImage = (publicId: string) =>
     setDeletedImages((prev) => [...prev, publicId]);
 
-  const submit = form.handleSubmit(({ content }) =>
-    editMutation.mutate(
-      buildEditPostForm(post, content, location, selectedImages, deletedImages),
-    ),
-  );
+  const submit = form.handleSubmit((values) => editMutation.mutate(values));
 
   return {
     form,

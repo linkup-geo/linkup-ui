@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import type { Post } from "@/types/post";
 
-import { buildCreatePostForm, buildEditPostForm } from "./postForm";
+import { buildCreatePost, buildEditPost } from "./postPayload";
 
 const post: Post = {
   id: "p1",
@@ -18,54 +18,53 @@ const post: Post = {
   author: { id: "u1", displayName: "Alice" },
 } as Post;
 
-const entries = (form: FormData) =>
-  Object.fromEntries([...form.keys()].map((key) => [key, form.getAll(key)]));
-
-describe("buildCreatePostForm", () => {
+describe("buildCreatePost", () => {
   it("sends a 0 coordinate", () => {
-    const form = buildCreatePostForm(
+    const form = buildCreatePost(
       "Hi",
       { latitude: 0, longitude: 0, address: "" },
       [],
     );
-    expect(entries(form)).toEqual({
-      Content: ["Hi"],
-      Latitude: ["0"],
-      Longitude: ["0"],
+    expect(form).toEqual({
+      content: "Hi",
+      latitude: 0,
+      longitude: 0,
+      photos: [],
     });
   });
 
   it("sends no location when none is picked", () => {
-    expect(entries(buildCreatePostForm("Hi", null, []))).toEqual({
-      Content: ["Hi"],
+    expect(buildCreatePost("Hi", null, [])).toEqual({
+      content: "Hi",
+      photos: [],
     });
   });
 });
 
-describe("buildEditPostForm", () => {
+describe("buildEditPost", () => {
   it("sends nothing when nothing changed", () => {
-    const form = buildEditPostForm(
+    const form = buildEditPost(
       post,
       "Hello",
       { latitude: 0, longitude: 0, address: "Null Island" },
       [],
       [],
     );
-    expect(entries(form)).toEqual({});
+    expect(form).toEqual({});
   });
 
   it("sends both coordinates when only one changed", () => {
-    const form = buildEditPostForm(
+    const form = buildEditPost(
       post,
       "Hello",
       { latitude: 0, longitude: 1, address: "Null Island" },
       [],
       ["photo-1"],
     );
-    expect(entries(form)).toEqual({
-      Latitude: ["0"],
-      Longitude: ["1"],
-      PhotosToDelete: ["photo-1"],
+    expect(form).toEqual({
+      latitude: 0,
+      longitude: 1,
+      photosToDelete: ["photo-1"],
     });
   });
 });

@@ -20,6 +20,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: `${post.author.displayName}: “${post.content.slice(0, TITLE_LENGTH)}”`,
     description: post.content,
     openGraph: {
+      siteName: "LinkUp",
       type: "article",
       title: post.author.displayName,
       description: post.content,

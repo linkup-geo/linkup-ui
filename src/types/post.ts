@@ -4,6 +4,36 @@ export type PostPhoto = {
   id: string;
   url: string;
   publicId: string;
+  /** In pixels; null for photos uploaded before the API kept sizes. */
+  width: number | null;
+  height: number | null;
+};
+
+/** A photo in the image storage, with the storage's signature as a receipt. */
+export type UploadedPhoto = {
+  publicId: string;
+  version: number;
+  signature: string;
+  width: number;
+  height: number;
+};
+
+export type CreatePostPayload = {
+  content: string;
+  latitude?: number;
+  longitude?: number;
+  address?: string;
+  photos: UploadedPhoto[];
+};
+
+export type EditPostPayload = {
+  content?: string;
+  latitude?: number;
+  longitude?: number;
+  address?: string;
+  photosToAdd?: UploadedPhoto[];
+  /** Their `publicId`s. */
+  photosToDelete?: string[];
 };
 
 export type Post = {

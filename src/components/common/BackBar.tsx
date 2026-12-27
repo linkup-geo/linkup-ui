@@ -4,7 +4,7 @@ import { ArrowBack } from "@mui/icons-material";
 import { IconButton, Typography } from "@mui/material";
 import { useRouter } from "next/navigation";
 
-import StickyBar from "./StickyBar";
+import TopBar from "./TopBar";
 
 /** Whether the previous page in this tab's history belongs to the app. */
 const canGoBack = () =>
@@ -17,7 +17,7 @@ export default function BackBar({ title }: { title: string }) {
   const router = useRouter();
 
   return (
-    <StickyBar>
+    <TopBar>
       <IconButton
         aria-label="Back"
         onClick={() => (canGoBack() ? router.back() : router.push("/"))}
@@ -28,6 +28,6 @@ export default function BackBar({ title }: { title: string }) {
       <Typography variant="h2" component="h1" noWrap sx={{ flex: 1, ml: 1 }}>
         {title}
       </Typography>
-    </StickyBar>
+    </TopBar>
   );
 }

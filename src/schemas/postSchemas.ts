@@ -6,7 +6,7 @@ export const postSchema = z.object({
   content: z
     .string()
     .trim()
-    .min(3, "Content is too short")
+    .min(5, "Content is too short")
     .max(
       POST_MAX_LENGTH,
       `Content must be at most ${POST_MAX_LENGTH} characters`,

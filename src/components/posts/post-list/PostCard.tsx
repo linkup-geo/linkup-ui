@@ -6,18 +6,17 @@ import {
   PlaceOutlined,
 } from "@mui/icons-material";
 import { Box, IconButton, Typography } from "@mui/material";
-import { format } from "date-fns";
 import { memo } from "react";
 
 import UserAvatar from "@/components/auth/UserAvatar";
 import { RouterIconButton, RouterLink } from "@/components/common/RouterLinks";
+import TimeAgo from "@/components/common/TimeAgo";
 import { useAuth } from "@/contexts/AuthProvider";
 import { usePostLike } from "@/hooks/usePostLike";
 import { RADIUS } from "@/theme";
 import type { Post } from "@/types/post";
 import { editPostHref, locationsHref, postHref, userHref } from "@/utils/links";
 import { plural } from "@/utils/plural";
-import { shortTimeAgo } from "@/utils/shortTimeAgo";
 import { showApiError, showLoginRequired } from "@/utils/toasts";
 
 import PostPhotos from "./PostPhotos";
@@ -56,7 +55,6 @@ function PostCard({ post, linkToPost = true, isFirst = false }: PostCardProps) {
   const { user } = useAuth();
   const like = usePostLike();
   const isOwn = user?.id === post.author.id;
-  const createdAt = new Date(post.createdAt);
   const authorHref = isOwn ? "/profile" : userHref(post.author.id);
 
   const handleLike = () => {
@@ -116,15 +114,7 @@ function PostCard({ post, linkToPost = true, isFirst = false }: PostCardProps) {
           >
             {post.author.displayName}
           </RouterLink>
-          <Typography
-            component="time"
-            dateTime={post.createdAt}
-            title={format(createdAt, "PPpp")}
-            variant="caption"
-            sx={{ color: "text.secondary", flexShrink: 0 }}
-          >
-            {shortTimeAgo(createdAt)}
-          </Typography>
+          <TimeAgo date={post.createdAt} />
         </Box>
 
         {post.address && post.latitude != null && post.longitude != null && (

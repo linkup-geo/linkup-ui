@@ -1,15 +1,14 @@
 "use client";
 
-import BackBar from "@/components/common/BackBar";
-import PageColumn from "@/components/common/PageColumn";
-import PostsLoading from "@/components/posts/post-list/PostsLoading";
+import { useParams } from "next/navigation";
 
-/** Preloaded with the links to a post, so it opens at once. */
+import PostPage from "./PostPage";
+
+/**
+ * Preloaded with the links to a post, so it opens at once: with the post from
+ * the feed if that is loaded, and it starts loading the rest.
+ */
 export default function Loading() {
-  return (
-    <PageColumn>
-      <BackBar title="Post" />
-      <PostsLoading cardNumber={1} />
-    </PageColumn>
-  );
+  const { postId } = useParams<{ postId: string }>();
+  return <PostPage postId={postId} />;
 }
